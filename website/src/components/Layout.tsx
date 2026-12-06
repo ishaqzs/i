@@ -16,7 +16,11 @@ export const Layout = ({ children, disableFooter }: LayoutProps) => {
       <Meta />
       <Box
         id="back-to-top-anchor"
-        sx={{ display: "flex", flexDirection: "column", height: "100vh" }}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          minHeight: "100vh",
+        }}
       >
         <Header />
         {children}
