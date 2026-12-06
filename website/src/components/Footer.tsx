@@ -1,8 +1,11 @@
 import Box from "@mui/material/Box";
 import { Theme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 
 export function Footer() {
+  const { t } = useTranslation();
+
   return (
     <Box
       sx={(theme: Theme) => ({
@@ -13,7 +16,7 @@ export function Footer() {
       })}
     >
       <Typography variant="body2" color="textSecondary" align="center">
-        ©2026 IsakKhan.com - all Rights Reserved
+        {t("footer.copyright")}
       </Typography>
     </Box>
   );
