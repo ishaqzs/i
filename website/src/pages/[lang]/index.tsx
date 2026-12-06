@@ -251,20 +251,6 @@ export function IndexLayout() {
             پی‌فونت
           </a>
         </Box>
-        <Box
-          maxWidth="md"
-          sx={{
-            width: "100%",
-            textAlign: "center",
-            fontSize: "0.8rem",
-          }}
-        >
-          {getLanguages().map((lang: string) => (
-            <Link key={lang} href="" lang={lang} noLinkStyle>
-              {getLocalCaption(lang)}{" "}
-            </Link>
-          ))}
-        </Box>
       </Box>
     </>
   );
