@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import { useTranslation } from "react-i18next";
 import Button from "@mui/material/Button";
-import DocIcon from "@mui/icons-material/MenuBookOutlined";
+import infoIcon from "@mui/icons-material/info";
 import LabIcon from "@mui/icons-material/ScienceOutlined";
 import GitHubIcon from "@mui/icons-material/GitHub";
 
