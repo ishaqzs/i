@@ -189,6 +189,15 @@ export function IndexLayout() {
             </svg>
           </Button>
         </Box>
+        <Box
+          maxWidth="md"
+          sx={{
+            width: "100%",
+            p: 2,
+            textAlign: "center",
+            wordWrap: "break-word",
+            fontSize: "0.8rem",
+          }}
         >
           {t("other_free_fonts")}:&nbsp;
           <a href="https://rastikerdar.github.io/sahel-font/" target="_blank">
@@ -249,6 +258,13 @@ export function IndexLayout() {
             textAlign: "center",
             fontSize: "0.8rem",
           }}
+        >
+          {getLanguages().map((lang: string) => (
+            <Link key={lang} href="" lang={lang} noLinkStyle>
+              {getLocalCaption(lang)}{" "}
+            </Link>
+          ))}
+        </Box>
       </Box>
     </>
   );
