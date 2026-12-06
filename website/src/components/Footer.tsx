@@ -11,7 +11,7 @@ export function Footer() {
       sx={(theme: Theme) => ({
         px: 1,
         py: 1,
-        mt: "auto",
+        mt: 2,
         backgroundColor: theme.palette.background.paper,
       })}
     >
