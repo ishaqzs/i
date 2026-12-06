@@ -48,7 +48,7 @@
     "hero_tail": "Adventurer & Entrepreneur",
     "hero_title": "Isak Khan",
     "lab": "Lab",
-    "other_free_fonts": "Other free fonts",
+    "other_free_fonts": "Other platforms and projects founded by Isak Khan",
     "version": "Version"
   },
   "donation": {
@@ -57,9 +57,6 @@
     "donations_from": "Donations from 2015 until now",
     "list_source": "Source of this list",
     "order_by": "Order by",
-    "other_free_fonts": "Other free fonts",
-    "payment_title": "❤️ If you want to donate for the work done:",
-    "toman_payment": "Toman donation",
-    "toman": "Toman"
+    "other_free_fonts": "Other free fonts"
   }
 }
