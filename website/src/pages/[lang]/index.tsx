@@ -144,7 +144,7 @@ export function IndexLayout() {
         <Typography variant="h6" component="h3">
           {card.title}
         </Typography>
-        <Typography>{card.description}</Typography>
+        <Typography sx={{ width: "100%", textAlign: "start" }}>   {card.description} </Typography>
         <Typography>{t("visit_site")} →</Typography>
       </Box>
     ))}
