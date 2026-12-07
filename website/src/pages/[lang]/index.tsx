@@ -164,8 +164,9 @@ export function IndexLayout() {
       strokeLinejoin="round"
       style={{ width: "1.85rem", height: "1.1rem", verticalAlign: "middle" }}
     >
-      <path d="M3 10.5C10 7.8 17 8 25.5 9.6" />
-      <path d="M20.5 5 25.5 9.6l-5.2 4" />
+      <path d="M27 10.5C20 7.8 13 8 4.5 9.6" />
+      <path d="M9.5 5 4.5 9.6l5.2 4" />
+      
     </svg>
   ) : (
     <svg
