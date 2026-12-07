@@ -150,8 +150,42 @@ export function IndexLayout() {
 </Typography>
         <Typography sx={{ width: "100%", textAlign: "start" }}>   {card.description} </Typography>
 <Typography sx={{ width: "100%", textAlign: "start" }}>
-  {t("visit_site")} {theme.direction === "rtl" ? "←" : "→"}
-</Typography>      </Box>
+  {t("visit_site")}{" "}
+  {theme.direction === "rtl" ? (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 30 18"
+      width="30"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ width: "1.85rem", height: "1.1rem", verticalAlign: "middle" }}
+    >
+      <path d="M3 10.5C10 7.8 17 8 25.5 9.6" />
+      <path d="M20.5 5 25.5 9.6l-5.2 4" />
+    </svg>
+  ) : (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 30 18"
+      width="30"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ width: "1.85rem", height: "1.1rem", verticalAlign: "middle" }}
+    >
+      <path d="M27 10.5C20 7.8 13 8 4.5 9.6" />
+      <path d="M9.5 5 4.5 9.6l5.2 4" />
+    </svg>
+  )}
+</Typography>     
+      </Box>
     ))}
   </Box>
 </Box>        
