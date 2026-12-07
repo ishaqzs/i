@@ -1,14 +1,21 @@
 import Head from "next/head";
+import { useTheme } from "@mui/material/styles";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import { useTranslation } from "react-i18next";
 import Button from "@mui/material/Button";
+import InfoIcon from "@mui/icons-material/InfoOutlined";
+import LabIcon from "@mui/icons-material/ScienceOutlined";
+import GitHubIcon from "@mui/icons-material/GitHub";
 
 import { Layout } from "../../components/Layout";
+import Link from "../../Link";
+import { getLanguages, getLocalCaption } from "../../i18n";
 import { HeroTitle } from "../../components/HeroTitle";
 
 export function IndexLayout() {
+  const theme = useTheme();
   const { t } = useTranslation(undefined, { keyPrefix: "index" });
 
   return (
@@ -51,15 +58,14 @@ export function IndexLayout() {
           {t("font_description")}
         </Box>
         <Box
-        role="separator"
           sx={{
-            width: "60%%",
-            maxWidth: "md",
-            height: "1px",
-            bgcolor: "#000",
+            display: "flex",
+            gap: 1,
+            flexWrap: "wrap",
+            justifyContent: "center",
             my: 2,
           }}
-        />
+        >
           <Link href="/docs">
             <Button
               variant="outlined"
@@ -264,3 +270,5 @@ const Index = () => {
 };
 
 export default Index;
+
+export { getStaticProps, getStaticPaths } from "../../lib/getStatic";
