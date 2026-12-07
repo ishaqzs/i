@@ -141,12 +141,17 @@ export function IndexLayout() {
           alt={card.alt}
           sx={{   width: 32,   height: 32,   objectFit: "contain",   alignSelf: "flex-start", }}
         />
-        <Typography variant="h6" component="h3">
-          {card.title}
-        </Typography>
+<Typography
+  variant="h6"
+  component="h3"
+  sx={{ width: "100%", textAlign: "start" }}
+>
+  {card.title}
+</Typography>
         <Typography sx={{ width: "100%", textAlign: "start" }}>   {card.description} </Typography>
-        <Typography>   {t("visit_site")} {theme.direction === "rtl" ? "←" : "→"} </Typography>
-      </Box>
+<Typography sx={{ width: "100%", textAlign: "start" }}>
+  {t("visit_site")} {theme.direction === "rtl" ? "←" : "→"}
+</Typography>      </Box>
     ))}
   </Box>
 </Box>        
