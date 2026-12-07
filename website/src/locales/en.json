@@ -52,50 +52,7 @@
     "hero_title": "Isak Khan",
     "lab": "Lab",
     "other_free_fonts": "Other platforms by Khan",
-    "custom_text": "<section class="digital-networks-section">
-  <div class="networks-container">
-    <h2 class="networks-title">Digital Networks</h2>
-    <p class="networks-subtitle">Other platforms and projects founded by Isak Khan</p><div class="networks-grid">
-      <!-- Card 1 -->
-      <a href="https://LoyKandahar.com" target="_blank" rel="noopener" class="network-card">
-<div class="card-icon">
-  <img src="https://loykandahar.com/LoyKandahar.svg" alt="Loy Kandahar" class="custom-svg-icon">
-</div>
-        <h3 class="card-title">LoyKandahar.com</h3>
-        <p class="card-description">A website preserving the rich history and heritage of Loy Kandahar.</p>
-        <span class="card-link-text">Visit Site →</span>
-      </a>
-
-      <!-- Card 2 -->
-      <a href="https://VisitWakhan.com" target="_blank" rel="noopener" class="network-card">
-<div class="card-icon">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Noszak.jpg" alt="Nushaq - VisitWakhan.com" class="custom-svg-icon">
-</div>
-        <h3 class="card-title">VisitWakhan.com</h3>
-        <p class="card-description">A digital platform dedicated to promoting tourism and travel in Wakhan.</p>
-        <span class="card-link-text">Visit Site →</span>
-      </a>
-            <!-- Card 3 -->
-      <a href="https://Zarghuna.com" target="_blank" rel="noopener" class="network-card">
-<div class="card-icon">
-  <img src="/Isak_Khan.svg" alt="Zarghuna Foundation" class="custom-svg-icon">
-</div>
-        <h3 class="card-title">Zarghuna.com</h3>
-        <p class="card-description">The head of the foundation is Isak Khan. The Zarghuna Foundation is named in honor of his mother.</p>
-        <span class="card-link-text">Visit Site →</span>
-      </a>
-            <!-- Card 4 -->
-      <a href="https://tawpac.com" target="_blank" rel="noopener" class="network-card">
-<div class="card-icon">
-  <img src="https://tawpac.com/tawpac.svg" alt="TawPac" class="custom-svg-icon">
-</div>
-        <h3 class="card-title">TawPac.com</h3>
-        <p class="card-description">An organization advocating for safer roads, sustainable tourism, environmental protection, and the well-being of the people of Wakhan.</p>
-        <span class="card-link-text">Visit Site →</span>
-      </a>
-    </div>
-  </div>
-</section>",
+    "custom_text": "KanTop",
     "version": "Version"
   },
   "donation": {
