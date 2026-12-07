@@ -63,17 +63,94 @@ export function IndexLayout() {
 />
 
 <Box
-  maxWidth="md"
+  component="section"
   sx={{
     width: "100%",
+    maxWidth: "md",
     p: 2,
     textAlign: "center",
-    wordWrap: "break-word",
-    fontSize: "0.8rem",
   }}
 >
-  {t("custom_text")}
-</Box>        <Box sx={{ mt: 0, mb: 2, display: "flex", justifyContent: "center" }}>
+  <Typography variant="h5" component="h2">
+    {t("networks_title")}
+  </Typography>
+  <Typography sx={{ mb: 3 }}>
+    {t("networks_subtitle")}
+  </Typography>
+
+  <Box
+    sx={{
+      display: "grid",
+      gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
+      gap: 2,
+    }}
+  >
+    {[
+      {
+        href: "https://LoyKandahar.com",
+        image: "https://loykandahar.com/LoyKandahar.svg",
+        alt: "Loy Kandahar",
+        title: "LoyKandahar.com",
+        description: t("network_loy_description"),
+      },
+      {
+        href: "https://VisitWakhan.com",
+        image: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Noszak.jpg",
+        alt: "Nushaq",
+        title: "VisitWakhan.com",
+        description: t("network_wakhan_description"),
+      },
+      {
+        href: "https://Zarghuna.com",
+        image: "/Isak_Khan.svg",
+        alt: "Zarghuna Foundation",
+        title: "Zarghuna.com",
+        description: t("network_zarghuna_description"),
+      },
+      {
+        href: "https://tawpac.com",
+        image: "https://tawpac.com/tawpac.svg",
+        alt: "TawPac",
+        title: "TawPac.com",
+        description: t("network_tawpac_description"),
+      },
+    ].map((card) => (
+      <Box
+        key={card.title}
+        component="a"
+        href={card.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 1,
+          p: 2,
+          border: 1,
+          borderColor: "divider",
+          borderRadius: 2,
+          color: "text.primary",
+          textDecoration: "none",
+          "&:hover": { backgroundColor: "action.hover" },
+        }}
+      >
+        <Box
+          component="img"
+          src={card.image}
+          alt={card.alt}
+          sx={{ width: 64, height: 64, objectFit: "contain" }}
+        />
+        <Typography variant="h6" component="h3">
+          {card.title}
+        </Typography>
+        <Typography>{card.description}</Typography>
+        <Typography>{t("visit_site")} →</Typography>
+      </Box>
+    ))}
+  </Box>
+</Box>        
+          <Box sx={{ mt: 0, mb: 2, display: "flex", justifyContent: "center" }}>
           <Button
             component="a"
             href="https://instagram.com/isak.khans"
