@@ -211,6 +211,7 @@ export function IndexLayout() {
             پی‌فونت
           </a>
         </Box>
+        </Box>
       </Box>
     </>
   );
