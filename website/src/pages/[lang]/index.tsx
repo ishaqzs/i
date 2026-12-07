@@ -139,13 +139,13 @@ export function IndexLayout() {
           component="img"
           src={card.image}
           alt={card.alt}
-          sx={{ width: 64, height: 64, objectFit: "contain" }}
+          sx={{   width: 32,   height: 32,   objectFit: "contain",   alignSelf: "flex-start", }}
         />
         <Typography variant="h6" component="h3">
           {card.title}
         </Typography>
         <Typography sx={{ width: "100%", textAlign: "start" }}>   {card.description} </Typography>
-        <Typography>{t("visit_site")} →</Typography>
+        <Typography>   {t("visit_site")} {theme.direction === "rtl" ? "←" : "→"} </Typography>
       </Box>
     ))}
   </Box>
