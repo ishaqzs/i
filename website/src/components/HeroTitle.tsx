@@ -40,8 +40,8 @@ export const HeroTitle = () => {
       <img
         src="https://isakkhan.com/Isak_Khan.svg"
         alt=""
-        width="20"
-        height="20"
+        width="24"
+        height="24"
         aria-hidden="true"
         style={{ display: "block", flexShrink: 0 }}
       />
