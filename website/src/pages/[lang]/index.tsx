@@ -60,7 +60,20 @@ export function IndexLayout() {
     borderTop: `1px solid ${theme.palette.divider}`,
     my: 2,
   }}
-/>        <Box sx={{ mt: 0, mb: 2, display: "flex", justifyContent: "center" }}>
+/>
+
+<Box
+  maxWidth="md"
+  sx={{
+    width: "100%",
+    p: 2,
+    textAlign: "center",
+    wordWrap: "break-word",
+    fontSize: "0.8rem",
+  }}
+>
+  {t("custom_text")}
+</Box>        <Box sx={{ mt: 0, mb: 2, display: "flex", justifyContent: "center" }}>
           <Button
             component="a"
             href="https://instagram.com/isak.khans"
@@ -159,7 +172,7 @@ export function IndexLayout() {
     fontSize: "0.8rem",
   }}
 >
-  KanTop
+  {t("custom_text")}
 </Box>
           
         </Box>
