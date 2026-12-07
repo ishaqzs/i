@@ -16,11 +16,18 @@ export const HeroTitle = () => {
   }, [font, setFont]);
 
   return (
-    <Typography
+     <Typography
       variant="h3"
       component="h1"
       gutterBottom
-      sx={{ fontWeight: "900", mb: 1, fontFamily: font }}
+      sx={{
+        fontWeight: "900",
+        mb: 1,
+        fontFamily: font,
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 1,
+      }}
     >
       {t(
         "hero_title",
@@ -30,6 +37,14 @@ export const HeroTitle = () => {
             }
           : undefined,
       )}
+      <img
+        src="https://isakkhan.com/Isak_Khan.svg"
+        alt=""
+        width="20"
+        height="20"
+        aria-hidden="true"
+        style={{ display: "block", flexShrink: 0 }}
+      />
     </Typography>
   );
 };
