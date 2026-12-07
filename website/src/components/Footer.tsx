@@ -27,7 +27,9 @@ export function Footer() {
         px: 1,
         py: 1,
         mt: 2,
-        borderTop: `1px solid ${theme.palette.divider}`,
+        borderTop: `1px solid ${theme.palette.divider}`, 
+        width: "80%", 
+        mx: "auto",
         backgroundColor: theme.palette.background.paper,
       })}
     >
