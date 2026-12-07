@@ -162,20 +162,7 @@ export function IndexLayout() {
             </svg>
           </Button>
         </Box>
-<Box
-  maxWidth="md"
-  sx={{
-    width: "100%",
-    p: 2,
-    textAlign: "center",
-    wordWrap: "break-word",
-    fontSize: "0.8rem",
-  }}
->
-  {t("custom_text")}
-</Box>
-          
-        </Box>
+      </Box>
       </Box>
     </>
   );
