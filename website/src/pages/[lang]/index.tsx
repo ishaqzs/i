@@ -60,7 +60,7 @@ export function IndexLayout() {
     borderTop: "1px solid #000",
     my: 2,
   }}
-/>        <Box sx={{ mt: 0, mb: 2 }}>
+/>        <Box sx={{ mt: 0, mb: 2, display: "flex", justifyContent: "center" }}>
           <Button
             component="a"
             href="https://instagram.com/isak.khans"
