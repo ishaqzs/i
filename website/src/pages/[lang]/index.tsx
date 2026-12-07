@@ -149,68 +149,19 @@ export function IndexLayout() {
             </svg>
           </Button>
         </Box>
-        <Box
-          maxWidth="md"
-          sx={{
-            width: "100%",
-            p: 2,
-            textAlign: "center",
-            wordWrap: "break-word",
-            fontSize: "0.8rem",
-          }}
-        >
-          {t("other_free_fonts")}:&nbsp;
-          <a href="https://rastikerdar.github.io/sahel-font/" target="_blank">
-            ساحل
-          </a>
-          ،&nbsp;
-          <a
-            href="https://rastikerdar.github.io/parastoo-font/"
-            target="_blank"
-          >
-            پرستو
-          </a>
-          ،&nbsp;
-          <a href="https://rastikerdar.github.io/samim-font/" target="_blank">
-            صمیم
-          </a>
-          ،&nbsp;
-          <a href="https://rastikerdar.github.io/tanha-font/" target="_blank">
-            تنها
-          </a>
-          ،&nbsp;
-          <a href="https://rastikerdar.github.io/gandom-font/" target="_blank">
-            گندم
-          </a>
-          ،&nbsp;
-          <a href="https://rastikerdar.github.io/shabnam-font/" target="_blank">
-            شبنم
-          </a>
-          ،&nbsp;
-          <a href="https://rastikerdar.github.io/nahid-font/" target="_blank">
-            ناهید
-          </a>
-          ،&nbsp;
-          <a
-            href="https://rastikerdar.github.io/vazir-code-font/"
-            target="_blank"
-          >
-            وزیرکد
-          </a>
-          <br />
-          {t("from_other_designers")}:&nbsp;
-          <a href="http://libre.font-store.ir/NikaFont/" target="_blank">
-            نیکا
-          </a>
-          ،&nbsp;
-          <a href="https://aminabedi68.github.io/Estedad/" target="_blank">
-            استعداد
-          </a>
-          ،&nbsp;
-          <a href="https://pfont.github.io/" target="_blank">
-            پی‌فونت
-          </a>
-        </Box>
+<Box
+  maxWidth="md"
+  sx={{
+    width: "100%",
+    p: 2,
+    textAlign: "center",
+    wordWrap: "break-word",
+    fontSize: "0.8rem",
+  }}
+>
+  KanTop
+</Box>
+          
         </Box>
       </Box>
     </>
