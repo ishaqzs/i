@@ -5,12 +5,8 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import { useTranslation } from "react-i18next";
 import Button from "@mui/material/Button";
-import InfoIcon from "@mui/icons-material/InfoOutlined";
-import LabIcon from "@mui/icons-material/ScienceOutlined";
-import GitHubIcon from "@mui/icons-material/GitHub";
 
 import { Layout } from "../../components/Layout";
-import Link from "../../Link";
 import { getLanguages, getLocalCaption } from "../../i18n";
 import { HeroTitle } from "../../components/HeroTitle";
 
@@ -56,51 +52,15 @@ export function IndexLayout() {
         </Grid>
         <Box maxWidth="md" px={2}>
           {t("font_description")}
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            gap: 1,
-            flexWrap: "wrap",
-            justifyContent: "center",
-            my: 2,
-          }}
-        >
-          <Link href="/docs">
-            <Button
-              variant="outlined"
-              color="inherit"
-              startIcon={<InfoIcon fontSize="small" />}
-              size="large"
-              sx={{ color: theme.palette.text.primary }}
-            >
-              {t("docs")}
-            </Button>
-          </Link>
-          <Link href="/lab">
-            <Button
-              variant="outlined"
-              color="inherit"
-              startIcon={<LabIcon fontSize="small" />}
-              size="large"
-              sx={{ color: theme.palette.text.primary }}
-            >
-              {t("lab")}
-            </Button>
-          </Link>
-          <Link href="https://github.com/rastikerdar/vazirmatn" noLinkStyle>
-            <Button
-              variant="outlined"
-              color="inherit"
-              startIcon={<GitHubIcon fontSize="small" />}
-              size="large"
-              sx={{ color: theme.palette.text.primary }}
-            >
-              {t("github")}
-            </Button>
-          </Link>
-        </Box>
-        <Box sx={{ mt: 0, mb: 2 }}>
+<Box
+  component="hr"
+  sx={{
+    width: "70%",
+    border: 0,
+    borderTop: "1px solid #000",
+    my: 2,
+  }}
+/>        <Box sx={{ mt: 0, mb: 2 }}>
           <Button
             component="a"
             href="https://instagram.com/isak.khans"
