@@ -10,9 +10,9 @@ export function Footer() {
     <Box
       sx={(theme: Theme) => ({
         px: 1,
-        py: 1,
         width: "80%",
         mx: "auto",
+        py: 1,
         mt: 2,
         backgroundColor: theme.palette.background.paper,
       })}
