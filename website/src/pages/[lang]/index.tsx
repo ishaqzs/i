@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import Button from "@mui/material/Button";
 
 import { Layout } from "../../components/Layout";
+import i18n from "../../i18n";
 import { getLanguages, getLocalCaption } from "../../i18n";
 import { HeroTitle } from "../../components/HeroTitle";
 
@@ -151,7 +152,7 @@ export function IndexLayout() {
         <Typography sx={{ width: "100%", textAlign: "start" }}>   {card.description} </Typography>
 <Typography sx={{ width: "100%", textAlign: "start" }}>
   {t("visit_site")}{" "}
-  {theme.direction === "rtl" ? (
+{i18n.language === "fa" || i18n.language === "ps" ? (
   <svg
     aria-hidden="true"
     viewBox="0 0 30 18"
