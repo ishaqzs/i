@@ -286,7 +286,6 @@ export function IndexLayout() {
 
 const Index = () => {
   const { t } = useTranslation(undefined, { keyPrefix: "index" });
-
   return (
     <Layout>
       <Head>
