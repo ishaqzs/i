@@ -139,7 +139,7 @@ export function IndexLayout() {
           component="img"
           src={card.image}
           alt={card.alt}
-          sx={{   width: 32,   height: 32,   objectFit: "contain",   alignSelf: "flex-start", }}
+          sx={{   width: 32,   height: 32,   objectFit: "cover",  borderRadius: "50%",  alignSelf: "flex-start", }}
         />
 <Typography
   variant="h6"
