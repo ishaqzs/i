@@ -1,17 +1,33 @@
 import Box from "@mui/material/Box";
 import { Theme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 export function Footer() {
   const { t } = useTranslation();
+  const footerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const instagramLink = document.querySelector(
+      'a[href="https://instagram.com/isak.khans"]',
+    );
+    const instagramContainer = instagramLink?.parentElement;
+    const footer = footerRef.current;
+
+    if (instagramContainer && footer && instagramContainer.parentElement !== footer) {
+      footer.prepend(instagramContainer);
+    }
+  }, []);
 
   return (
     <Box
+      ref={footerRef}
       sx={(theme: Theme) => ({
         px: 1,
         py: 1,
         mt: 2,
+        borderTop: `1px solid ${theme.palette.divider}`,
         backgroundColor: theme.palette.background.paper,
       })}
     >
