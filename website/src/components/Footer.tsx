@@ -25,7 +25,8 @@ export function Footer() {
       ref={footerRef}
       sx={(theme: Theme) => ({
         px: 1,
-        py: 1,
+        pt: 1.7,
+        pb: 1,
         mt: 2,
         borderTop: `1px solid ${theme.palette.divider}`, 
         width: "80%", 
