@@ -144,7 +144,11 @@ export function IndexLayout() {
 <Typography
   variant="h6"
   component="h3"
-  sx={{ width: "100%", textAlign: "start" }}
+  sx={{
+    width: "100%",
+    textAlign: "start",
+    whiteSpace: "pre-line",
+  }}
 >
   {card.title}
 </Typography>
