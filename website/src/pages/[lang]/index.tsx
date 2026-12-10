@@ -101,9 +101,9 @@ export function IndexLayout() {
         description: t("network_wakhan_description"),
       },
       {
-       href: t("network_zarghun_href"),
-        image: t("network_zarghun_image"),
-        alt: t("network_zarghun_alt"), 
+       href: t("network_zarghuna_href"),
+        image: t("network_zarghuna_image"),
+        alt: t("network_zarghuna_alt"), 
         title: t("network_zarghuna_title"),
         description: t("network_zarghuna_description"),
       },
