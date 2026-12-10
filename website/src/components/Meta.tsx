@@ -178,10 +178,10 @@ fa: {
         "اسحاق خان",
         "Isak Khan"
       ],
-      "jobTitle": 
-      "ماجراجو",
+     "jobTitle": [
+       "ماجراجو",
       "کارآفرین"
-        ],
+    ],
       "nationality": [
         {
           "@type": "Country",
@@ -256,10 +256,10 @@ no: {
         "Isakkhan",
         "Khan Isak"
       ],
-      "jobTitle": 
-      "eventyrer",
-      "entreprenør",
-      ],
+     "jobTitle": [
+        "eventyrer",
+       "entreprenør"
+     ],
       "nationality": [
         {
           "@type": "Country",
@@ -334,10 +334,10 @@ zh: {
         "伊萨克·汗",
         "Isak Khan"
       ],
-      "jobTitle": 
-        "探险",
-        "企业家",
-      ],
+ "jobTitle": [
+ "探险",
+ "企业家"
+ ],
       "nationality": [
         {
           "@type": "Country",
