@@ -181,6 +181,7 @@ fa: {
       "jobTitle": 
       "ماجراجو",
       "کارآفرین"
+        ],
       "nationality": [
         {
           "@type": "Country",
@@ -258,6 +259,7 @@ no: {
       "jobTitle": 
       "eventyrer",
       "entreprenør",
+      ],
       "nationality": [
         {
           "@type": "Country",
@@ -335,6 +337,7 @@ zh: {
       "jobTitle": 
         "探险",
         "企业家",
+      ],
       "nationality": [
         {
           "@type": "Country",
