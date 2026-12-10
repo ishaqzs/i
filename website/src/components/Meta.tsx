@@ -105,10 +105,11 @@ const structuredDataByLanguage = {
         "اسحاق خان ټکۍکام",
         "اسحاق خان کندهار"
       ],
-      "jobTitle": 
-        "انتيک‌ګرځند",
-        "کارجوړ"
-      "nationality": [
+"jobTitle": [
+  "انتيک‌ګرځند",
+  "کارجوړ"
+],
+"nationality": [
         {
           "@type": "Country",
           "name": "افغانستان"
