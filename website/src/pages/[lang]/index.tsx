@@ -51,7 +51,13 @@ export function IndexLayout() {
           </Grid>
         </Grid>
         <Box maxWidth="md" px={2}>
-          {t("font_description")}
+         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+  {t("bioText")
+    .split("\n\n")
+    .map((paragraph, index) => (
+      <Typography key={index}>{paragraph}</Typography>
+    ))}
+</Box>
 <Box
   component="hr"
   sx={{
