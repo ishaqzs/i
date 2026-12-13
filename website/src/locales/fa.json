@@ -7,7 +7,9 @@
     "docs": "راهنما",
     "home": "خانه",
     "lab": "آزمایشگاه",
-    "night_mode": "حالت شب"
+    "night_mode": "حالت شب",
+    "select_language": "انتخاب زبان"
+
   },
   "lab": {
     "all_combinations": "همه ترکیبات",
