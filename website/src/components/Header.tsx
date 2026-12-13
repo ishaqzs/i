@@ -53,7 +53,7 @@ export const Header = () => {
             <DocIcon fontSize="small" />
           </IconButton>
         </Link>
-        <Link href="/life">
+        <Link href="/lab">
           <IconButton
             size="large"
             sx={{ color: theme.palette.text.primary }}
