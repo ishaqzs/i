@@ -3,11 +3,12 @@
     "copyright": "©2026 IsakKhan.com - 版权所有"
   },
   "header": {
-    "day_mode": "Day mode",
-    "docs": "Documents",
-    "home": "Home",
-    "lab": "Lab",
-    "night_mode": "Night mode"
+    "day_mode": "日间模式",
+    "docs": "其他内容",
+    "home": "首页",
+    "lab": "坎大哈",
+    "night_mode": "夜间模式",
+    "select_language": "选择语言"
   },
   "lab": {
     "all_combinations": "All Combinations",
