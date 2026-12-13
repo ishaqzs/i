@@ -3,11 +3,12 @@
     "copyright": "©2026 IsakKhan.com - alle rettigheter forbeholdt"
   },
   "header": {
-    "day_mode": "Day mode",
-    "docs": "Documents",
+    "day_mode": "Dagmodus",
+    "docs": "Annet",
     "home": "Home",
-    "lab": "Lab",
-    "night_mode": "Night mode"
+    "lab": "Kandahar",
+    "night_mode": "Nattmodus"
+    "select_language": "Velg språk"
   },
   "lab": {
     "all_combinations": "All Combinations",
