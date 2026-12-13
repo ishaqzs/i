@@ -5,7 +5,7 @@ import { Layout } from "../../components/Layout";
 import { Lab } from "../../features/lab/Lab";
 
 const LabPage = () => {
-  const { t } = useTranslation(undefined, { keyPrefix: "lab" });
+  const { t } = useTranslation(undefined, { keyPrefix: "lifeTitle" });
   return (
     <Layout disableFooter>
       <Head>
