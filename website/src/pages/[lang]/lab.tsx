@@ -9,7 +9,7 @@ const LabPage = () => {
   return (
     <Layout disableFooter>
       <Head>
-        <title>{t("Life")}</title>
+        <title>{t("life")}</title>
       </Head>
       <Lab />
     </Layout>
