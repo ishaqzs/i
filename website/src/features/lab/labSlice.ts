@@ -27,7 +27,7 @@ export const initialState: LabState = {
   tnum: false,
   text: "",
   contentEditable: true,
-  selectedCollection: "pashto",
+  selectedCollection: "persian",
 };
 
 const labSlice = createSlice({
