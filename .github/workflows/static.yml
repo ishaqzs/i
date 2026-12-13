@@ -37,6 +37,9 @@ jobs:
       - name: Copy Instagram logo into Pages output
         run: cp ig.svg website/out/ig.svg
 
+      - name: Copy portrait SVG into Pages output
+        run: cp Isak_Khan.svg website/out/Isak_Khan.svg
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
