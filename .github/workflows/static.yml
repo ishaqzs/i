@@ -1,5 +1,4 @@
 name: Build and Deploy Next.js Website
-
 on:
   push:
     branches: ["master"]
