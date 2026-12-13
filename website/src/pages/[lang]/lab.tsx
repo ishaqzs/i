@@ -5,11 +5,11 @@ import { Layout } from "../../components/Layout";
 import { Lab } from "../../features/lab/Lab";
 
 const LabPage = () => {
-  const { t } = useTranslation(undefined, { keyPrefix: "lifeTitle" });
+  const { t } = useTranslation(undefined, { keyPrefix: "lab" });
   return (
     <Layout disableFooter>
       <Head>
-        <title>{t("life")}</title>
+        <title>{t("vazirmatn_font_labratory")}</title>
       </Head>
       <Lab />
     </Layout>
