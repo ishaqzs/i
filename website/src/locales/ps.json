@@ -3,11 +3,13 @@
     "copyright": "©۲۰۲۶ IsakKhan.com - ټول حقونه خوندي دي"
   },
   "header": {
-    "day_mode": "حالت روز",
-    "docs": "راهنما",
-    "home": "خانه",
-    "lab": "آزمایشگاه",
-    "night_mode": "حالت شب"
+    "day_mode": "رُڼا",
+    "docs": "نور شيان",
+    "home": "کور",
+    "lab": "کندهار",
+    "night_mode": "تاريکه",
+    "select_language": "ژبه ټاکل"
+
   },
   "lab": {
     "all_combinations": "همه ترکیبات",
