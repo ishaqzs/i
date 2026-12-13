@@ -7,7 +7,9 @@
     "docs": "Documents",
     "home": "Home",
     "lab": "Lab",
-    "night_mode": "Night mode"
+    "night_mode": "Night mode",
+    "select_language": "Select language"
+
   },
   "lab": {
     "all_combinations": "All Combinations",
