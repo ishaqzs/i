@@ -36,7 +36,7 @@ export const texts: Array<Text> = [
 ٩١٩٢٩٣٩٤٩٥٩٦٩٧٩٨٩٩٩٠`,
   },
   {
-    name: "persian",
+    name: "pashto",
     text: `ګټه په تاوان کيږي`,
   },
   {
