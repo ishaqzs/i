@@ -57,7 +57,7 @@ export const Header = () => {
           <IconButton
             size="large"
             sx={{ color: theme.palette.text.primary }}
-            title={t("lab")}
+            title={t("lifeTitle")}
           >
             <svg
               width="20"
