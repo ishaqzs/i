@@ -31,8 +31,8 @@ jobs:
         env:
           NEXT_PUBLIC_LAST_TAG_NAME: "33.003"
           NEXT_PUBLIC_CDN_URL: "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/"
-          NEXT_PUBLIC_BASE_PATH: "/i"
-        run: yarn build && yarn next export
+          NEXT_PUBLIC_BASE_PATH: ""
+run: yarn build && yarn next export
 
       - name: Copy Instagram logo into Pages output
         run: cp ig.svg website/out/ig.svg
