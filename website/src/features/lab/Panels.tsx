@@ -9,7 +9,7 @@ import { GlyphPanel } from "./GlyphPanel";
 
 const PANELS: Array<[string, React.FC]> = [
   ["font", React.memo(FontPanel)],
-  ["glyph", React.memo(GlyphPanel)],
+  ["glyph", React.memo(GlyphPanel)]
 ];
 
 export const Panels: FC = () => {
