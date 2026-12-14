@@ -35,4 +35,12 @@ export const texts: Array<Text> = [
 ٨١٨٢٨٣٨٤٨٥٨٦٨٧٨٨٨٩٨٠
 ٩١٩٢٩٣٩٤٩٥٩٦٩٧٩٨٩٩٩٠`,
   },
+  {
+    name: "arabic",
+    text: ``,
+  },
+  {
+    name: "urdu",
+    text: ` `,
+  },
 ];
