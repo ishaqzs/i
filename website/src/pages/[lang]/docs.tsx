@@ -21,7 +21,7 @@ const Index = ({ allDocs, lang }: Props) => {
   return (
     <Layout>
       <Head>
-        <title>صفحات راهنما | {SITE_NAME}</title>
+        <title>{SITE_NAME}</title>
       </Head>
       <Box
         sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}
