@@ -1,11 +1,3 @@
-  50 |         }}
-  51 |       >
-> 52 |           </ToggleButton>
-     |             ^
-  53 |         ))}
-  54 |       </ToggleButtonGroup>
-
-
 import React, { FC, useState } from "react";
 import Box from "@mui/material/Box";
 import ToggleButton from "@mui/material/ToggleButton";
