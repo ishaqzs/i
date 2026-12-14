@@ -26,7 +26,9 @@ export const Panels: FC = () => {
         // overflowX: "auto",
       }}
     >
-
+      <Box sx={{ maxWidth: "100%" }}>
+        <GlyphPanel />
+      </Box>
     </Box>
   );
 };
