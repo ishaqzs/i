@@ -8,7 +8,7 @@ import DocIcon from "@mui/icons-material/MenuBookOutlined";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 
-import Link from "../projects";
+import Link from "../Link";
 import { LanguageMenu } from "./LanguageMenu";
 import { useToggleTheme } from "../ToggleThemeContext";
 
@@ -53,7 +53,7 @@ export const Header = () => {
             <DocIcon fontSize="small" />
           </IconButton>
         </Link>
-        <Link href="/life">
+        <Link href="/projects">
           <IconButton
             size="large"
             sx={{ color: theme.palette.text.primary }}
