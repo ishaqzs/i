@@ -1,27 +1,12 @@
-import React, { FC, useState } from "react";
+import { FC } from "react";
 import Box from "@mui/material/Box";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import { useTheme } from "@mui/material/styles";
-import { useTranslation } from "react-i18next";
 
 import { GlyphPanel } from "./GlyphPanel";
 
-const PANELS: Array<[string, React.FC]> = [
-  ["glyph", React.memo(GlyphPanel)],
-];
-
 export const Panels: FC = () => {
   const theme = useTheme();
-  const { t } = useTranslation(undefined, {keyPrefix: 'lab'});
-  const [tab, setTab] = useState<string | null>("font");
 
-  const handleChange = (
-    event: React.MouseEvent<HTMLElement>,
-    newTab: string | null,
-  ) => {
-    setTab(newTab);
-  };
 
   return (
     <Box
@@ -41,37 +26,7 @@ export const Panels: FC = () => {
         // overflowX: "auto",
       }}
     >
-      <ToggleButtonGroup
-        value={tab}
-        onChange={handleChange}
-        exclusive
-        sx={{
-          mb: 2,
-          mx: 2,
-          border: 1,
-          borderColor: theme.palette.divider,
-          overflow: "hidden",
-          borderRadius: "25px",
-        }}
-      >
-        {PANELS.map(([name]) => (
-          <ToggleButton key={name} value={name} sx={{ border: "none" }}>
-            {t(name)}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
 
-      {PANELS.map(([name, Component]) => (
-        <Box
-          key={name}
-          sx={{
-            display: name !== tab ? "none" : "flex",
-            maxWidth: "100%",
-          }}
-        >
-          <Component />
-        </Box>
-      ))}
     </Box>
   );
 };
