@@ -13,7 +13,7 @@ import { LanguageMenu } from "./LanguageMenu";
 import { useToggleTheme } from "../ToggleThemeContext";
 
 export const Header = () => {
-  const { t } = useTranslation(undefined, {keyPrefix: 'header'});
+  const { t } = useTranslation(undefined, {keyPrefix: ''});
   const theme = useTheme();
   const toggleTheme = useToggleTheme();
 
