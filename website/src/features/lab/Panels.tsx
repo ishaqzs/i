@@ -5,11 +5,9 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 
-import { FontPanel } from "./FontPanel";
 import { GlyphPanel } from "./GlyphPanel";
 
 const PANELS: Array<[string, React.FC]> = [
-  ["font", React.memo(FontPanel)],
   ["glyph", React.memo(GlyphPanel)],
 ];
 
