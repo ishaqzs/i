@@ -1,3 +1,8 @@
+52 |         {PANELS.map(([name]) => (
+  53 |           <ToggleButton key={name} value={name} sx={{ border: "none" }}>
+  54 |             {t(name)}
+  55 |           </ToggleButton>
+
 import React, { FC, useState } from "react";
 import Box from "@mui/material/Box";
 import ToggleButton from "@mui/material/ToggleButton";
@@ -49,21 +54,6 @@ export const Panels: FC = () => {
           borderRadius: "25px",
         }}
       >
-        {PANELS.map(([name]) => (
-          <ToggleButton key={name} value={name} sx={{ border: "none" }}>
-            {t(name)}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
-
-      {PANELS.map(([name, Component]) => (
-        <Box
-          key={name}
-          sx={{
-            display: name !== tab ? "none" : "flex",
-            maxWidth: "100%",
-          }}
-        >
           <Component />
         </Box>
       ))}
