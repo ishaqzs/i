@@ -49,8 +49,6 @@ export const Panels: FC = () => {
           borderRadius: "25px",
         }}
       >
-          <ToggleButton key={name} value={name} sx={{ border: "none" }}>
-            {t(name)}
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
