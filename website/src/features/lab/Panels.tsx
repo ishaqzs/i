@@ -5,6 +5,9 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 
+const PANELS: Array<[string, React.FC]> = [
+  ["glyph", React.memo(GlyphPanel)],
+];
 
 export const Panels: FC = () => {
   const theme = useTheme();
@@ -47,6 +50,14 @@ export const Panels: FC = () => {
           borderColor: theme.palette.divider,
           overflow: "hidden",
           borderRadius: "25px",
+        }}
+      >
+        {PANELS.map(([name]) => (
+          <ToggleButton key={name} value={name} sx={{ border: "none" }}>
+            {t(name)}
+          </ToggleButton>
+        ))}
+      </ToggleButtonGroup>
 
       {PANELS.map(([name, Component]) => (
         <Box
