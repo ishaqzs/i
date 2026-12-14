@@ -6,21 +6,17 @@ import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 
 import { FontPanel } from "./FontPanel";
-import { SettingsPanel } from "./SettingsPanel";
-import { TextPanel } from "./TextPanel";
 import { GlyphPanel } from "./GlyphPanel";
 
 const PANELS: Array<[string, React.FC]> = [
   ["font", React.memo(FontPanel)],
-  ["settings", React.memo(SettingsPanel)],
-  ["text", React.memo(TextPanel)],
   ["glyph", React.memo(GlyphPanel)],
 ];
 
 export const Panels: FC = () => {
   const theme = useTheme();
   const { t } = useTranslation(undefined, {keyPrefix: 'lab'});
-  const [tab, setTab] = useState<string | null>("settings");
+  const [tab, setTab] = useState<string | null>("font");
 
   const handleChange = (
     event: React.MouseEvent<HTMLElement>,
