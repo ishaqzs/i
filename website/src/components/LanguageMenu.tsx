@@ -15,16 +15,18 @@ export function LanguageMenu() {
   const theme = useTheme();
   const router = useRouter();
   const { pathname, query, asPath } = router;
-  const kandaharSlugs: Record<string, string> = {
-    en: "kandahar",
-    fa: "قندهار",
-    ps: "کندهار",
-    no: "kandahar",
-    zh: "坎大哈",
+  const localizedSlugs: Record<string, Record<string, string>> = {
+    en: { kandahar: "kandahar", interests: "interests", projects: "projects" },
+    fa: { kandahar: "قندهار", interests: "علاقه‌مندی‌ها", projects: "پروژه‌ها" },
+    ps: { kandahar: "کندهار", interests: "لېوالتیاوې", projects: "پروژې" },
+    no: { kandahar: "kandahar", interests: "interesser", projects: "prosjekter" },
+    zh: { kandahar: "坎大哈", interests: "兴趣", projects: "项目" },
   };
-  const isKandaharArticle =
-    typeof query.slug === "string" &&
-    Object.values(kandaharSlugs).includes(query.slug);
+  const currentSlug = typeof query.slug === "string" ? query.slug : "";
+  const routeType = Object.keys(localizedSlugs).map((language) => Object.keys(localizedSlugs[language]).find((key) => localizedSlugs[language][key] === currentSlug)).find(Boolean);
+  const entrySlug = typeof query.entry === "string" ? query.entry : "";
+  const isSectionDetail = Boolean(routeType && entrySlug);
+  const destination = (language: string) => routeType ? localizedSlugs[language][routeType] : currentSlug;
 
   return (
     <PopupState variant="popover">
@@ -59,11 +61,9 @@ export function LanguageMenu() {
                   color: theme.palette.text.primary,
                 }}
                 href={
-                  isKandaharArticle
-                    ? { pathname, query: { ...query, slug: kandaharSlugs[lang] || kandaharSlugs.en } }
-                    : { pathname, query }
+                  routeType ? { pathname, query: { ...query, slug: destination(lang) } } : { pathname, query }
                 }
-                as={isKandaharArticle ? `/${lang}/${kandaharSlugs[lang] || kandaharSlugs.en}` : asPath}
+                as={routeType ? "/" + lang + "/" + destination(lang) + (isSectionDetail ? "/" + entrySlug : "") : asPath}
                 lang={lang}
                 onClick={() => {
                   popupState.close();
