@@ -1,4 +1,7 @@
 {
+  "routes": {
+    "projects": "projects"
+  },
   "footer": {
     "copyright": "©2026 IsakKhan.com - all Rights Reserved"
   },

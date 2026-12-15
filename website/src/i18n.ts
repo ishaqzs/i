@@ -51,6 +51,11 @@ export function getLanguages(): string[] {
   return Object.keys(resources);
 }
 
+export function getLocalizedRoute(lang: string, route: "projects"): string {
+  return resources[lang]?.translation?.routes?.[route] ||
+    resources.en.translation.routes[route];
+}
+
 export function getDefaultLang(): string {
   return "en";
 }
