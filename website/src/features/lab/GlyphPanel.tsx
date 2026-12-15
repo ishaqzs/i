@@ -125,7 +125,7 @@ export function GlyphPanel() {
       <Box
         sx={{
           overflowY: "auto",
-          maxHeight: "220px",
+          maxHeight: "260px",
           textAlign: "center",
           backgroundColor:
             theme.palette.mode === "light"
@@ -152,8 +152,8 @@ export function GlyphPanel() {
               component="button"
               onClick={() => handleGlyphClick(g)}
               sx={{
-                width: "92px",
-                minHeight: "68px",
+                width: "96px",
+                minHeight: "72px",
                 p: 0.5,
                 display: "flex",
                 flexDirection: "column",
@@ -171,7 +171,7 @@ export function GlyphPanel() {
               <Box component="span" sx={{ fontSize: "21px", lineHeight: 1.2 }}>
                 {g}
               </Box>
-              <Box component="span" sx={{ fontSize: "11px", lineHeight: 1.2 }}>
+              <Box component="span" sx={{ fontSize: "10px", lineHeight: 1.2, overflowWrap: "anywhere" }}>
                 {exampleWords[selectedCollection]?.[g] || "Explore"}
               </Box>
             </Box>
