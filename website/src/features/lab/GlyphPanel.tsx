@@ -107,14 +107,14 @@ export function GlyphPanel() {
   const { selectedCollection } = labState;
   const letters = getGlyphCollection(selectedCollection).letters;
 
-  const handleGlyphClick = (g: string, index: number) => {
+  const handleGlyphClick = (g: string) => {
     const title = exampleWords[selectedCollection]?.[g] || g;
     const article =
       selectedCollection === "persian" && kandaharArticles[title]
         ? kandaharArticles[title]
         : articleIntroductions[selectedCollection]?.(title) ||
           `${title} is the subject of this article. Explore its background, meaning, and connection to the topic.`;
-    dispatch(setText(`${title}\\n\\n${article}`));
+    dispatch(setText(`${title}\n\n${article}`));
     dispatch(setContentEditable(true));
   };
 
@@ -179,7 +179,7 @@ export function GlyphPanel() {
             <Box
               key={index}
               component="button"
-              onClick={() => handleGlyphClick(g, index)}
+              onClick={() => handleGlyphClick(g)}
               sx={{
                 width: "96px",
                 minHeight: "72px",
