@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import remark from "remark";
+import { remark } from "remark";
 import remarkRehype from "remark-rehype";
 import rehypeSanitize from "rehype-sanitize";
 import rehypeStringify from "rehype-stringify";
