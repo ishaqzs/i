@@ -9,16 +9,13 @@ import i18n, { getLanguages } from "./i18n";
 // Add support for the sx prop for consistency with the other branches.
 const Anchor = styled("a")({});
 
-type NextLinkComposedProps =
-  Omit<
-    React.AnchorHTMLAttributes<HTMLAnchorElement>,
-    "href" | "onClick" | "onMouseEnter" | "onTouchStart"
-  > &
-  Omit<NextLinkProps, "href" | "as"> & {
-    to: NextLinkProps["href"];
-    linkAs?: NextLinkProps["as"];
-    href?: NextLinkProps["href"];
-  };
+interface NextLinkComposedProps
+  extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">,
+    Omit<NextLinkProps, "href" | "as"> {
+  to: NextLinkProps["href"];
+  linkAs?: NextLinkProps["as"];
+  href?: NextLinkProps["href"];
+}
 
 export const NextLinkComposed = React.forwardRef<
   HTMLAnchorElement,
@@ -62,7 +59,7 @@ export type StyledLinkProps = {
   Omit<MuiLinkProps, "href">;
 
 // A styled version of the Next.js Link component:
-// https://nextjs.org
+// https://nextjs.org/docs/api-reference/next/link
 const StyledLink = React.forwardRef<HTMLAnchorElement, StyledLinkProps>(
   function Link(props, ref) {
     const {
@@ -129,7 +126,7 @@ function pathnameWithoutLang(pathname: string | null | undefined) {
     return parts.join("/");
   }
   // remove lang
-  return parts.length > 2 ? `/${parts.slice(2).join("/")}` : "/";
+  return parts.length > 2 ? parts.slice(2).join("/") : "/";
 }
 
 export type LinkProps = {
@@ -137,13 +134,14 @@ export type LinkProps = {
 } & StyledLinkProps;
 
 // A styled version of the Next.js Link component:
-// https://nextjs.org
+// https://nextjs.org/docs/api-reference/next/link
 const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(
   props,
   ref,
 ) {
   const { href, lang, as, ...other } = props;
 
+  // const router = useRouter();
   let pathname = typeof href === "string" ? href : href.pathname;
   if (as) pathname = as.toString();
 
@@ -152,16 +150,12 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(
     (href.indexOf("http") === 0 || href.indexOf("mailto:") === 0);
 
   const localeHref: string = !isExternal
-    ? (() => {
-        const targetLang = lang || i18n.language;
-        const cleanPath = lang ? pathnameWithoutLang(pathname) : pathname;
-        const normalizedPath = cleanPath?.startsWith("/")
-          ? cleanPath
-          : `/${cleanPath || ""}`;
-        return `/${targetLang}${normalizedPath === "/" ? "" : normalizedPath}`;
-      })()
+    ? lang
+      ? `/${lang}/${pathnameWithoutLang(pathname)}`
+      : `/${i18n.language}${pathname}`
     : href;
 
+  // console.log(localeHref);
   return <StyledLink href={localeHref} {...other} />;
 });
 
