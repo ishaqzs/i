@@ -96,21 +96,80 @@ const kandaharArticles: Record<string, string> = {
   Dand: "Dand is a district in Kandahar Province, close to Kandahar city. Its communities and settlements form part of the wider urban and agricultural area around the provincial capital. Learning about Dand helps build a fuller picture of Kandahar beyond the city centre, including its neighbouring districts and local communities.",
 };
 
+const localizedArticle: Record<string, (collection: string, title: string) => string> = {
+  ps: (collection, title) => {
+    const topics: Record<string, string> = {
+      arabic: "بدخشان د غرونو، درېو، سیندونو او بډایه سیمه‌ییزو دودونو لرونکې تاریخي سیمه ده.",
+      gilak: "متلونه او اصطلاحات داسې عبارتونه دي چې مانا یې تل د کلمو له ظاهري مانا سره برابره نه وي.",
+      jawi: "ناروې د خپلو fjordونو، غرونو، ساحلي ښارونو او شمالي طبیعت له امله مشهوره ده.",
+      kurdish: "خواړه د کورنۍ، مېلمه‌پالنې، سیمه‌ییزو موادو او کلتوري دودونو کیسې بیانوي.",
+      pashtu: "ژبې خلکو ته د پوهې، کیسو، هویت او کلتور د شریکولو لاره برابروي.",
+      persian: "کندهار د افغانستان له تاریخي مرکزونو څخه دی او د سوداګرۍ، کرنې او کلتور اوږد تاریخ لري.",
+      urdu: "هر ځای خپل طبیعت، خلک، تاریخ او دودونه لري.",
+    };
+    return `${title} د دې ټولګې یوه بېلګه ده. ${topics[collection] || "دا موضوع د لا زده کړې ارزښت لري."} د دې په اړه نور معلومات د سیمې له تاریخ او کلتور سره مرسته کوي.`;
+  },
+  fa: (collection, title) => {
+    const topics: Record<string, string> = {
+      arabic: "بدخشان منطقه‌ای کوهستانی با دره‌ها، رودخانه‌ها و سنت‌های محلی غنی است.",
+      gilak: "اصطلاحات و ضرب‌المثل‌ها عبارت‌هایی هستند که معنایشان همیشه از معنی ظاهری واژه‌ها فهمیده نمی‌شود.",
+      jawi: "نروژ به خاطر آبدره‌ها، کوه‌ها، شهرهای ساحلی و چشم‌اندازهای شمالی شناخته می‌شود.",
+      kurdish: "غذاها داستان‌هایی درباره خانواده، مهمان‌نوازی، مواد محلی و سنت‌های فرهنگی بازگو می‌کنند.",
+      pashtu: "زبان‌ها راهی برای به اشتراک گذاشتن دانش، داستان‌ها، هویت و فرهنگ هستند.",
+      persian: "قندهار از مراکز تاریخی افغانستان است و پیشینه‌ای طولانی در تجارت، کشاورزی و فرهنگ دارد.",
+      urdu: "هر مکان چشم‌اندازها، مردم، تاریخ و سنت‌های ویژه خود را دارد.",
+    };
+    return `${title} یکی از نمونه‌های این مجموعه است. ${topics[collection] || "این موضوع ارزش شناخت بیشتر را دارد."} بررسی آن راهی برای آشنایی با تاریخ و فرهنگ مرتبط است.`;
+  },
+  no: (collection, title) => {
+    const topics: Record<string, string> = {
+      arabic: "Badakhshan er en fjellrik region med daler, elver og rike lokale tradisjoner.",
+      gilak: "Idiomer er uttrykk der betydningen ofte er annerledes enn den bokstavelige betydningen av ordene.",
+      jawi: "Norge er kjent for fjorder, fjell, kystsamfunn og storslåtte nordlige landskap.",
+      kurdish: "Mat forteller historier om familie, gjestfrihet, lokale råvarer og kulturtradisjoner.",
+      pashtu: "Språk gjør det mulig å dele kunnskap, historier, identitet og kultur.",
+      persian: "Kandahar er et av Afghanistans historiske sentre, med en lang historie innen handel, jordbruk og kultur.",
+      urdu: "Hvert sted har sitt eget landskap, sine mennesker, sin historie og sine tradisjoner.",
+    };
+    return `${title} er et eksempel i denne samlingen. ${topics[collection] || "Dette er et tema det er verdt å utforske."} Det gir et utgangspunkt for å lære mer om tilhørende historie og kultur.`;
+  },
+  zh: (collection, title) => {
+    const topics: Record<string, string> = {
+      arabic: "巴达赫尚是一个多山的地区，以山谷、河流和丰富的地方传统而闻名。",
+      gilak: "习语是具有特定含义的表达，其意思往往不能从字面直接理解。",
+      jawi: "挪威以峡湾、山脉、沿海社区和壮丽的北方景观闻名。",
+      kurdish: "食物承载着家庭、待客之道、当地食材和文化传统的故事。",
+      pashtu: "语言帮助人们分享知识、故事、身份认同和文化。",
+      persian: "坎大哈是阿富汗的历史中心之一，拥有悠久的贸易、农业和文化历史。",
+      urdu: "每个地方都有独特的风景、人群、历史和传统。",
+    };
+    return `${title}是本主题中的一个例子。 ${topics[collection] || "这个主题值得进一步了解。"}通过探索它，可以进一步认识相关的历史与文化。`;
+  },
+};
+
 export function GlyphPanel() {
   const theme = useTheme();
-  const { t } = useTranslation(undefined, { keyPrefix: "lab" });
+  const { t, i18n } = useTranslation(undefined, { keyPrefix: "lab" });
   const dispatch = useDispatch();
   const labState: LabState = useSelector(
     (state: RootState) => state.labReducer,
     (prev, next) => prev.selectedCollection === next.selectedCollection,
   );
   const { selectedCollection } = labState;
-  const letters = getGlyphCollection(selectedCollection).letters;
+  const locale = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0];
+  const localAlphabets: Record<string, string[]> = {
+    ps: "ا ب پ ت ټ ث ج ځ چ څ ح خ د ډ ذ ر ړ ز ژ ږ س ش ښ ص ض ط ظ ع غ ف ق ک ګ ل م ن ڼ و ه ء ي".split(" "),
+    fa: "ا ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی".split(" "),
+    no: "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ".split(""),
+    zh: "阿 巴 北 京 长 大 鄂 福 广 海 吉 开 兰 明 南 欧 平 青 日 上 天 乌 西 云 中".split(" "),
+  };
+  const letters = localAlphabets[locale] || getGlyphCollection(selectedCollection).letters;
 
   const handleGlyphClick = (g: string) => {
     const title = exampleWords[selectedCollection]?.[g] || g;
-    const article =
-      selectedCollection === "persian" && kandaharArticles[title]
+    const article = locale !== "en" && localizedArticle[locale]
+      ? localizedArticle[locale](selectedCollection, title)
+      : selectedCollection === "persian" && kandaharArticles[title]
         ? kandaharArticles[title]
         : articleIntroductions[selectedCollection]?.(title) ||
           `${title} is the subject of this article. Explore its background, meaning, and connection to the topic.`;
