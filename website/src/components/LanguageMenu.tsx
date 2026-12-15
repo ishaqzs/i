@@ -15,6 +15,16 @@ export function LanguageMenu() {
   const theme = useTheme();
   const router = useRouter();
   const { pathname, query, asPath } = router;
+  const kandaharSlugs: Record<string, string> = {
+    en: "kandahar",
+    fa: "قندهار",
+    ps: "کندهار",
+    no: "kandahar",
+    zh: "坎大哈",
+  };
+  const isKandaharArticle =
+    typeof query.slug === "string" &&
+    Object.values(kandaharSlugs).includes(query.slug);
 
   return (
     <PopupState variant="popover">
@@ -48,8 +58,12 @@ export function LanguageMenu() {
                   textDecoration: "none",
                   color: theme.palette.text.primary,
                 }}
-                href={{ pathname, query }}
-                as={asPath}
+                href={
+                  isKandaharArticle
+                    ? `/${kandaharSlugs[lang] || kandaharSlugs.en}`
+                    : { pathname, query }
+                }
+                as={isKandaharArticle ? undefined : asPath}
                 lang={lang}
                 onClick={() => {
                   popupState.close();
