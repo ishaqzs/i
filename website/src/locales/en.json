@@ -81,5 +81,9 @@
     "list_source": "Source of this list",
     "order_by": "Order by",
     "other_free_fonts": "Other free fonts"
+  },
+  "sections": {
+    "interests_slug": "interests",
+    "projects_slug": "projects"
   }
 }
