@@ -4,18 +4,21 @@ import { useRouter } from "next/router";
 import NextLink, { LinkProps as NextLinkProps } from "next/link";
 import MuiLink, { LinkProps as MuiLinkProps } from "@mui/material/Link";
 import { styled } from "@mui/material/styles";
-import i18n, { getLanguages } from "./i18n";
+import i18n, { getLanguages, getLocalizedRoute } from "./i18n";
 
 // Add support for the sx prop for consistency with the other branches.
 const Anchor = styled("a")({});
 
-interface NextLinkComposedProps
-  extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">,
-    Omit<NextLinkProps, "href" | "as"> {
-  to: NextLinkProps["href"];
-  linkAs?: NextLinkProps["as"];
-  href?: NextLinkProps["href"];
-}
+type NextLinkComposedProps =
+  Omit<
+    React.AnchorHTMLAttributes<HTMLAnchorElement>,
+    "href" | "onClick" | "onMouseEnter" | "onTouchStart"
+  > &
+  Omit<NextLinkProps, "href" | "as"> & {
+    to: NextLinkProps["href"];
+    linkAs?: NextLinkProps["as"];
+    href?: NextLinkProps["href"];
+  };
 
 export const NextLinkComposed = React.forwardRef<
   HTMLAnchorElement,
@@ -128,7 +131,23 @@ function pathnameWithoutLang(pathname: string | null | undefined) {
   // remove lang
   return parts.length > 2 ? parts.slice(2).join("/") : "/";
 }
+function localizePathname(pathname: string | null | undefined, lang: string) {
+  if (!pathname) {
+    return "/";
+  }
 
+  const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const [slug, ...rest] = normalized.slice(1).split("/");
+  const knownProjectsSlugs = getLanguages().map((language) =>
+    getLocalizedRoute(language, "projects"),
+  );
+
+  if (slug === "projects" || knownProjectsSlugs.includes(slug)) {
+    return `/${getLocalizedRoute(lang, "projects")}${rest.length ? `/${rest.join("/")}` : ""}`;
+  }
+
+  return normalized;
+}
 export type LinkProps = {
   lang?: string;
 } & StyledLinkProps;
@@ -150,9 +169,15 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(
     (href.indexOf("http") === 0 || href.indexOf("mailto:") === 0);
 
   const localeHref: string = !isExternal
-    ? lang
-      ? `/${lang}/${pathnameWithoutLang(pathname)}`
-      : `/${i18n.language}${pathname}`
+    ? (() => {
+        const targetLang = lang || i18n.language;
+        const localizedPath =
+          localizePathname(
+            lang ? pathnameWithoutLang(pathname) : pathname,
+            targetLang,
+          );
+        return `/${targetLang}${localizedPath === "/" ? "" : localizedPath}`;
+      })()
     : href;
 
   // console.log(localeHref);
