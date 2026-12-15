@@ -89,3 +89,17 @@ export function getFeed(lang: string, section: "interests" | "projects"): Entry[
 export function getEntry(lang: string, section: "interests" | "projects", id: string): Entry | undefined {
   return getFeed(lang, section).find((item) => item.id === id);
 }
+
+export const travelSlugs: Record<string, string> = {
+  en: "travel",
+  fa: "سفر",
+  ps: "سفر",
+  no: "reise",
+  zh: "旅行",
+};
+export function getTravelSlug(lang: string): string {
+  return travelSlugs[lang] || travelSlugs.en;
+}
+export function getCanonicalEntryId(lang: string, slug: string): string {
+  return slug === getTravelSlug(lang) ? "travel" : slug;
+}
