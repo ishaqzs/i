@@ -3,6 +3,9 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
+import { useRouter } from "next/router";
+import { sections, sectionTitles, getFeed } from "../../lib/sectionData";
+import { SectionFeed } from "../../components/SectionFeed";
 
 import { Layout } from "../../components/Layout";
 
@@ -149,9 +152,15 @@ const articles: Record<string, Article> = {
 
 const KandaharPage = () => {
   const { i18n } = useTranslation();
+  const router = useRouter();
   const locale = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0];
   const article = articles[locale] || articles.en;
   const isRtl = locale === "fa" || locale === "ps";
+  const currentSlug = typeof router.query.slug === "string" ? router.query.slug : "";
+  const section = (["interests", "projects"] as const).find((key) => sections[locale]?.[key] === currentSlug);
+  if (section) {
+    return <SectionFeed title={sectionTitles[locale]?.[section] || sectionTitles.en[section]} lang={locale} slug={currentSlug} items={getFeed(locale, section)} rtl={isRtl} />;
+  }
 
   return (
     <Layout>
@@ -196,17 +205,11 @@ export async function getStaticProps({ params }: { params: { lang: string; slug:
 }
 
 export function getStaticPaths() {
-  const slugs: Record<string, string> = {
-    en: "kandahar",
-    fa: "قندهار",
-    ps: "کندهار",
-    no: "kandahar",
-    zh: "坎大哈",
-  };
-  return {
-    fallback: false,
-    paths: Object.entries(slugs).map(([lang, slug]) => ({
-      params: { lang, slug },
-    })),
-  };
+  const kandahar: Record<string, string> = { en: "kandahar", fa: "قندهار", ps: "کندهار", no: "kandahar", zh: "坎大哈" };
+  const paths = Object.keys(sections).flatMap((lang) => [
+    { params: { lang, slug: kandahar[lang] } },
+    { params: { lang, slug: sections[lang].interests } },
+    { params: { lang, slug: sections[lang].projects } },
+  ]);
+  return { fallback: false, paths };
 }
