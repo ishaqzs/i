@@ -205,9 +205,7 @@ export async function getStaticProps({ params }: { params: { lang: string; slug:
 }
 
 export function getStaticPaths() {
-  const kandahar: Record<string, string> = { en: "kandahar", fa: "قندهار", ps: "کندهار", no: "kandahar", zh: "坎大哈" };
   const paths = Object.keys(sections).flatMap((lang) => [
-    { params: { lang, slug: kandahar[lang] } },
     { params: { lang, slug: sections[lang].interests } },
     { params: { lang, slug: sections[lang].projects } },
   ]);
