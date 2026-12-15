@@ -18,6 +18,6 @@ export const glyphCollections: GlyphCollections = {
   gilak: { letters: [...englishAlphabet], numbers: [], signs: [] },
   pashtu: { letters: [...englishAlphabet], numbers: [], signs: [] },
   jawi: { letters: [...englishAlphabet], numbers: [], signs: [] },
-} as const;
+};
 
 export const marks = "ّ َ ِ ُ ً ٍ ٌ ْ ٓ ٰ ‌ ٔ".split(" ");
