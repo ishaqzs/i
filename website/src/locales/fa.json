@@ -89,5 +89,9 @@
     "order_by": "ترتیب بر مبنای",
     "toman_payment": "پرداخت وجه تومانی",
     "toman": "تومان"
+  },
+  "sections": {
+    "interests_slug": "علاقه‌مندی‌ها",
+    "projects_slug": "پروژه‌ها"
   }
 }
