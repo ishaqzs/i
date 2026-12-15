@@ -8,6 +8,14 @@ import { Layout } from "../../../components/Layout";
 import { getEntry, sections } from "../../../lib/sectionData";
 import { travelCountries } from "../../../lib/travelCountries";
 
+const isakNames: Record<string, string> = { en: "Isak Khan", fa: "اسحاق خان", ps: "اسحاق خان", no: "Isak Khan", zh: "伊萨克·汗" };
+const nativeLocales: Record<string, string> = {
+  af:"ps", al:"sq", dz:"ar", ad:"ca", ao:"pt", ag:"en", ar:"es", am:"hy", au:"en", at:"de", az:"az", bs:"en", bh:"ar", bd:"bn", bb:"en", by:"be", be:"nl", bz:"en", bj:"fr", bt:"dz", bo:"es", ba:"bs", bw:"en", br:"pt", bn:"ms", bg:"bg", bf:"fr", bi:"rn", cv:"pt", kh:"km", cm:"fr", ca:"en", cf:"fr", td:"fr", cl:"es", cn:"zh", co:"es", km:"ar", cg:"fr", cr:"es", ci:"fr", hr:"hr", cu:"es", cy:"el", cz:"cs", cd:"fr", dk:"da", dj:"fr", dm:"en", do:"es", ec:"es", eg:"ar", sv:"es", gq:"es", er:"ti", ee:"et", sz:"en", et:"am", fj:"en", fi:"fi", fr:"fr", ga:"fr", gm:"en", ge:"ka", de:"de", gh:"en", gr:"el", gd:"en", gt:"es", gn:"fr", gw:"pt", gy:"en", ht:"fr", hn:"es", hu:"hu", is:"is", in:"hi", id:"id", ir:"fa", iq:"ar", ie:"ga", it:"it", jm:"en", jp:"ja", jo:"ar", kz:"kk", ke:"sw", ki:"en", kw:"ar", kg:"ky", la:"lo", lv:"lv", lb:"ar", ls:"en", lr:"en", ly:"ar", li:"de", lt:"lt", lu:"lb", mg:"mg", mw:"ny", my:"ms", mv:"dv", ml:"fr", mt:"mt", mh:"en", mr:"ar", mu:"en", mx:"es", fm:"en", md:"ro", mc:"fr", mn:"mn", me:"sr", ma:"ar", mz:"pt", mm:"my", na:"en", nr:"en", np:"ne", nl:"nl", nz:"en", ni:"es", ne:"fr", ng:"en", kp:"ko", mk:"mk", no:"no", om:"ar", pk:"ur", pw:"en", pa:"es", pg:"en", py:"es", pe:"es", ph:"fil", pl:"pl", pt:"pt", qa:"ar", ro:"ro", ru:"ru", rw:"rw", kn:"en", lc:"en", vc:"en", ws:"sm", sm:"it", st:"pt", sa:"ar", sn:"fr", rs:"sr", sc:"en", sl:"en", sg:"en", sk:"sk", si:"sl", sb:"en", so:"so", za:"zu", kr:"ko", ss:"en", es:"es", lk:"si", sd:"ar", sr:"nl", se:"sv", ch:"de", sy:"ar", tj:"tg", tz:"sw", th:"th", tl:"pt", tg:"fr", to:"to", tt:"en", tn:"ar", tr:"tr", tm:"tk", tv:"en", ug:"sw", ua:"uk", ae:"ar", gb:"en", us:"en", uy:"es", uz:"uz", vu:"bi", va:"it", ve:"es", vn:"vi", ye:"ar", zm:"en", zw:"sn", ps:"ar", xk:"sq"
+};
+const localCountryName = (code: string) => {
+  const locale = nativeLocales[code] || "en";
+  return new Intl.DisplayNames([locale], { type: "region" }).of(code.toUpperCase()) || code.toUpperCase();
+};
 const sectionNames: Record<string, { interests: string; projects: string }> = {
   en: { interests: "Interests", projects: "Projects" },
   fa: { interests: "علاقه‌مندی‌ها", projects: "پروژه‌ها" },
@@ -55,11 +63,15 @@ export default function FeedEntryPage({ lang, section, entryId }: { lang: string
                     <Box sx={{ flex: 1, minWidth: 0 }}>
                       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.75 }}>
                         <Box component="img" src="/Isak_Khan.svg" alt="Isak Khan" sx={{ width: 20, height: 20, objectFit: "contain", borderRadius: "50%" }} />
-                        <Typography variant="caption" color="text.secondary">Isak Khan</Typography>
+                        <Typography variant="caption" color="text.secondary">{isakNames[lang] || isakNames.en}</Typography>
                       </Box>
-                      <Typography component="h2" variant="h6" sx={{ fontWeight: 650 }}>{country.name}</Typography>
+                      <Typography component="h2" variant="h6" sx={{ fontWeight: 650 }}>
+                        <Box component="a" href={`https://${(nativeLocales[country.code] || "en").split("-")[0]}.wikipedia.org/wiki/${encodeURIComponent(localCountryName(country.code).replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer" sx={{ color: "inherit", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+                          {localCountryName(country.code)}
+                        </Box>
+                      </Typography>
                     </Box>
-                    <Box component="img" src={`https://flagcdn.com/w320/${country.code}.png`} alt={`${country.name} flag`} loading="lazy" sx={{ width: { xs: 104, sm: 148 }, height: { xs: 70, sm: 96 }, objectFit: "contain", borderRadius: 1, flexShrink: 0, backgroundColor: "action.hover" }} />
+                    <Box component="img" src={`https://flagcdn.com/w320/${country.code}.png`} alt={`${localCountryName(country.code)} flag`} loading="lazy" sx={{ width: { xs: 104, sm: 148 }, height: { xs: 70, sm: 96 }, objectFit: "contain", borderRadius: 1, flexShrink: 0, backgroundColor: "action.hover" }} />
                   </Box>
                 ))}
               </Box>
