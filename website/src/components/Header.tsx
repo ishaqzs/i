@@ -17,6 +17,14 @@ export const Header = () => {
   const { t, i18n } = useTranslation(undefined, {keyPrefix: ''});
   const theme = useTheme();
   const toggleTheme = useToggleTheme();
+  const lang = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0];
+  const sectionSlugs: Record<string, { interests: string; projects: string }> = {
+    en: { interests: "interests", projects: "projects" },
+    fa: { interests: "علاقه‌مندی‌ها", projects: "پروژه‌ها" },
+    ps: { interests: "لېوالتیاوې", projects: "پروژې" },
+    no: { interests: "interesser", projects: "prosjekter" },
+    zh: { interests: "兴趣", projects: "项目" },
+  };
 
 
   return (
