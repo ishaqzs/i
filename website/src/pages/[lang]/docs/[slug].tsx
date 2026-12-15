@@ -1,43 +1,85 @@
 import Head from "next/head";
-import { useTranslation } from "react-i18next";
+import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
+import remark from "remark";
+import remarkRehype from "remark-rehype";
+import rehypeSanitize from "rehype-sanitize";
+import rehypeStringify from "rehype-stringify";
 
+import { getDocBySlug, getDocSlugs } from "../../../lib/api";
+import { getLanguages } from "../../../i18n";
 import { Layout } from "../../../components/Layout";
-import { Lab } from "../../../features/lab/Lab";
-import { getLanguages, getLocalizedRoute } from "../../../i18n";
 
-const LabPage = () => {
-  const { t } = useTranslation(undefined, { keyPrefix: "lab" });
-  return (
-    <Layout disableFooter>
-      <Head>
-        <title>{t("vazirmatn_font_labratory")}</title>
-      </Head>
-      <Lab />
-    </Layout>
-  );
+type PageProps = {
+  lang: string;
+  title: string;
+  contentHtml: string;
 };
 
-export default LabPage;
+const DocPage = ({ title, contentHtml }: PageProps) => (
+  <Layout>
+    <Head>
+      <title>{title}</title>
+    </Head>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        px: 2,
+        py: 3,
+      }}
+    >
+      <Box sx={{ width: "100%", maxWidth: 900 }}>
+        <Typography variant="h4" component="h1" sx={{ mb: 3 }}>
+          {title}
+        </Typography>
+        <Box
+          component="article"
+          sx={{
+            "& img": { maxWidth: "100%", height: "auto" },
+            "& pre": { overflowX: "auto", p: 2 },
+            "& table": { display: "block", overflowX: "auto", maxWidth: "100%" },
+          }}
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
+        />
+      </Box>
+    </Box>
+  </Layout>
+);
 
-export async function getStaticProps({ params }: { params: { lang: string; slug: string } }) {
-  const expectedSlug = getLocalizedRoute(params.lang, "projects");
-  if (params.slug !== expectedSlug) {
-    return { notFound: true };
-  }
+export default DocPage;
+
+export async function getStaticProps({
+  params,
+}: {
+  params: { lang: string; slug: string };
+}) {
+  const doc = getDocBySlug(params.slug, ["title", "content"]);
+  const processedContent = await remark()
+    .use(remarkRehype)
+    .use(rehypeSanitize)
+    .use(rehypeStringify)
+    .process(doc.content);
 
   return {
-    props: { lang: params.lang, slug: params.slug },
+    props: {
+      lang: params.lang,
+      title: doc.title,
+      contentHtml: processedContent.toString(),
+    },
   };
 }
 
 export function getStaticPaths() {
+  const slugs = getDocSlugs().map((fileName) =>
+    fileName.replace(/\\.md$/, ""),
+  );
+
   return {
     fallback: false,
-    paths: getLanguages().map((lang) => ({
-      params: {
-        lang,
-        slug: getLocalizedRoute(lang, "projects"),
-      },
-    })),
+    paths: getLanguages().flatMap((lang) =>
+      slugs.map((slug) => ({ params: { lang, slug } })),
+    ),
   };
 }
