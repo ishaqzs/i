@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import NextLink, { LinkProps as NextLinkProps } from "next/link";
 import MuiLink, { LinkProps as MuiLinkProps } from "@mui/material/Link";
 import { styled } from "@mui/material/styles";
-import i18n, { getLanguages, getLocalizedRoute } from "./i18n";
+import i18n, { getLanguages } from "./i18n";
 
 // Add support for the sx prop for consistency with the other branches.
 const Anchor = styled("a")({});
@@ -62,7 +62,7 @@ export type StyledLinkProps = {
   Omit<MuiLinkProps, "href">;
 
 // A styled version of the Next.js Link component:
-// https://nextjs.org/docs/api-reference/next/link
+// https://nextjs.org
 const StyledLink = React.forwardRef<HTMLAnchorElement, StyledLinkProps>(
   function Link(props, ref) {
     const {
@@ -129,25 +129,7 @@ function pathnameWithoutLang(pathname: string | null | undefined) {
     return parts.join("/");
   }
   // remove lang
-  return parts.length > 2 ? parts.slice(2).join("/") : "/";
-}
-
-function localizePathname(pathname: string | null | undefined, lang: string) {
-  if (!pathname) {
-    return "/";
-  }
-
-  const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
-  const [slug, ...rest] = normalized.slice(1).split("/");
-  const knownProjectsSlugs = getLanguages().map((language) =>
-    getLocalizedRoute(language, "projects"),
-  );
-
-  if (slug === "projects" || knownProjectsSlugs.includes(slug)) {
-    return `/${getLocalizedRoute(lang, "projects")}${rest.length ? `/${rest.join("/")}` : ""}`;
-  }
-
-  return normalized;
+  return parts.length > 2 ? `/${parts.slice(2).join("/")}` : "/";
 }
 
 export type LinkProps = {
@@ -155,14 +137,13 @@ export type LinkProps = {
 } & StyledLinkProps;
 
 // A styled version of the Next.js Link component:
-// https://nextjs.org/docs/api-reference/next/link
+// https://nextjs.org
 const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(
   props,
   ref,
 ) {
   const { href, lang, as, ...other } = props;
 
-  // const router = useRouter();
   let pathname = typeof href === "string" ? href : href.pathname;
   if (as) pathname = as.toString();
 
@@ -173,16 +154,14 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(
   const localeHref: string = !isExternal
     ? (() => {
         const targetLang = lang || i18n.language;
-        const localizedPath =
-          localizePathname(
-            lang ? pathnameWithoutLang(pathname) : pathname,
-            targetLang,
-          );
-        return `/${targetLang}${localizedPath === "/" ? "" : localizedPath}`;
+        const cleanPath = lang ? pathnameWithoutLang(pathname) : pathname;
+        const normalizedPath = cleanPath?.startsWith("/")
+          ? cleanPath
+          : `/${cleanPath || ""}`;
+        return `/${targetLang}${normalizedPath === "/" ? "" : normalizedPath}`;
       })()
     : href;
 
-  // console.log(localeHref);
   return <StyledLink href={localeHref} {...other} />;
 });
 
