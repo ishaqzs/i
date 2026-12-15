@@ -24,10 +24,5 @@ export const Panels: FC = () => {
         borderColor: theme.palette.divider,
         // overflowX: "auto",
       }}
-    >
-      <Box sx={{ maxWidth: "100%" }}>
-        <GlyphPanel />
-      </Box>
-    </Box>
   );
 };
