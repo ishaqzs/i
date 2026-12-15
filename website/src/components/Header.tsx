@@ -13,9 +13,12 @@ import { LanguageMenu } from "./LanguageMenu";
 import { useToggleTheme } from "../ToggleThemeContext";
 
 export const Header = () => {
-  const { t } = useTranslation(undefined, {keyPrefix: ''});
+  const { t, i18n } = useTranslation(undefined, {keyPrefix: ''});
   const theme = useTheme();
   const toggleTheme = useToggleTheme();
+  const slugs: Record<string, string> = { en: 'kandahar', fa: 'قندهار', ps: 'کندهار', no: 'kandahar', zh: '坎大哈' };
+  const currentLanguage = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
+  const kandaharPath = `/${slugs[currentLanguage] || slugs.en}`;
 
   return (
     <AppBar
@@ -53,7 +56,7 @@ export const Header = () => {
             <DocIcon fontSize="small" />
           </IconButton>
         </Link>
-        <Link href="/kandahar">
+        <Link href={kandaharPath}>
           <IconButton
             size="large"
             sx={{ color: theme.palette.text.primary }}
