@@ -9,7 +9,9 @@
     "lab": "Kandahar",
     "night_mode": "Nattmodus",
     "select_language": "Velg språk",
-    "kandahar": "Kandahar"
+    "kandahar": "Kandahar",
+    "interests": "Interesser",
+    "projects": "Prosjekter"
   },
   "lab": {
     "all_combinations": "All Combinations",
@@ -89,5 +91,9 @@
     "payment_title": "❤️ If you want to donate for the work done:",
     "toman_payment": "Toman donation",
     "toman": "Toman"
+  },
+  "sections": {
+    "interests_slug": "interesser",
+    "projects_slug": "prosjekter"
   }
 }
