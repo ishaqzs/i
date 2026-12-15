@@ -6,7 +6,7 @@ import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import Box from "@mui/material/Box";
 
-import { createCombinationsText, getGlyphCollection, getGlyphCollections } from "./glyphsLib";
+import { getGlyphCollection, getGlyphCollections } from "./glyphsLib";
 import { setText, setContentEditable, setSelectedCollection } from "./labSlice";
 import { RootState } from "./reducers";
 import { LabState } from "./labSlice";
@@ -73,6 +73,29 @@ const exampleWords: Record<string, Record<string, string>> = {
   },
 };
 
+
+const articleIntroductions: Record<string, (title: string) => string> = {
+  arabic: (title) =>
+    `${title} is a place name connected with the Badakhshan region. Badakhshan is known for its high mountain landscapes, valleys, rivers, and communities with rich local traditions. Exploring places such as ${title} is one way to learn about the region's geography and cultural diversity.`,
+  gilak: (title) =>
+    `“${title}” is an English idiom: a phrase whose meaning is different from the literal meaning of its individual words. Idioms are an important part of everyday conversation because they make language expressive and memorable. Learning when and how to use “${title}” can help you understand natural English.`,
+  jawi: (title) =>
+    `${title} is one of the Norwegian place names and destinations in this collection. Norway is known for its fjords, mountains, coastal communities, and distinctive northern landscapes. Learning about ${title} offers a starting point for exploring Norwegian geography and culture.`,
+  kurdish: (title) =>
+    `${title} is a food or dish in this collection of favourite foods. Food carries stories about family, hospitality, local ingredients, and traditions. Discovering how ${title} is prepared and enjoyed is a delicious way to learn about culinary cultures.`,
+  pashtu: (title) =>
+    `${title} is a language in this collection. Languages help people share knowledge, stories, identity, and culture. Learning where ${title} is spoken and how it relates to other languages is a useful first step toward understanding the world's linguistic diversity.`,
+  persian: (title) =>
+    `${title} is included in this collection about Kandahar and its surrounding region. Kandahar is one of Afghanistan's historic centres, with a long history, important trade routes, and a distinctive cultural life. This article is a starting point for learning about ${title} and its connection to the wider Kandahar area.`,
+  urdu: (title) =>
+    `${title} is a destination in this collection of favourite places. Every place has its own landscapes, people, history, and traditions. Exploring ${title} can inspire further learning about the region and the experiences that make it memorable.`,
+};
+
+const kandaharArticles: Record<string, string> = {
+  Arghandab: "Arghandab is a district in Kandahar Province, northwest of Kandahar city. The Arghandab River flows through the area, supporting agriculture and well-known orchards. The district is an important part of the wider Kandahar region, whose history and everyday life are closely connected with farming, trade, and the surrounding landscape.",
+  Dand: "Dand is a district in Kandahar Province, close to Kandahar city. Its communities and settlements form part of the wider urban and agricultural area around the provincial capital. Learning about Dand helps build a fuller picture of Kandahar beyond the city centre, including its neighbouring districts and local communities.",
+};
+
 export function GlyphPanel() {
   const theme = useTheme();
   const { t } = useTranslation(undefined, { keyPrefix: "lab" });
@@ -84,8 +107,14 @@ export function GlyphPanel() {
   const { selectedCollection } = labState;
   const letters = getGlyphCollection(selectedCollection).letters;
 
-  const handleGlyphClick = (g: string) => {
-    dispatch(setText(createCombinationsText(getGlyphCollection(selectedCollection), g)));
+  const handleGlyphClick = (g: string, index: number) => {
+    const title = exampleWords[selectedCollection]?.[g] || g;
+    const article =
+      selectedCollection === "persian" && kandaharArticles[title]
+        ? kandaharArticles[title]
+        : articleIntroductions[selectedCollection]?.(title) ||
+          `${title} is the subject of this article. Explore its background, meaning, and connection to the topic.`;
+    dispatch(setText(`${title}\\n\\n${article}`));
     dispatch(setContentEditable(true));
   };
 
@@ -150,7 +179,7 @@ export function GlyphPanel() {
             <Box
               key={index}
               component="button"
-              onClick={() => handleGlyphClick(g)}
+              onClick={() => handleGlyphClick(g, index)}
               sx={{
                 width: "96px",
                 minHeight: "72px",
