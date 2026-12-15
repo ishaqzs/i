@@ -5,11 +5,9 @@ import { useTranslation } from "react-i18next";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 
 import {
   createCombinationsText,
-  createGlyphsText,
   getGlyphCollection,
   getGlyphCollections,
 } from "./glyphsLib";
@@ -19,7 +17,7 @@ import { LabState } from "./labSlice";
 
 export function GlyphPanel() {
   const theme = useTheme();
-  const { t } = useTranslation(undefined, {keyPrefix: 'lab'});
+  const { t } = useTranslation(undefined, { keyPrefix: "lab" });
   const dispatch = useDispatch();
   const labState: LabState = useSelector(
     (state: RootState) => state.labReducer,
@@ -33,22 +31,6 @@ export function GlyphPanel() {
         createCombinationsText(getGlyphCollection(selectedCollection), g),
       ),
     );
-    dispatch(setContentEditable(true));
-  };
-
-  const handleAllCombinationsClick = () => {
-    let text = "";
-    const gc = getGlyphCollection(selectedCollection);
-    gc.letters.concat(gc.numbers.concat(gc.signs)).map((g: string) => {
-      text += createCombinationsText(gc, g, true);
-    });
-    dispatch(setText(text));
-    dispatch(setContentEditable(false));
-  };
-
-  const handleAllGlyphsClick = () => {
-    let text = createGlyphsText(getGlyphCollection(selectedCollection));
-    dispatch(setText(text));
     dispatch(setContentEditable(true));
   };
 
@@ -85,7 +67,7 @@ export function GlyphPanel() {
           />
         ))}
       </Tabs>
-      <Box // glyphs
+      <Box
         sx={{
           overflowY: "auto",
           maxHeight: "110px",
@@ -107,9 +89,9 @@ export function GlyphPanel() {
                 getGlyphCollection(selectedCollection).signs,
               ),
             )
-            .map((g: string) => (
+            .map((g: string, index: number) => (
               <Box
-                key={Math.random()}
+                key={index}
                 component="button"
                 onClick={() => handleGlyphClick(g)}
                 sx={{
@@ -127,16 +109,6 @@ export function GlyphPanel() {
                 {g}
               </Box>
             ))}
-          <Button color="inherit" variant="text" onClick={handleAllGlyphsClick}>
-            {t("all_glyphs")}
-          </Button>
-          <Button
-            color="inherit"
-            variant="text"
-            onClick={handleAllCombinationsClick}
-          >
-            {t("all_combinations")}
-          </Button>
         </Box>
       </Box>
     </Box>
