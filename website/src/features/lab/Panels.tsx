@@ -2,7 +2,6 @@ import { FC } from "react";
 import Box from "@mui/material/Box";
 import { useTheme } from "@mui/material/styles";
 
-import { GlyphPanel } from "./GlyphPanel";
 
 export const Panels: FC = () => {
   const theme = useTheme();
