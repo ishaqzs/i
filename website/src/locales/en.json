@@ -9,7 +9,9 @@
     "lab": "projects",
     "night_mode": "Night mode",
     "select_language": "Select language",
-    "kandahar": "Kandahar"
+    "kandahar": "Kandahar",
+    "interests": "Interests",
+    "projects": "Projects"
   },
   "lab": {
     "all_combinations": "All Combinations",
