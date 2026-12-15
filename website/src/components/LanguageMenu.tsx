@@ -16,11 +16,11 @@ export function LanguageMenu() {
   const router = useRouter();
   const { pathname, query, asPath } = router;
   const localizedSlugs: Record<string, Record<string, string>> = {
-    en: { kandahar: "kandahar", interests: "interests", projects: "projects" },
-    fa: { kandahar: "قندهار", interests: "علاقه‌مندی‌ها", projects: "پروژه‌ها" },
-    ps: { kandahar: "کندهار", interests: "لېوالتیاوې", projects: "پروژې" },
-    no: { kandahar: "kandahar", interests: "interesser", projects: "prosjekter" },
-    zh: { kandahar: "坎大哈", interests: "兴趣", projects: "项目" },
+    en: { interests: "interests", projects: "projects" },
+    fa: { interests: "علاقه‌مندی‌ها", projects: "پروژه‌ها" },
+    ps: { interests: "لېوالتیاوې", projects: "پروژې" },
+    no: { interests: "interesser", projects: "prosjekter" },
+    zh: { interests: "兴趣", projects: "项目" },
   };
   const currentSlug = typeof query.slug === "string" ? query.slug : "";
   const routeType = Object.keys(localizedSlugs).map((language) => Object.keys(localizedSlugs[language]).find((key) => localizedSlugs[language][key] === currentSlug)).find(Boolean);
