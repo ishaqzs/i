@@ -8,7 +8,8 @@
     "home": "Forside",
     "lab": "Kandahar",
     "night_mode": "Nattmodus",
-    "select_language": "Velg språk"
+    "select_language": "Velg språk",
+    "kandahar": "Kandahar"
   },
   "lab": {
     "all_combinations": "All Combinations",
