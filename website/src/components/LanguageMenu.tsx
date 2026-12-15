@@ -60,10 +60,10 @@ export function LanguageMenu() {
                 }}
                 href={
                   isKandaharArticle
-                    ? `/${kandaharSlugs[lang] || kandaharSlugs.en}`
+                    ? { pathname, query: { ...query, slug: kandaharSlugs[lang] || kandaharSlugs.en } }
                     : { pathname, query }
                 }
-                as={isKandaharArticle ? undefined : asPath}
+                as={isKandaharArticle ? `/${lang}/${kandaharSlugs[lang] || kandaharSlugs.en}` : asPath}
                 lang={lang}
                 onClick={() => {
                   popupState.close();
