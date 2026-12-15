@@ -53,11 +53,11 @@ export const Header = () => {
             <DocIcon fontSize="small" />
           </IconButton>
         </Link>
-        <Link href="/projects">
+        <Link href="/kandahar">
           <IconButton
             size="large"
             sx={{ color: theme.palette.text.primary }}
-            title={t("life")}
+            title={t("header.kandahar")}
           >
             <svg
               width="20"
