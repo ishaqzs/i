@@ -90,5 +90,9 @@
     "payment_title": "❤️ در صورت تمایل به حمایت از فعالیت‌های صورت گرفته:",
     "toman_payment": "پرداخت وجه تومانی",
     "toman": "تومان"
+  },
+  "sections": {
+    "interests_slug": "لېوالتیاوې",
+    "projects_slug": "پروژې"
   }
 }
