@@ -131,6 +131,7 @@ function pathnameWithoutLang(pathname: string | null | undefined) {
   // remove lang
   return parts.length > 2 ? parts.slice(2).join("/") : "/";
 }
+
 function localizePathname(pathname: string | null | undefined, lang: string) {
   if (!pathname) {
     return "/";
@@ -148,6 +149,7 @@ function localizePathname(pathname: string | null | undefined, lang: string) {
 
   return normalized;
 }
+
 export type LinkProps = {
   lang?: string;
 } & StyledLinkProps;
