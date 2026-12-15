@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 import { useRouter } from "next/router";
 import { Layout } from "../../../components/Layout";
 import { getEntry, sections } from "../../../lib/sectionData";
+import { travelCountries } from "../../../lib/travelCountries";
 
 const sectionNames: Record<string, { interests: string; projects: string }> = {
   en: { interests: "Interests", projects: "Projects" },
@@ -14,12 +15,12 @@ const sectionNames: Record<string, { interests: string; projects: string }> = {
   no: { interests: "Interesser", projects: "Prosjekter" },
   zh: { interests: "兴趣", projects: "项目" },
 };
-const detailCopy: Record<string, { about: string; back: string; visit: string }> = {
-  en: { about: "About this", back: "Back to", visit: "Visit website" },
-  fa: { about: "دربارهٔ این موضوع", back: "بازگشت به", visit: "بازدید از وب‌سایت" },
-  ps: { about: "د دې په اړه", back: "بېرته ور وګرځه", visit: "وېب‌پاڼې ته ورشه" },
-  no: { about: "Om dette", back: "Tilbake til", visit: "Besøk nettstedet" },
-  zh: { about: "关于此内容", back: "返回", visit: "访问网站" },
+const detailCopy: Record<string, { about: string; back: string; visit: string; countries: string; travelIntro: string }> = {
+  en: { about: "About this", back: "Back to", visit: "Visit website", countries: "Countries", travelIntro: "A country-by-country collection of places, landscapes and cultures to explore." },
+  fa: { about: "دربارهٔ این موضوع", back: "بازگشت به", visit: "بازدید از وب‌سایت", countries: "کشورها", travelIntro: "مجموعه‌ای از کشورها، چشم‌اندازها و فرهنگ‌ها برای شناخت و کاوش." },
+  ps: { about: "د دې په اړه", back: "بېرته ور وګرځه", visit: "وېب‌پاڼې ته ورشه", countries: "هېوادونه", travelIntro: "د هغو هېوادونو، طبیعي منظرو او کلتورونو ټولګه چې د پېژندلو او سپړلو وړ دي." },
+  no: { about: "Om dette", back: "Tilbake til", visit: "Besøk nettstedet", countries: "Land", travelIntro: "En land-for-land-samling av steder, landskap og kulturer å utforske." },
+  zh: { about: "关于此内容", back: "返回", visit: "访问网站", countries: "国家", travelIntro: "按国家整理的地点、自然景观与文化探索合集。" },
 };
 
 export default function FeedEntryPage({ lang, section, entryId }: { lang: string; section: "interests" | "projects"; entryId: string }) {
@@ -30,26 +31,51 @@ export default function FeedEntryPage({ lang, section, entryId }: { lang: string
   const names = sectionNames[lang] || sectionNames.en;
   const copy = detailCopy[lang] || detailCopy.en;
   const sectionSlug = sections[lang][section];
+  const isTravel = section === "interests" && entryId === "travel";
   return (
     <Layout>
       <Head>
         <title>{item.title} | Isak Khan</title>
-        <meta name="description" content={item.summary} />
+        <meta name="description" content={isTravel ? copy.travelIntro : item.summary} />
         <meta property="og:site_name" content="Isak Khan" />
         <meta property="og:title" content={item.title + " | Isak Khan"} />
-        <meta property="og:description" content={item.summary} />
+        <meta property="og:description" content={isTravel ? copy.travelIntro : item.summary} />
         <meta property="og:image" content={item.image.startsWith("http") ? item.image : "https://isakkhan.com" + item.image} />
       </Head>
       <Container maxWidth="md">
-        <Box component="article" dir={rtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
-          <Typography variant="caption" color="text.secondary">{copy.about} {names[section]} · Isak Khan</Typography>
-          <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 3 }}>{item.title}</Typography>
-          <Box component="img" src={item.image} alt={item.title} sx={{ display: "block", width: "100%", maxHeight: 420, objectFit: "cover", borderRadius: 1, mb: 4 }} />
-          <Typography component="p" variant="body1" sx={{ fontSize: "1.1rem", lineHeight: 2, maxWidth: 760 }}>{item.summary}</Typography>
-          {item.external && (
-            <Button component="a" href={item.external} target="_blank" rel="noopener noreferrer" variant="outlined" sx={{ mt: 3 }}>
-              {copy.visit}
-            </Button>
+        <Box component="main" dir={rtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
+          {isTravel ? (
+            <>
+              <Typography variant="caption" color="text.secondary">{copy.about} {names.interests} · Isak Khan</Typography>
+              <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 1 }}>{item.title}</Typography>
+              <Typography component="p" color="text.secondary" sx={{ mb: 4, maxWidth: 760, lineHeight: 1.8 }}>{copy.travelIntro}</Typography>
+              <Box component="section" aria-label={copy.countries}>
+                {travelCountries.map((country) => (
+                  <Box key={country.code} component="article" sx={{ display: "flex", alignItems: "center", gap: 2, py: 2, borderBottom: 1, borderColor: "divider" }}>
+                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                      <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.75 }}>
+                        <Box component="img" src="/Isak_Khan.svg" alt="Isak Khan" sx={{ width: 20, height: 20, objectFit: "contain", borderRadius: "50%" }} />
+                        <Typography variant="caption" color="text.secondary">Isak Khan</Typography>
+                      </Box>
+                      <Typography component="h2" variant="h6" sx={{ fontWeight: 650 }}>{country.name}</Typography>
+                    </Box>
+                    <Box component="img" src={`https://flagcdn.com/w320/${country.code}.png`} alt={`${country.name} flag`} loading="lazy" sx={{ width: { xs: 104, sm: 148 }, height: { xs: 70, sm: 96 }, objectFit: "contain", borderRadius: 1, flexShrink: 0, backgroundColor: "action.hover" }} />
+                  </Box>
+                ))}
+              </Box>
+            </>
+          ) : (
+            <>
+              <Typography variant="caption" color="text.secondary">{copy.about} {names[section]} · Isak Khan</Typography>
+              <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 3 }}>{item.title}</Typography>
+              <Box component="img" src={item.image} alt={item.title} sx={{ display: "block", width: "100%", maxHeight: 420, objectFit: "cover", borderRadius: 1, mb: 4 }} />
+              <Typography component="p" variant="body1" sx={{ fontSize: "1.1rem", lineHeight: 2, maxWidth: 760 }}>{item.summary}</Typography>
+              {item.external && (
+                <Button component="a" href={item.external} target="_blank" rel="noopener noreferrer" variant="outlined" sx={{ mt: 3 }}>
+                  {copy.visit}
+                </Button>
+              )}
+            </>
           )}
           <Box sx={{ mt: 6 }}>
             <Button onClick={() => router.push("/" + lang + "/" + sectionSlug)} variant="text">
