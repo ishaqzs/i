@@ -9,7 +9,9 @@
     "lab": "坎大哈",
     "night_mode": "夜间模式",
     "select_language": "选择语言",
-    "kandahar": "坎大哈"
+    "kandahar": "坎大哈",
+    "interests": "兴趣",
+    "projects": "项目"
   },
   "lab": {
     "all_combinations": "All Combinations",
@@ -89,5 +91,9 @@
     "payment_title": "❤️ If you want to donate for the work done:",
     "toman_payment": "Toman donation",
     "toman": "Toman"
+  },
+  "sections": {
+    "interests_slug": "兴趣",
+    "projects_slug": "项目"
   }
 }
