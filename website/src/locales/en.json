@@ -4,12 +4,10 @@
   },
   "header": {
     "day_mode": "Day mode",
-    "docs": "More Stuff",
     "home": "Home",
-    "lab": "projects",
+    "lab": "Projects",
     "night_mode": "Night mode",
     "select_language": "Select language",
-    "kandahar": "Kandahar",
     "interests": "Interests",
     "projects": "Projects"
   },
