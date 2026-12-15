@@ -11,24 +11,66 @@ import { setText, setContentEditable, setSelectedCollection } from "./labSlice";
 import { RootState } from "./reducers";
 import { LabState } from "./labSlice";
 
-// A short example word is shown beneath every letter. Less common letters use
-// a clearly marked discovery prompt so the alphabet remains complete.
-const letterWords: Record<string, string> = {
-  "آ": "آسمان", "ا": "امید", "أ": "أمل", "إ": "إبداع", "ٱ": "ٱسم",
-  "ب": "باب", "پ": "پروانه", "ت": "تفاح", "ٹ": "ٹماٹر", "ث": "ثوب",
-  "ج": "جبل", "چ": "چتر", "ح": "حب", "خ": "خبز", "د": "درخت",
-  "ڈ": "ڈبہ", "ذ": "ذهب", "ر": "ربيع", "ڑ": "ڑول", "ز": "زهرة",
-  "ژ": "ژاله", "س": "سلام", "ش": "شمس", "ص": "صبر", "ض": "ضوء",
-  "ط": "طريق", "ظ": "ظل", "ع": "عالم", "غ": "غيمة", "ف": "فراشة",
-  "ڤ": "ڤيلا", "ق": "قمر", "ک": "کتاب", "ك": "كتاب", "گ": "گل",
-  "ګ": "ګل", "ل": "ليل", "ڵ": "ڵەیلا", "م": "ماء", "ن": "نور",
-  "ں": "نغمہ", "ڼ": "ڼښه", "و": "ورد", "ۆ": "ۆرد", "ۊ": "ۊ",
-  "وو": "ووشە", "ه": "هلال", "ھ": "ھوا", "هـ": "هەور",
-  "ة": "مدرسة", "ؤ": "ؤلّف", "ئ": "ئازادی", "ء": "سماء",
-  "ي": "يد", "ى": "هدى", "ی": "یار", "ے": "یاد", "ێ": "ێوارە",
-  "ڠ": "ڠاڠ", "ڽ": "ڽاڽي", "ݢ": "ݢاجه", "ڢ": "ڢ",
-  "څ": "څراغ", "ځ": "ځنګل", "ړ": "ړنګ", "ږ": "ږلۍ",
-  "ښ": "ښکلی", "ڪ": "ڪتاب", "لا": "لاعب",
+const exampleWords: Record<string, Record<string, string>> = {
+  arabic: {
+    A: "Afghan Pamir", B: "Baharak", C: "Chah Ab", D: "Darwaz", E: "Eshkashim",
+    F: "Faizabad", G: "Gorno-Badakhshan", H: "Hindu Kush", I: "Ishkashim",
+    J: "Jurm", K: "Kuran wa Munjan", L: "Lapis Lazuli", M: "Maimay",
+    N: "Nusai", O: "Oxus", P: "Pamir", Q: "Qala Panja", R: "Ragh",
+    S: "Shighnan", T: "Tagab", U: "Upper Wakhan", V: "Varduj", W: "Wakhan",
+    X: "X is rare in local place names", Y: "Yamgan", Z: "Zebak",
+  },
+  gilak: {
+    A: "A blessing in disguise", B: "Beat around the bush", C: "Call it a day",
+    D: "Don't judge a book by its cover", E: "Every cloud has a silver lining",
+    F: "Feel under the weather", G: "Get out of hand", H: "Hit the nail on the head",
+    I: "In hot water", J: "Jump the gun", K: "Keep an eye on",
+    L: "Let the cat out of the bag", M: "Make a long story short", N: "No pain, no gain",
+    O: "On the same page", P: "Piece of cake", Q: "Quick as a flash",
+    R: "Rain cats and dogs", S: "Spill the beans", T: "The best of both worlds",
+    U: "Up in the air", V: "Variety is the spice of life", W: "When pigs fly",
+    X: "X marks the spot", Y: "You can say that again", Z: "Zero in on",
+  },
+  jawi: {
+    A: "Akershus", B: "Bergen", C: "Christiania", D: "Drammen", E: "Eidsvoll",
+    F: "Flåm", G: "Geiranger", H: "Hardanger", I: "Innlandet", J: "Jotunheimen",
+    K: "Kristiansand", L: "Lofoten", M: "Molde", N: "Nærøyfjord", O: "Oslo",
+    P: "Preikestolen", Q: "Q is rare in Norwegian place names", R: "Røros",
+    S: "Stavanger", T: "Tromsø", U: "Ulvik", V: "Voss", W: "Western Fjords",
+    X: "X is rare in Norwegian place names", Y: "Ytre Oslofjord",
+    Z: "Z is rare in Norwegian place names",
+  },
+  kurdish: {
+    A: "Apple pie", B: "Biryani", C: "Chapli kebab", D: "Dumplings",
+    E: "Eggplant stew", F: "Falafel", G: "Grilled fish", H: "Hummus",
+    I: "Ice cream", J: "Jalebi", K: "Kabuli pulao", L: "Lamb kebab",
+    M: "Mantu", N: "Naan", O: "Omelette", P: "Pasta", Q: "Qabili palaw",
+    R: "Roast chicken", S: "Samosa", T: "Tikka masala", U: "Udon",
+    V: "Vegetable soup", W: "Waffles", X: "Xiaolongbao", Y: "Yogurt",
+    Z: "Zereshk polo",
+  },
+  pashtu: {
+    A: "Arabic", B: "Bengali", C: "Chinese", D: "Dari", E: "English",
+    F: "French", G: "German", H: "Hindi", I: "Italian", J: "Japanese",
+    K: "Korean", L: "Latin", M: "Mandarin", N: "Norwegian", O: "Oromo",
+    P: "Punjabi", Q: "Quechua", R: "Russian", S: "Spanish", T: "Turkish",
+    U: "Urdu", V: "Vietnamese", W: "Welsh", X: "Xhosa", Y: "Yoruba", Z: "Zulu",
+  },
+  persian: {
+    A: "Arghandab", B: "Baba Sahib", C: "Chilzina", D: "Dand", E: "Eidgah",
+    F: "Fazalabad", G: "Ghorak", H: "Herat Gate", I: "Ibrahim Khalifa",
+    J: "Jaldak", K: "Kandahar City", L: "Loya Wiala", M: "Maimana Road",
+    N: "Nawabad", O: "Old City", P: "Panjwayi", Q: "Qala-e-Bost", R: "Reg",
+    S: "Spin Boldak", T: "Takht-e-Pul", U: "Uruzgan Road", V: "Village of Vino",
+    W: "Wesh", X: "X-ray Hospital", Y: "Yak Ling", Z: "Zarghun",
+  },
+  urdu: {
+    A: "Amsterdam", B: "Barcelona", C: "Cappadocia", D: "Dubai", E: "Edinburgh",
+    F: "Florence", G: "Granada", H: "Herat", I: "Istanbul", J: "Jaipur",
+    K: "Kyoto", L: "London", M: "Mazar-i-Sharif", N: "New York", O: "Oslo",
+    P: "Paris", Q: "Queenstown", R: "Rome", S: "Samarkand", T: "Tokyo",
+    U: "Ubud", V: "Venice", W: "Wakhan", X: "Xi'an", Y: "Yogyakarta", Z: "Zurich",
+  },
 };
 
 export function GlyphPanel() {
@@ -110,8 +152,8 @@ export function GlyphPanel() {
               component="button"
               onClick={() => handleGlyphClick(g)}
               sx={{
-                width: "64px",
-                minHeight: "58px",
+                width: "92px",
+                minHeight: "68px",
                 p: 0.5,
                 display: "flex",
                 flexDirection: "column",
@@ -130,7 +172,7 @@ export function GlyphPanel() {
                 {g}
               </Box>
               <Box component="span" sx={{ fontSize: "11px", lineHeight: 1.2 }}>
-                {letterWords[g] || "اكتشف"}
+                {exampleWords[selectedCollection]?.[g] || "Explore"}
               </Box>
             </Box>
           ))}
