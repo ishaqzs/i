@@ -38,17 +38,17 @@ export const Header = () => {
         }}
       >
         <Link href={"/"}>
-          <IconButton size="large" sx={{ color: theme.palette.text.primary }} title={t("home")}>
+          <IconButton size="large" sx={{ color: theme.palette.text.primary }} title={t("header.home")}>
             <HomeIcon fontSize="small" />
           </IconButton>
         </Link>
-        <Link href={"/interests"}>
-          <IconButton size="large" sx={{ color: theme.palette.text.primary }} title={t("interests")}>
+        <Link href={"/" + (sectionSlugs[lang] || sectionSlugs.en).interests}>
+          <IconButton size="large" sx={{ color: theme.palette.text.primary }} title={t("header.interests")}>
             <InterestsIcon fontSize="small" />
           </IconButton>
         </Link>
-        <Link href={"/projects"}>
-          <IconButton size="large" sx={{ color: theme.palette.text.primary }} title={t("projects")}>
+        <Link href={"/" + (sectionSlugs[lang] || sectionSlugs.en).projects}>
+          <IconButton size="large" sx={{ color: theme.palette.text.primary }} title={t("header.projects")}>
             <WorkIcon fontSize="small" />
           </IconButton>
         </Link>
