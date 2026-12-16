@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import NightIcon from "@mui/icons-material/DarkModeOutlined";
 import DayIcon from "@mui/icons-material/LightModeOutlined";
 import HomeIcon from "@mui/icons-material/HomeOutlined";
-import InterestsIcon from "@mui/icons-material/InterestsOutlined";
+import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
 import WorkIcon from "@mui/icons-material/WorkOutline";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
@@ -18,12 +18,12 @@ export const Header = () => {
   const theme = useTheme();
   const toggleTheme = useToggleTheme();
   const lang = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0];
-  const sectionSlugs: Record<string, { interests: string; projects: string }> = {
-    en: { interests: "interests", projects: "projects" },
-    fa: { interests: "علاقه‌مندی‌ها", projects: "پروژه‌ها" },
-    ps: { interests: "لېوالتیاوې", projects: "پروژې" },
-    no: { interests: "interesser", projects: "prosjekter" },
-    zh: { interests: "兴趣", projects: "项目" },
+  const sectionSlugs: Record<string, { travel: string; projects: string }> = {
+    en: { travel: "travel", projects: "projects" },
+    fa: { travel: "سفر", projects: "پروژه‌ها" },
+    ps: { travel: "سفر", projects: "پروژې" },
+    no: { travel: "reise", projects: "prosjekter" },
+    zh: { travel: "旅行", projects: "项目" },
   };
 
 
@@ -50,9 +50,9 @@ export const Header = () => {
             <HomeIcon fontSize="small" />
           </IconButton>
         </Link>
-        <Link href={"/" + (sectionSlugs[lang] || sectionSlugs.en).interests}>
-          <IconButton size="large" sx={{ color: theme.palette.text.primary }} title={t("header.interests")}>
-            <InterestsIcon fontSize="small" />
+        <Link href={"/" + (sectionSlugs[lang] || sectionSlugs.en).travel}>
+          <IconButton size="large" sx={{ color: theme.palette.text.primary }} title="Travel">
+            <FlightTakeoffIcon fontSize="small" />
           </IconButton>
         </Link>
         <Link href={"/" + (sectionSlugs[lang] || sectionSlugs.en).projects}>
