@@ -7,7 +7,7 @@ const visited = new Set(["no","se","fi","lt","pl","cz","sk","hu","ro","md","de",
 const copy: Record<string, { title:string; intro:string; visited:string; notVisited:string; hint:string; been:string; next:string }> = {
   en:{title:"My travel map",intro:"Places explored, and places still waiting on the horizon.",visited:"Visited",notVisited:"Not visited yet",hint:"Select a country on the map",been:"I have been there",next:"On my travel list"},
   fa:{title:"نقشه سفرهای من",intro:"سرزمین‌هایی که دیده‌ام و جاهایی که هنوز در انتظار کشف‌اند.",visited:"بازدیدشده",notVisited:"هنوز بازدید نشده",hint:"یک کشور را روی نقشه انتخاب کنید",been:"به اینجا سفر کرده‌ام",next:"در فهرست سفر من"},
-  ps:{title:"زما د سفرونو نقشه",intro:"هغه سیمې چې لیدلې مې دي او هغه ځایونه چې لا هم د سپړلو په تمه دي.",visited:"لیدلي",notVisited:"تر اوسه نه دي لیدل شوي",hint:"په نقشه کې یو هېواد وټاکئ",been:"زه هلته تللی یم",next:"زما د سفرونو په لېست کې"},
+  ps:{title:"زما د سفر نخشه",intro:"هغه ځایونه چې لیدلې مې دي او هغه ځایونه چې در اوسه نه يم ورغلۍ",visited:"ورغلۍ يم",notVisited:"نه یم ورغلۍ",hint:"په نقشه کې یو هېواد وټاکئ",been:"تللۍ يم",next:"زما د سفرونو په لېست کې"},
   no:{title:"Mitt reisekart",intro:"Steder jeg har utforsket, og steder som fortsatt venter.",visited:"Besøkt",notVisited:"Ikke besøkt ennå",hint:"Velg et land på kartet",been:"Jeg har vært der",next:"På reiselisten min"},
   zh:{title:"我的旅行地图",intro:"已经探索过的地方，以及仍等待着我去发现的地方。",visited:"已到访",notVisited:"尚未到访",hint:"在地图上选择一个国家",been:"我去过那里",next:"列入旅行清单"}
 };
