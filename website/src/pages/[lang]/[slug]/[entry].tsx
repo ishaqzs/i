@@ -5,7 +5,7 @@ import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { useRouter } from "next/router";
 import { Layout } from "../../../components/Layout";
-import { getEntry, sections } from "../../../lib/sectionData";
+import { getEntry, sections, getTravelSlug, getCanonicalEntryId } from "../../../lib/sectionData";
 import { TravelMap } from "../../../components/TravelMap";
 
 const isakNames: Record<string, string> = { en: "Isak Khan", fa: "اسحاق خان", ps: "اسحاق خان", no: "Isak Khan", zh: "伊萨克·汗" };
@@ -96,7 +96,7 @@ export default function FeedEntryPage({ lang, section, entryId }: { lang: string
 export async function getStaticProps({ params }: { params: { lang: string; slug: string; entry: string } }) {
   const lang = params.lang;
   const section = (["interests", "projects"] as const).find((key) => sections[lang]?.[key] === params.slug);
-  return { props: { lang, section, entryId: params.entry } };
+  return { props: { lang, section, entryId: getCanonicalEntryId(lang, params.entry) } };
 }
 
 export function getStaticPaths() {
@@ -104,7 +104,7 @@ export function getStaticPaths() {
   const paths = Object.keys(sections).flatMap((lang) =>
     (["interests", "projects"] as const).flatMap((section) => {
       const valid = section === "interests" ? ids.slice(0, 4) : ids.slice(4);
-      return valid.map((entry) => ({ params: { lang, slug: sections[lang][section], entry } }));
+      return valid.map((entry) => ({ params: { lang, slug: sections[lang][section], entry: entry === "travel" ? getTravelSlug(lang) : entry } }));
     }),
   );
   return { fallback: false, paths };
