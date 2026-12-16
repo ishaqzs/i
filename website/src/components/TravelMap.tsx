@@ -67,11 +67,11 @@ export function TravelMap({lang}:{lang:string}) {
             const raw=props["ISO3166-1-Alpha-2"] || props.ISO_A2 || props.iso_a2 || "";
             const code=String(raw).toLowerCase();
             return {
-              color:code==="xk"?"#27866D":"#6D8790",
-              weight:visited.has(code)?1.8:0.8,
-              opacity:visited.has(code)?0.95:0.48,
-              fillColor:"#27866D",
-              fillOpacity:visited.has(code)?0.28:0
+              color:visited.has(code)?"#E00016":"#87949A",
+              weight:visited.has(code)?2.8:0.7,
+              opacity:visited.has(code)?1:0.42,
+              fillColor:"#F0182D",
+              fillOpacity:visited.has(code)?0.13:0
             };
           },
           onEachFeature:(feature:any,featureLayer:any)=>{
@@ -80,7 +80,7 @@ export function TravelMap({lang}:{lang:string}) {
             const code=String(raw).toLowerCase();
             if(!travelCountries.some(country=>country.code===code)) return;
             featureLayer.on({
-              mouseover:()=>featureLayer.setStyle({color:"#D18B4B",weight:2.2,fillOpacity:visited.has(code)?0.48:0.12,fillColor:"#D18B4B"}),
+              mouseover:()=>featureLayer.setStyle({color:visited.has(code)?"#B90012":"#D18B4B",weight:visited.has(code)?3.2:1.8,fillOpacity:visited.has(code)?0.2:0.12,fillColor:visited.has(code)?"#F0182D":"#D18B4B"}),
               mouseout:()=>layer.resetStyle(featureLayer),
               click:()=>setSelected(code)
             });
@@ -108,7 +108,7 @@ export function TravelMap({lang}:{lang:string}) {
         <Box ref={mapElement} role="application" aria-label={text.title} sx={{width:"100%",height:{xs:"min(66vh,520px)",sm:580},minHeight:{xs:390,sm:500},background:"#E8E5DF", "& .leaflet-container":{fontFamily:"inherit"}, "& .leaflet-control-zoom a":{color:"#304B45"}, "& .leaflet-control-attribution":{fontSize:"10px"}}}/>
         {mapError && <Box sx={{p:2}}><Typography variant="body2" color="text.secondary">The map could not load. Please check your internet connection.</Typography></Box>}
         <Box sx={{display:"flex",flexWrap:"wrap",gap:2.5,px:{xs:2,sm:3},py:1.75,background:"#FFFFFF",borderTop:"1px solid #E5E0D5"}}>
-          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:11,height:11,borderRadius:"50%",background:"#27866D",opacity:.8}}/><Typography variant="caption" color="text.secondary">{text.visited}</Typography></Box>
+          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:18,height:0,borderTop:"3px solid #E00016"}}/><Typography variant="caption" color="text.secondary">{text.visited}</Typography></Box>
           <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:11,height:11,borderRadius:"50%",border:"1px solid #6D8790",background:"transparent"}}/><Typography variant="caption" color="text.secondary">{text.notVisited}</Typography></Box>
         </Box>
       </Box>
