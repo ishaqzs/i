@@ -80,7 +80,7 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
                   {lang === "fa" ? "قندهار" : lang === "ps" ? "کندهار" : lang === "no" ? "Kandahar" : lang === "zh" ? "坎大哈" : "Kandahar"}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  {lang === "fa" ? "دومین شهر بزرگ افغانستان و پایتخت بالفعل آن." : lang === "ps" ? "د افغانستان دویم لوی ښار او بالفعل پلازمېنه." : lang === "no" ? "Afghanistans nest største by og de facto-hovedstad." : lang === "zh" ? "阿富汗第二大城市，也是事实上的首都。" : "The second-largest city and de facto capital of Afghanistan."}
+                  {lang === "fa" ? "دومین شهر بزرگ افغانستان و پایتخت دوفاکتو." : lang === "ps" ? "د افغانستان دوهم لوی ښار او ډي‌فيکټو پلازمېنه." : lang === "no" ? "Afghanistans nest største by og de facto-hovedstad." : lang === "zh" ? "阿富汗第二大城市，也是事实上的首都。" : "The second-largest city and de facto capital of Afghanistan."}
                 </Typography>
               </Box>
             </>
@@ -117,7 +117,7 @@ export async function getStaticProps({ params }: { params: { lang: string; slug:
       entryId: isTravelRoute ? "travel" : getCanonicalEntryId(lang, params.entry),
       isCountries: isTravelRoute && category === "countries",
       isPlaces: isTravelRoute && category === "places",
-      isKandahar: isTravelRoute && category === "places" && params.entry === ({ en: "kandahar", fa: "قندهار", ps: "کندهار", no: "kandahar", zh: "坎大哈" } as Record<string, string>)[lang],
+      isKandahar: isTravelRoute && params.entry === ({ en: "kandahar", fa: "قندهار", ps: "کندهار", no: "kandahar", zh: "坎大哈" } as Record<string, string>)[lang],
     },
   };
 }
