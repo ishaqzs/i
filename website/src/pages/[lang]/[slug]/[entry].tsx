@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 import { Layout } from "../../../components/Layout";
 import { getEntry, sections, getTravelSlug, getCanonicalEntryId, travelCategorySlugs } from "../../../lib/sectionData";
 import { TravelMap } from "../../../components/TravelMap";
+import Link from "../../../Link";
 
 const isakNames: Record<string, string> = { en: "Isak Khan", fa: "اسحاق خان", ps: "اسحاق خان", no: "Isak Khan", zh: "伊萨克·汗" };
 const nativeLocales: Record<string, string> = {
@@ -40,7 +41,7 @@ const detailCopy: Record<string, { about: string; visit: string; countries: stri
   zh: { about: "关于此内容", visit: "访问网站", countries: "国家", travelIntro: "按国家整理的地点、自然景观与文化探索合集。" },
 };
 
-export default function FeedEntryPage({ lang, section, entryId, isCountries, isPlaces, isKandahar }: { lang: string; section: "interests" | "projects"; entryId: string; isCountries?: boolean; isPlaces?: boolean; isKandahar?: boolean }) {
+export default function FeedEntryPage({ lang, section, entryId, isCountries, isPlaces }: { lang: string; section: "interests" | "projects"; entryId: string; isCountries?: boolean; isPlaces?: boolean }) {
   const item = getEntry(lang, section, entryId);
   const rtl = lang === "fa" || lang === "ps";
   if (!item) return null;
@@ -50,7 +51,7 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
   return (
     <Layout>
       <Head>
-        <title>{isKandahar ? (lang === "fa" ? "قندهار" : lang === "ps" ? "کندهار" : lang === "zh" ? "坎大哈" : "Kandahar") : item.title} | Isak Khan</title>
+        <title>{item.title} | Isak Khan</title>
         <meta name="description" content={isTravel ? copy.travelIntro : item.summary} />
         <meta property="og:site_name" content="Isak Khan" />
         <meta property="og:title" content={item.title + " | Isak Khan"} />
@@ -59,12 +60,7 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
       </Head>
       <Container maxWidth="md">
         <Box component="main" dir={rtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
-          {isKandahar ? (
-            <>
-              <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mb: 2 }}>{lang === "fa" ? "قندهار" : lang === "ps" ? "کندهار" : lang === "zh" ? "坎大哈" : "Kandahar"}</Typography>
-              <Typography color="text.secondary">{lang === "ps" ? "کندهار د افغانستان دوهم لوی ښار او ډي‌فيکټو پلازمېنه ده." : lang === "fa" ? "قندهار دومین شهر بزرگ افغانستان و پایتخت دوفاکتو آن است." : lang === "no" ? "Kandahar er Afghanistans nest største by og de facto-hovedstad." : lang === "zh" ? "坎大哈是阿富汗第二大城市，也是事实上的首都。" : "Kandahar is the second-largest city and the de facto capital of Afghanistan."}</Typography>
-            </>
-          ) : isCountries ? (
+          {isCountries ? (
             <>
               <Typography variant="caption" color="text.secondary">{copy.countries} · {isakNames[lang] || isakNames.en}</Typography>
               <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 1 }}>{item.title}</Typography>
@@ -76,9 +72,11 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
               <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mb: 1 }}>{lang === "fa" ? "مکان‌ها" : lang === "ps" ? "ځایونه" : lang === "no" ? "Steder" : lang === "zh" ? "地点" : "Places"}</Typography>
               <Typography color="text.secondary" sx={{ mb: 4 }}>{lang === "fa" ? "شهرها، شهرک‌ها، روستاها و مقصدهای سفر." : lang === "ps" ? "ښارونه، کلي او نور  انتيکه انتيکه ځایونه." : lang === "no" ? "Byer, tettsteder, landsbyer og reisemål." : lang === "zh" ? "城市、小镇、村庄和旅行目的地。" : "Cities, towns, villages and destinations."}</Typography>
               <Box sx={{ borderTop: 1, borderBottom: 1, borderColor: "divider", py: 2.5 }}>
-                <Typography component="h2" variant="h5" sx={{ fontWeight: 600, mb: 0.5 }}>
-                  {lang === "fa" ? "قندهار" : lang === "ps" ? "کندهار" : lang === "no" ? "Kandahar" : lang === "zh" ? "坎大哈" : "Kandahar"}
-                </Typography>
+                <Link href={`/${lang}/${getTravelSlugMap()[lang as keyof ReturnType<typeof getTravelSlugMap>]}/${(travelCategorySlugs[lang] || travelCategorySlugs.en).places}/${({ en: "kandahar", fa: "قندهار", ps: "کندهار", no: "kandahar", zh: "坎大哈" } as Record<string, string>)[lang]}`} lang={lang} underline="none" sx={{ color: "inherit", "&:hover h2": { textDecoration: "underline" } }}>
+                  <Typography component="h2" variant="h5" sx={{ fontWeight: 600, mb: 0.5 }}>
+                    {lang === "fa" ? "قندهار" : lang === "ps" ? "کندهار" : lang === "no" ? "Kandahar" : lang === "zh" ? "坎大哈" : "Kandahar"}
+                  </Typography>
+                </Link>
                 <Typography variant="body2" color="text.secondary">
                   {lang === "fa" ? "دومین شهر بزرگ افغانستان و پایتخت دوفاکتو." : lang === "ps" ? "د افغانستان دوهم لوی ښار او ډي‌فيکټو پلازمېنه." : lang === "no" ? "Afghanistans nest største by og de facto-hovedstad." : lang === "zh" ? "阿富汗第二大城市，也是事实上的首都。" : "The second-largest city and de facto capital of Afghanistan."}
                 </Typography>
@@ -117,7 +115,7 @@ export async function getStaticProps({ params }: { params: { lang: string; slug:
       entryId: isTravelRoute ? "travel" : getCanonicalEntryId(lang, params.entry),
       isCountries: isTravelRoute && category === "countries",
       isPlaces: isTravelRoute && category === "places",
-      isKandahar: isTravelRoute && params.entry === ({ en: "kandahar", fa: "قندهار", ps: "کندهار", no: "kandahar", zh: "坎大哈" } as Record<string, string>)[lang],
+
     },
   };
 }
@@ -135,8 +133,7 @@ export function getStaticPaths() {
     const categoryPaths = Object.values(travelCategorySlugs[lang] || travelCategorySlugs.en).map((entry) => ({
       params: { lang, slug: getTravelSlug(lang), entry },
     }));
-    const kandaharPath = { params: { lang, slug: getTravelSlug(lang), entry: ({ en: "kandahar", fa: "قندهار", ps: "کندهار", no: "kandahar", zh: "坎大哈" } as Record<string, string>)[lang] } };
-    return [...legacyPaths, ...categoryPaths, kandaharPath];
+    return [...legacyPaths, ...categoryPaths];
   });
   return { fallback: false, paths };
 }
