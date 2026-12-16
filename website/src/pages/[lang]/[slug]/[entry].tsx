@@ -1,9 +1,7 @@
 import Head from "next/head";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
-import { useRouter } from "next/router";
 import { Layout } from "../../../components/Layout";
 import { getEntry, sections, getTravelSlug, getCanonicalEntryId } from "../../../lib/sectionData";
 import { TravelMap } from "../../../components/TravelMap";
@@ -33,22 +31,20 @@ const sectionNames: Record<string, { interests: string; projects: string }> = {
   no: { interests: "Interesser", projects: "Prosjekter" },
   zh: { interests: "兴趣", projects: "项目" },
 };
-const detailCopy: Record<string, { about: string; back: string; visit: string; countries: string; travelIntro: string }> = {
-  en: { about: "About this", back: "Back to", visit: "Visit website", countries: "Countries", travelIntro: "A country-by-country collection of places, landscapes and cultures to explore." },
-  fa: { about: "دربارهٔ این موضوع", back: "بازگشت به", visit: "بازدید از وب‌سایت", countries: "کشورها", travelIntro: "مجموعه‌ای از کشورها، چشم‌اندازها و فرهنگ‌ها برای شناخت و کاوش." },
-  ps: { about: "د دې په اړه", back: "بېرته ور وګرځه", visit: "وېب‌پاڼې ته ورشه", countries: "هېوادونه", travelIntro: "د هغو هېوادونو، طبیعي منظرو او کلتورونو ټولګه چې د پېژندلو او سپړلو وړ دي." },
-  no: { about: "Om dette", back: "Tilbake til", visit: "Besøk nettstedet", countries: "Land", travelIntro: "En land-for-land-samling av steder, landskap og kulturer å utforske." },
-  zh: { about: "关于此内容", back: "返回", visit: "访问网站", countries: "国家", travelIntro: "按国家整理的地点、自然景观与文化探索合集。" },
+const detailCopy: Record<string, { about: string; visit: string; countries: string; travelIntro: string }> = {
+  en: { about: "About this", visit: "Visit website", countries: "Countries", travelIntro: "A country-by-country collection of places, landscapes and cultures to explore." },
+  fa: { about: "دربارهٔ این موضوع", visit: "بازدید از وب‌سایت", countries: "کشورها", travelIntro: "مجموعه‌ای از کشورها، چشم‌اندازها و فرهنگ‌ها برای شناخت و کاوش." },
+  ps: { about: "ليکوال", visit: "وېب‌پاڼې ته ورشه", countries: "هېوادونه", travelIntro: "د هېوادو د طبیعي منظرو او کلتورو يوه کوشنۍ ټولګه د اسحاق خان د نظره" },
+  no: { about: "Om dette", visit: "Besøk nettstedet", countries: "Land", travelIntro: "En land-for-land-samling av steder, landskap og kulturer å utforske." },
+  zh: { about: "关于此内容", visit: "访问网站", countries: "国家", travelIntro: "按国家整理的地点、自然景观与文化探索合集。" },
 };
 
 export default function FeedEntryPage({ lang, section, entryId }: { lang: string; section: "interests" | "projects"; entryId: string }) {
-  const router = useRouter();
   const item = getEntry(lang, section, entryId);
   const rtl = lang === "fa" || lang === "ps";
   if (!item) return null;
   const names = sectionNames[lang] || sectionNames.en;
   const copy = detailCopy[lang] || detailCopy.en;
-  const sectionSlug = sections[lang][section];
   const isTravel = section === "interests" && entryId === "travel";
   return (
     <Layout>
@@ -82,11 +78,6 @@ export default function FeedEntryPage({ lang, section, entryId }: { lang: string
               )}
             </>
           )}
-          <Box sx={{ mt: 6 }}>
-            <Button onClick={() => router.push("/" + lang + "/" + sectionSlug)} variant="text">
-              {copy.back} {names[section]}
-            </Button>
-          </Box>
         </Box>
       </Container>
     </Layout>
