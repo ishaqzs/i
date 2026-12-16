@@ -33,7 +33,21 @@ export function LanguageMenu() {
   const travelDestination = (language: string) => getTravelSlug(language);
   const categoryDestination = (language: string) => categoryKey ? travelCategorySlugs[language]?.[categoryKey as "countries" | "places"] || travelCategorySlugs.en[categoryKey as "countries" | "places"] : entrySlug;
   const destination = (language: string) => routeType ? localizedSlugs[language][routeType] : currentSlug;
-  const destinationEntry = (language: string) => isTravelEntry ? getTravelSlug(language) : entrySlug;
+  const destinationEntry = (language: string) => isTravelEntry ? getTravelSlug(language) : categoryKey ? categoryDestination(language) : entrySlug;
+  const placeSlugs: Record<string, string> = {
+    en: "kandahar",
+    fa: "قندهار",
+    ps: "کندهار",
+    no: "kandahar",
+    zh: "坎大哈",
+  };
+  const placeSlug = typeof query.place === "string" ? query.place : "";
+  const isPlaceArticle = isTravelRoute && categoryKey === "places" && Boolean(placeSlug);
+  const destinationPlace = (language: string) => placeSlug ? (placeSlugs[language] || placeSlug) : "";
+  const travelPath = (language: string) =>
+    "/" + language + "/" + travelDestination(language) +
+    (entrySlug ? "/" + categoryDestination(language) : "") +
+    (isPlaceArticle ? "/" + destinationPlace(language) : "");
 
   return (
     <PopupState variant="popover">
@@ -68,9 +82,9 @@ export function LanguageMenu() {
                   color: theme.palette.text.primary,
                 }}
                 href={
-                  routeType ? { pathname, query: { ...query, slug: destination(lang), ...(isSectionDetail ? { entry: destinationEntry(lang) } : {}) } } : isTravelRoute ? { pathname, query: { ...query, slug: travelDestination(lang), ...(entrySlug ? { entry: categoryDestination(lang) } : {}) } } : { pathname, query }
+                  routeType ? { pathname, query: { ...query, slug: destination(lang), ...(isSectionDetail ? { entry: destinationEntry(lang) } : {}) } } : isTravelRoute ? { pathname, query: { ...query, slug: travelDestination(lang), ...(entrySlug ? { entry: categoryDestination(lang) } : {}), ...(isPlaceArticle ? { place: destinationPlace(lang) } : {}) } } : { pathname, query }
                 }
-                as={routeType ? "/" + lang + "/" + destination(lang) + (isSectionDetail ? "/" + destinationEntry(lang) : "") : isTravelRoute ? "/" + lang + "/" + travelDestination(lang) + (entrySlug ? "/" + categoryDestination(lang) : "") : asPath}
+                as={routeType ? "/" + lang + "/" + destination(lang) + (isSectionDetail ? "/" + destinationEntry(lang) : "") : isTravelRoute ? travelPath(lang) : asPath}
                 lang={lang}
                 onClick={() => {
                   popupState.close();
