@@ -39,12 +39,12 @@ export function TravelMap({lang}:{lang:string}) {
         <Typography color="text.secondary" sx={{mt:0.75}}>{text.intro}</Typography>
       </Box>
       <Box sx={{overflow:"hidden",borderRadius:3,background:"#FFFFFF",border:"1px solid #E8E4DA",boxShadow:"0 12px 34px rgba(70,82,68,.10)"}}>
-        <Box sx={{px:{xs:0,sm:2},pt:{xs:1,sm:2},pb:1,overflow:"hidden",width:{xs:"135%",sm:"100%"},ml:{xs:"-17.5%",sm:0}}}>
-          <object aria-label={text.title} type="image/svg+xml" data={(process.env.NEXT_PUBLIC_BASE_PATH === "/" ? "" : "/i") + "/world-map.svg"} onLoad={handleLoad} style={{display:"block",width:"100%",height:"auto",minHeight:260,aspectRatio:"2.44 / 1",transform:"scale(1)",transformOrigin:"center"}} />
+        <Box sx={{px:{xs:0,sm:2},pt:{xs:1,sm:2},pb:1,overflow:"hidden",width:{xs:"145%",sm:"100%"},ml:{xs:"-22.5%",sm:0}}}>
+          <object aria-label={text.title} type="image/svg+xml" data={(process.env.NEXT_PUBLIC_BASE_PATH === "/" ? "" : "/i") + "/world-map.svg?v=2"} onLoad={handleLoad} style={{display:"block",width:"100%",height:"auto",minHeight:280,aspectRatio:"2.44 / 1",transform:"scale(1)",transformOrigin:"center"}} />
         </Box>
         <Box sx={{display:"flex",flexWrap:"wrap",gap:2.5,px:{xs:2,sm:3},py:2,borderTop:"1px solid #E5E0D5"}}>
           <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:10,height:10,borderRadius:"50%",background:"#27866D"}}/><Typography variant="caption" sx={{color:"#496477"}}>{text.visited}</Typography></Box>
-          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:10,height:10,borderRadius:"50%",background:"#E8D7B5"}}/><Typography variant="caption" sx={{color:"#496477"}}>{text.notVisited}</Typography></Box>
+          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:10,height:10,borderRadius:"50%",background:"#F3D6B8"}}/><Typography variant="caption" sx={{color:"#496477"}}>{text.notVisited}</Typography></Box>
         </Box>
       </Box>
       <Box sx={{mt:2,minHeight:68,display:"flex",alignItems:"center",gap:2,px:2,py:1.5,border:"1px solid",borderColor:"divider",borderRadius:2}}>
