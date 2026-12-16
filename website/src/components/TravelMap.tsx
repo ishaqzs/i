@@ -50,6 +50,7 @@ export function TravelMap({lang}:{lang:string}) {
       if(cancelled || !mapElement.current) return;
       const L=(window as any).L;
       map=L.map(mapElement.current,{scrollWheelZoom:false,worldCopyJump:true,zoomControl:true,zoomSnap:0.25,minZoom:1,maxZoom:7});
+      map.attributionControl.setPrefix(false);
       const isPhone=window.matchMedia("(max-width: 600px)").matches;
       map.setView([22,8],isPhone?1.25:1.8);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
