@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
 import { sections, sectionTitles, getFeed, getTravelSlug, travelCategorySlugs } from "../../lib/sectionData";
 import { SectionFeed } from "../../components/SectionFeed";
+import Link from "../../Link";
 
 import { Layout } from "../../components/Layout";
 
