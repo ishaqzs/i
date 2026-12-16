@@ -4,7 +4,7 @@ import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
-import { sections, sectionTitles, getFeed } from "../../lib/sectionData";
+import { sections, sectionTitles, getFeed, getTravelSlug, travelCategorySlugs } from "../../lib/sectionData";
 import { SectionFeed } from "../../components/SectionFeed";
 
 import { Layout } from "../../components/Layout";
@@ -157,6 +157,38 @@ const KandaharPage = () => {
   const article = articles[locale] || articles.en;
   const isRtl = locale === "fa" || locale === "ps";
   const currentSlug = typeof router.query.slug === "string" ? router.query.slug : "";
+  const isTravelLanding = Object.values({ en: "travel", fa: "سفر", ps: "سفر", no: "reise", zh: "旅行" }).includes(currentSlug);
+  if (isTravelLanding) {
+    const categorySlugs = travelCategorySlugs[locale] || travelCategorySlugs.en;
+    const copy = {
+      en: { intro: "A personal collection of journeys, destinations and places worth visiting.", countries: "Countries", countriesText: "Countries visited and places still waiting to be explored.", places: "Places", placesText: "Cities, towns, villages and destinations." },
+      fa: { intro: "مجموعه‌ای شخصی از سفرها، مقصدها و مکان‌های دیدنی.", countries: "کشورها", countriesText: "کشورهایی که دیده‌ام و مکان‌هایی که هنوز در انتظار کشف‌اند.", places: "مکان‌ها", placesText: "شهرها، شهرک‌ها، روستاها و مقصدهای گوناگون." },
+      ps: { intro: "د سفرونو، موخو او د لیدلو وړ ځایونو یوه شخصي ټولګه.", countries: "هېوادونه", countriesText: "هغه هېوادونه چې لیدلي مې دي او هغه ځایونه چې لا هم د سپړلو په تمه دي.", places: "ځایونه", placesText: "ښارونه، ښارګوټي، کلي او نور د سفر ځایونه." },
+      no: { intro: "En personlig samling av reiser, reisemål og steder verdt å besøke.", countries: "Land", countriesText: "Land jeg har besøkt, og steder som fortsatt venter på å bli utforsket.", places: "Steder", placesText: "Byer, tettsteder, landsbyer og reisemål." },
+      zh: { intro: "一份关于旅程、目的地和值得探访之地的个人收藏。", countries: "国家", countriesText: "去过的国家，以及仍期待探索的地方。", places: "地点", placesText: "城市、小镇、村庄和其他目的地。" }
+    }[locale] || { intro: "A personal collection of journeys, destinations and places worth visiting.", countries: "Countries", countriesText: "Countries visited and places still waiting to be explored.", places: "Places", placesText: "Cities, towns, villages and destinations." };
+    return (
+      <Layout>
+        <Head><title>Travel | Isak Khan</title><meta name="description" content={copy.intro} /></Head>
+        <Container maxWidth="md">
+          <Box component="main" dir={isRtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
+            <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mb: 1 }}> {locale === "fa" || locale === "ps" ? "سفر" : locale === "no" ? "Reise" : locale === "zh" ? "旅行" : "Travel"} </Typography>
+            <Typography color="text.secondary" sx={{ mb: 4, lineHeight: 1.8 }}>{copy.intro}</Typography>
+            {[{ key: "countries", title: copy.countries, description: copy.countriesText, image: "/world-map.svg" }, { key: "places", title: copy.places, description: copy.placesText, image: "/Isak_Khan.svg" }].map((item) => (
+              <Link key={item.key} href={`/${locale}/${currentSlug}/${categorySlugs[item.key as "countries" | "places"]}`} lang={locale} underline="none" sx={{ color: "inherit", display: "flex", alignItems: "center", gap: 2, py: 2, borderBottom: 1, borderColor: "divider", "&:hover h2": { textDecoration: "underline" } }}>
+                <Box sx={{ flex: 1 }}>
+                  <Typography component="h2" variant="h5" sx={{ fontWeight: 650, mb: 0.5 }}>{item.title}</Typography>
+                  <Typography color="text.secondary">{item.description}</Typography>
+                </Box>
+                <Box component="img" src={item.image} alt="" sx={{ width: 104, height: 82, objectFit: "cover", borderRadius: 1 }} />
+              </Link>
+            ))}
+          </Box>
+        </Container>
+      </Layout>
+    );
+  }
+
   const section = (["interests", "projects"] as const).find((key) => sections[locale]?.[key] === currentSlug);
   if (section) {
     return <SectionFeed title={sectionTitles[locale]?.[section] || sectionTitles.en[section]} lang={locale} slug={currentSlug} items={getFeed(locale, section)} rtl={isRtl} />;
@@ -208,6 +240,7 @@ export function getStaticPaths() {
   const paths = Object.keys(sections).flatMap((lang) => [
     { params: { lang, slug: sections[lang].interests } },
     { params: { lang, slug: sections[lang].projects } },
+    { params: { lang, slug: getTravelSlug(lang) } },
   ]);
   return { fallback: false, paths };
 }
