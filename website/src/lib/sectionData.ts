@@ -103,3 +103,11 @@ export function getTravelSlug(lang: string): string {
 export function getCanonicalEntryId(lang: string, slug: string): string {
   return slug === getTravelSlug(lang) ? "travel" : slug;
 }
+
+export const travelCategorySlugs: Record<string, { countries: string; places: string }> = {
+  en: { countries: "countries", places: "places" },
+  fa: { countries: "کشورها", places: "مکان‌ها" },
+  ps: { countries: "هېوادونه", places: "ځایونه" },
+  no: { countries: "land", places: "steder" },
+  zh: { countries: "国家", places: "地点" },
+};
