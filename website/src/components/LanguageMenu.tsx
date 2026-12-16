@@ -9,7 +9,7 @@ import i18n, { getLanguages, getLocalCaption } from "../i18n";
 import { useTheme } from "@mui/material/styles";
 import { useRouter } from "next/router";
 import Link from "../Link";
-import { getTravelSlug, travelSlugs } from "../lib/sectionData";
+import { getTravelSlug, travelSlugs, travelCategorySlugs } from "../lib/sectionData";
 
 export function LanguageMenu() {
   const { t } = useTranslation(undefined, { keyPrefix: "header" });
@@ -27,7 +27,7 @@ export function LanguageMenu() {
   const routeType = Object.keys(localizedSlugs).map((language) => Object.keys(localizedSlugs[language]).find((key) => localizedSlugs[language][key] === currentSlug)).find(Boolean);
   const entrySlug = typeof query.entry === "string" ? query.entry : "";
   const isSectionDetail = Boolean(routeType && entrySlug);
-  const isTravelEntry = Object.values(travelSlugs).includes(entrySlug);
+  const isTravelEntry = Object.values(travelSlugs).includes(entrySlug);\n  const isTravelRoute = Object.values(travelSlugs).includes(currentSlug);\n  const categoryKey = Object.keys(travelCategorySlugs.en).find((key) => Object.values(travelCategorySlugs).some((map) => map[key as "countries" | "places"] === entrySlug));\n  const travelDestination = (language: string) => getTravelSlug(language);\n  const categoryDestination = (language: string) => categoryKey ? travelCategorySlugs[language]?.[categoryKey as "countries" | "places"] || travelCategorySlugs.en[categoryKey as "countries" | "places"] : entrySlug;
   const destination = (language: string) => routeType ? localizedSlugs[language][routeType] : currentSlug;
   const destinationEntry = (language: string) => isTravelEntry ? getTravelSlug(language) : entrySlug;
 
@@ -64,9 +64,9 @@ export function LanguageMenu() {
                   color: theme.palette.text.primary,
                 }}
                 href={
-                  routeType ? { pathname, query: { ...query, slug: destination(lang), ...(isSectionDetail ? { entry: destinationEntry(lang) } : {}) } } : { pathname, query }
+                  routeType ? { pathname, query: { ...query, slug: destination(lang), ...(isSectionDetail ? { entry: destinationEntry(lang) } : {}) } } : isTravelRoute ? { pathname, query: { ...query, slug: travelDestination(lang), ...(entrySlug ? { entry: categoryDestination(lang) } : {}) } } : { pathname, query }
                 }
-                as={routeType ? "/" + lang + "/" + destination(lang) + (isSectionDetail ? "/" + destinationEntry(lang) : "") : asPath}
+                as={routeType ? "/" + lang + "/" + destination(lang) + (isSectionDetail ? "/" + destinationEntry(lang) : "") : isTravelRoute ? "/" + lang + "/" + travelDestination(lang) + (entrySlug ? "/" + categoryDestination(lang) : "") : asPath}
                 lang={lang}
                 onClick={() => {
                   popupState.close();
