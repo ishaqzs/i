@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography";
 import { useRouter } from "next/router";
 import { Layout } from "../../../components/Layout";
 import { getEntry, sections } from "../../../lib/sectionData";
-import { travelCountries } from "../../../lib/travelCountries";
+import { TravelMap } from "../../../components/TravelMap";
 
 const isakNames: Record<string, string> = { en: "Isak Khan", fa: "اسحاق خان", ps: "اسحاق خان", no: "Isak Khan", zh: "伊萨克·汗" };
 const nativeLocales: Record<string, string> = {
@@ -67,27 +67,7 @@ export default function FeedEntryPage({ lang, section, entryId }: { lang: string
               <Typography variant="caption" color="text.secondary">{copy.about} {names.interests} · {isakNames[lang] || isakNames.en}</Typography>
               <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 1 }}>{item.title}</Typography>
               <Typography component="p" color="text.secondary" sx={{ mb: 4, maxWidth: 760, lineHeight: 1.8 }}>{copy.travelIntro}</Typography>
-              <Box component="section" aria-label={copy.countries}>
-                {travelCountries.map((country) => (
-                  <Box key={country.code} component="article" sx={{ display: "flex", alignItems: "center", gap: 2, py: 2, borderBottom: 1, borderColor: "divider" }}>
-                    <Box sx={{ flex: 1, minWidth: 0 }}>
-                      <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.75 }}>
-                        <Box component="img" src="/Isak_Khan.svg" alt="Isak Khan" sx={{ width: 20, height: 20, objectFit: "contain", borderRadius: "50%" }} />
-                        <Typography variant="caption" color="text.secondary">{isakNames[lang] || isakNames.en}</Typography>
-                      </Box>
-                      <Typography component="h2" variant="h6" sx={{ fontWeight: 650 }}>
-                        <Box component="a" href={`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(localCountryName(country.code, lang).replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer" sx={{ color: "inherit", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
-                          {localCountryName(country.code, lang)}
-                        </Box>
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.4, lineHeight: 1.5 }}>
-                        {countryNote(country.code, lang)}
-                      </Typography>
-                    </Box>
-                    <Box component="img" src={`https://flagcdn.com/w320/${country.code}.png`} alt={`${localCountryName(country.code, lang)} flag`} loading="lazy" sx={{ width: { xs: 104, sm: 148 }, height: { xs: 70, sm: 96 }, objectFit: "contain", borderRadius: 1, flexShrink: 0, backgroundColor: "action.hover" }} />
-                  </Box>
-                ))}
-              </Box>
+              <TravelMap lang={lang} />
             </>
           ) : (
             <>
