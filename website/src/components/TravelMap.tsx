@@ -11,7 +11,10 @@ const copy: Record<string, { title:string; intro:string; visited:string; notVisi
   no:{title:"Mitt reisekart",intro:"Steder jeg har utforsket, og steder som fortsatt venter.",visited:"Besøkt",notVisited:"Ikke besøkt ennå",hint:"Velg et land på kartet",been:"Jeg har vært der",next:"På reiselisten min"},
   zh:{title:"我的旅行地图",intro:"已经探索过的地方，以及仍等待着我去发现的地方。",visited:"已到访",notVisited:"尚未到访",hint:"在地图上选择一个国家",been:"我去过那里",next:"列入旅行清单"}
 };
+const localizedCountryNames: Record<string, Record<string,string>> = {"fa":{"no":"نروژ","se":"سوئد","fi":"فنلاند","lt":"لیتوانی","pl":"لهستان","cz":"چک","sk":"اسلواکی","hu":"مجارستان","ro":"رومانی","md":"مولداوی","de":"آلمان","dk":"دانمارک","nl":"هلند","be":"بلژیک","fr":"فرانسه","ch":"سوئیس","it":"ایتالیا","at":"اتریش","hr":"کرواسی","ba":"بوسنی و هرزگوین","rs":"صربستان","bg":"بلغارستان","gr":"یونان","es":"اسپانیا","gb":"بریتانیا","cy":"قبرس","ir":"ایران","af":"افغانستان","in":"هند","pk":"پاکستان","th":"تایلند","tj":"تاجیکستان","uz":"ازبکستان","am":"ارمنستان","ge":"گرجستان","tr":"ترکیه","lb":"لبنان","dz":"الجزایر","ma":"مراکش","eh":"صحرای غربی","xk":"کوزوو"},"ps":{"no":"ناروې","se":"سویډن","fi":"فنلنډ","lt":"لیتوانیا","pl":"پولنډ","cz":"چکیا","sk":"سلواکیا","hu":"هنګري","ro":"رومانیا","md":"مالدووا","de":"جرمني","dk":"ډنمارک","nl":"هالنډ","be":"بلجیم","fr":"فرانسه","ch":"سویس","it":"ایټالیا","at":"اتریش","hr":"کروشیا","ba":"بوسنیا او هرزګوینا","rs":"سربیا","bg":"بلغاریا","gr":"یونان","es":"هسپانیه","gb":"بریتانیا","cy":"قبرس","ir":"ایران","af":"افغانستان","in":"هند","pk":"پاکستان","th":"تایلنډ","tj":"تاجکستان","uz":"ازبکستان","am":"ارمنستان","ge":"ګرجستان","tr":"ترکیه","lb":"لبنان","dz":"الجزایر","ma":"مراکش","eh":"لوېدیځه صحرا","xk":"کوسوو"}};
 const getName=(code:string,lang:string)=> {
+  const localized=localizedCountryNames[lang]?.[code];
+  if(localized) return localized;
   if(code==="xk") return ({en:"Kosovo",fa:"کوزوو",ps:"کوسوو",no:"Kosovo",zh:"科索沃"} as Record<string,string>)[lang] || "Kosovo";
   try { return new Intl.DisplayNames([lang],{type:"region"}).of(code.toUpperCase()) || code.toUpperCase(); } catch { return code.toUpperCase(); }
 };
@@ -116,7 +119,6 @@ export function TravelMap({lang}:{lang:string}) {
       <Box sx={{mt:2,minHeight:68,display:"flex",alignItems:"center",gap:2,px:2,py:1.5,border:"1px solid",borderColor:"divider",borderRadius:2}}>
         {chosen ? <Box><Typography sx={{fontWeight:650}}>{getName(chosen.code,lang)}</Typography><Typography variant="body2" color="text.secondary">{visited.has(chosen.code)?text.been:text.next}</Typography></Box> : <Typography variant="body2" color="text.secondary">{text.hint}</Typography>}
       </Box>
-      <Typography variant="caption" color="text.secondary" sx={{display:"block",mt:1.5}}>Map tiles &copy; OpenStreetMap contributors. Country boundaries: geo-countries.</Typography>
     </Box>
   );
 }
