@@ -39,7 +39,7 @@ export function TravelMap({lang}:{lang:string}) {
         <Typography color="text.secondary" sx={{mt:0.75}}>{text.intro}</Typography>
       </Box>
       <Box sx={{overflow:"hidden",borderRadius:3,background:"#F7F5EF",border:"1px solid #E5E0D5",boxShadow:"0 12px 34px rgba(70,82,68,.10)"}}>
-        <Box sx={{px:{xs:0,sm:2},pt:{xs:1,sm:2},pb:1,overflow:"hidden"}}>
+        <Box sx={{px:{xs:0,sm:2},pt:{xs:1,sm:2},pb:1,overflow:"hidden",width:{xs:"125%",sm:"100%"},ml:{xs:"-12.5%",sm:0}}}>
           <object aria-label={text.title} type="image/svg+xml" data={(process.env.NEXT_PUBLIC_BASE_PATH === "/" ? "" : "/i") + "/world-map.svg"} onLoad={handleLoad} style={{display:"block",width:"100%",height:"auto",minHeight:220,aspectRatio:"2 / 1",transform:"scale(1)",transformOrigin:"center"}} />
         </Box>
         <Box sx={{display:"flex",flexWrap:"wrap",gap:2.5,px:{xs:2,sm:3},py:2,borderTop:"1px solid #E5E0D5"}}>
