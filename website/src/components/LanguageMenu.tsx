@@ -9,6 +9,7 @@ import i18n, { getLanguages, getLocalCaption } from "../i18n";
 import { useTheme } from "@mui/material/styles";
 import { useRouter } from "next/router";
 import Link from "../Link";
+import { getTravelSlug, travelSlugs } from "../lib/sectionData";
 
 export function LanguageMenu() {
   const { t } = useTranslation(undefined, { keyPrefix: "header" });
@@ -26,7 +27,9 @@ export function LanguageMenu() {
   const routeType = Object.keys(localizedSlugs).map((language) => Object.keys(localizedSlugs[language]).find((key) => localizedSlugs[language][key] === currentSlug)).find(Boolean);
   const entrySlug = typeof query.entry === "string" ? query.entry : "";
   const isSectionDetail = Boolean(routeType && entrySlug);
+  const isTravelEntry = Object.values(travelSlugs).includes(entrySlug);
   const destination = (language: string) => routeType ? localizedSlugs[language][routeType] : currentSlug;
+  const destinationEntry = (language: string) => isTravelEntry ? getTravelSlug(language) : entrySlug;
 
   return (
     <PopupState variant="popover">
@@ -61,9 +64,9 @@ export function LanguageMenu() {
                   color: theme.palette.text.primary,
                 }}
                 href={
-                  routeType ? { pathname, query: { ...query, slug: destination(lang) } } : { pathname, query }
+                  routeType ? { pathname, query: { ...query, slug: destination(lang), ...(isSectionDetail ? { entry: destinationEntry(lang) } : {}) } } : { pathname, query }
                 }
-                as={routeType ? "/" + lang + "/" + destination(lang) + (isSectionDetail ? "/" + entrySlug : "") : asPath}
+                as={routeType ? "/" + lang + "/" + destination(lang) + (isSectionDetail ? "/" + destinationEntry(lang) : "") : asPath}
                 lang={lang}
                 onClick={() => {
                   popupState.close();
