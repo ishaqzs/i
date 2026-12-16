@@ -69,7 +69,15 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
           ) : isPlaces ? (
             <>
               <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mb: 1 }}>{lang === "fa" ? "مکان‌ها" : lang === "ps" ? "ځایونه" : lang === "no" ? "Steder" : lang === "zh" ? "地点" : "Places"}</Typography>
-              <Typography color="text.secondary">{lang === "fa" ? "شهرها، شهرک‌ها، روستاها و مقصدهای سفر." : lang === "ps" ? "ښارونه، ښارګوټي، کلي او د سفر نور ځایونه." : lang === "no" ? "Byer, tettsteder, landsbyer og reisemål." : lang === "zh" ? "城市、小镇、村庄和旅行目的地。" : "Cities, towns, villages and destinations. Stories will be added here."}</Typography>
+              <Typography color="text.secondary" sx={{ mb: 4 }}>{lang === "fa" ? "شهرها، شهرک‌ها، روستاها و مقصدهای سفر." : lang === "ps" ? "ښارونه، ښارګوټي، کلي او د سفر نور ځایونه." : lang === "no" ? "Byer, tettsteder, landsbyer og reisemål." : lang === "zh" ? "城市、小镇、村庄和旅行目的地。" : "Cities, towns, villages and destinations."}</Typography>
+              <Box sx={{ borderTop: 1, borderBottom: 1, borderColor: "divider", py: 2.5 }}>
+                <Typography component="h2" variant="h5" sx={{ fontWeight: 600, mb: 0.5 }}>
+                  {lang === "fa" ? "قندهار" : lang === "ps" ? "کندهار" : lang === "no" ? "Kandahar" : lang === "zh" ? "坎大哈" : "Kandahar"}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {lang === "fa" ? "دومین شهر بزرگ افغانستان و پایتخت بالفعل آن." : lang === "ps" ? "د افغانستان دویم لوی ښار او بالفعل پلازمېنه." : lang === "no" ? "Afghanistans nest største by og de facto-hovedstad." : lang === "zh" ? "阿富汗第二大城市，也是事实上的首都。" : "The second-largest city and de facto capital of Afghanistan."}
+                </Typography>
+              </Box>
             </>
           ) : (
             <>
