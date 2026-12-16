@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { travelCountries } from "../lib/travelCountries";
 
-const visited = new Set(["al","ad","at","by","be","ba","bg","hr","cy","cz","dk","ee","fi","fr","de","gr","hu","is","ie","it","xk","lv","li","lt","lu","mt","md","mc","me","nl","mk","no","pl","pt","ro","ru","sm","rs","sk","si","es","se","ch","ua","gb","va"]);
+const visited = new Set(["al","ad","at","by","be","ba","bg","hr","cy","cz","dk","ee","fi","fr","de","gr","hu","is","ie","it","xk","lv","li","lt","lu","mt","md","mc","me","nl","mk","no","pl","pt","ro","sm","rs","sk","si","es","se","ch","ua","gb","va"]);
 const copy: Record<string, { title:string; intro:string; visited:string; notVisited:string; hint:string; been:string; next:string }> = {
   en:{title:"My travel map",intro:"Places explored, and places still waiting on the horizon.",visited:"Visited",notVisited:"Not visited yet",hint:"Select a country on the map",been:"I have been there",next:"On my travel list"},
   fa:{title:"نقشه سفرهای من",intro:"سرزمین‌هایی که دیده‌ام و جاهایی که هنوز در انتظار کشف‌اند.",visited:"بازدیدشده",notVisited:"هنوز بازدید نشده",hint:"یک کشور را روی نقشه انتخاب کنید",been:"به اینجا سفر کرده‌ام",next:"در فهرست سفر من"},
@@ -12,45 +12,110 @@ const copy: Record<string, { title:string; intro:string; visited:string; notVisi
   zh:{title:"我的旅行地图",intro:"已经探索过的地方，以及仍等待着我去发现的地方。",visited:"已到访",notVisited:"尚未到访",hint:"在地图上选择一个国家",been:"我去过那里",next:"列入旅行清单"}
 };
 const getName=(code:string,lang:string)=> {
-  if(code==="xk") return ({en:"Kosovo",fa:"کوزوو",ps:"کوسوو",no:"Kosovo",zh:"科索沃"} as Record<string,string>)[lang];
+  if(code==="xk") return ({en:"Kosovo",fa:"کوزوو",ps:"کوسوو",no:"Kosovo",zh:"科索沃"} as Record<string,string>)[lang] || "Kosovo";
   try { return new Intl.DisplayNames([lang],{type:"region"}).of(code.toUpperCase()) || code.toUpperCase(); } catch { return code.toUpperCase(); }
 };
+const loadLeaflet = () => new Promise<void>((resolve,reject)=>{
+  if ((window as any).L) { resolve(); return; }
+  const cssId="leaflet-css";
+  if(!document.getElementById(cssId)){
+    const link=document.createElement("link");
+    link.id=cssId; link.rel="stylesheet";
+    link.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    document.head.appendChild(link);
+  }
+  const existing=document.getElementById("leaflet-js") as HTMLScriptElement | null;
+  if(existing){
+    existing.addEventListener("load",()=>resolve(),{once:true});
+    existing.addEventListener("error",()=>reject(new Error("Leaflet failed to load")),{once:true});
+    if((window as any).L) resolve();
+    return;
+  }
+  const script=document.createElement("script");
+  script.id="leaflet-js"; script.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  script.onload=()=>resolve(); script.onerror=()=>reject(new Error("Leaflet failed to load"));
+  document.body.appendChild(script);
+});
 
 export function TravelMap({lang}:{lang:string}) {
+  const mapElement=useRef<HTMLDivElement|null>(null);
   const [selected,setSelected]=useState("");
+  const [mapError,setMapError]=useState(false);
   const text=copy[lang] || copy.en;
-  const handleLoad=(event:React.SyntheticEvent<HTMLObjectElement>)=>{
-    const doc=event.currentTarget.contentDocument;
-    if(!doc) return;
-    doc.querySelectorAll("path[id]").forEach((node)=>{
-      const path=node as SVGPathElement;
-      const code=path.id;
-      if(!travelCountries.some((country)=>country.code===code)) return;
-      path.setAttribute("aria-label",getName(code,lang));
-      path.addEventListener("click",()=>setSelected(code));
-      path.addEventListener("keydown",(keyEvent:KeyboardEvent)=>{if(keyEvent.key==="Enter"||keyEvent.key===" "){keyEvent.preventDefault();setSelected(code);}});
+
+  useEffect(()=>{
+    let map:any;
+    let cancelled=false;
+    loadLeaflet().then(async()=>{
+      if(cancelled || !mapElement.current) return;
+      const L=(window as any).L;
+      map=L.map(mapElement.current,{scrollWheelZoom:false,worldCopyJump:true,zoomControl:true,zoomSnap:0.25,minZoom:1,maxZoom:7});
+      const isPhone=window.matchMedia("(max-width: 600px)").matches;
+      map.setView([22,8],isPhone?1.25:1.8);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+        maxZoom:19,
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
+      }).addTo(map);
+      try {
+        const response=await fetch("https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson");
+        if(!response.ok) throw new Error("Country boundaries unavailable");
+        const geo=await response.json();
+        if(cancelled) return;
+        const layer=L.geoJSON(geo,{
+          style:(feature:any)=>{
+            const props=feature?.properties || {};
+            const raw=props["ISO3166-1-Alpha-2"] || props.ISO_A2 || props.iso_a2 || "";
+            const code=String(raw).toLowerCase();
+            return {
+              color:code==="xk"?"#27866D":"#6D8790",
+              weight:visited.has(code)?1.8:0.8,
+              opacity:visited.has(code)?0.95:0.48,
+              fillColor:"#27866D",
+              fillOpacity:visited.has(code)?0.28:0
+            };
+          },
+          onEachFeature:(feature:any,featureLayer:any)=>{
+            const props=feature?.properties || {};
+            const raw=props["ISO3166-1-Alpha-2"] || props.ISO_A2 || props.iso_a2 || "";
+            const code=String(raw).toLowerCase();
+            if(!travelCountries.some(country=>country.code===code)) return;
+            featureLayer.on({
+              mouseover:()=>featureLayer.setStyle({color:"#D18B4B",weight:2.2,fillOpacity:visited.has(code)?0.48:0.12,fillColor:"#D18B4B"}),
+              mouseout:()=>layer.resetStyle(featureLayer),
+              click:()=>setSelected(code)
+            });
+          }
+        }).addTo(map);
+      } catch(error) {
+        console.error("Unable to load country boundaries",error);
+      }
+      window.setTimeout(()=>map && map.invalidateSize(),150);
+    }).catch(error=>{
+      console.error(error);
+      if(!cancelled) setMapError(true);
     });
-  };
-  const chosen=travelCountries.find((country)=>country.code===selected);
+    return ()=>{cancelled=true;if(map) map.remove();};
+  },[lang]);
+
+  const chosen=travelCountries.find(country=>country.code===selected);
   return (
-    <Box component="section" aria-label={text.title} sx={{mt:2,width:"100%",maxWidth:"100vw"}}>
+    <Box component="section" aria-label={text.title} sx={{mt:2,width:"100%",maxWidth:"100%"}}>
       <Box sx={{mb:2}}>
         <Typography component="h2" variant="h4" sx={{fontWeight:700,letterSpacing:"-0.03em"}}>{text.title}</Typography>
         <Typography color="text.secondary" sx={{mt:0.75}}>{text.intro}</Typography>
       </Box>
-      <Box sx={{overflow:"hidden",borderRadius:3,background:"#FFFFFF",border:"1px solid #E8E4DA",boxShadow:"0 12px 34px rgba(70,82,68,.10)"}}>
-        <Box sx={{px:{xs:0,sm:2},pt:{xs:1,sm:2},pb:1,overflow:"hidden",width:{xs:"145%",sm:"100%"},ml:{xs:"-22.5%",sm:0}}}>
-          <object aria-label={text.title} type="image/svg+xml" data={(process.env.NEXT_PUBLIC_BASE_PATH === "/" ? "" : "/i") + "/world-map.svg?v=2"} onLoad={handleLoad} style={{display:"block",width:"100%",height:"auto",minHeight:280,aspectRatio:"2.44 / 1",transform:"scale(1)",transformOrigin:"center"}} />
-        </Box>
-        <Box sx={{display:"flex",flexWrap:"wrap",gap:2.5,px:{xs:2,sm:3},py:2,borderTop:"1px solid #E5E0D5"}}>
-          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:10,height:10,borderRadius:"50%",background:"#27866D"}}/><Typography variant="caption" sx={{color:"#496477"}}>{text.visited}</Typography></Box>
-          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:10,height:10,borderRadius:"50%",background:"#F3D6B8"}}/><Typography variant="caption" sx={{color:"#496477"}}>{text.notVisited}</Typography></Box>
+      <Box sx={{overflow:"hidden",borderRadius:3,background:"#E8E5DF",border:"1px solid #D8D5CE",boxShadow:"0 10px 30px rgba(36,48,44,.10)"}}>
+        <Box ref={mapElement} role="application" aria-label={text.title} sx={{width:"100%",height:{xs:"min(66vh,520px)",sm:580},minHeight:{xs:390,sm:500},background:"#E8E5DF", "& .leaflet-container":{fontFamily:"inherit"}, "& .leaflet-control-zoom a":{color:"#304B45"}, "& .leaflet-control-attribution":{fontSize:"10px"}}}/>
+        {mapError && <Box sx={{p:2}}><Typography variant="body2" color="text.secondary">The map could not load. Please check your internet connection.</Typography></Box>}
+        <Box sx={{display:"flex",flexWrap:"wrap",gap:2.5,px:{xs:2,sm:3},py:1.75,background:"#FFFFFF",borderTop:"1px solid #E5E0D5"}}>
+          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:11,height:11,borderRadius:"50%",background:"#27866D",opacity:.8}}/><Typography variant="caption" color="text.secondary">{text.visited}</Typography></Box>
+          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:11,height:11,borderRadius:"50%",border:"1px solid #6D8790",background:"transparent"}}/><Typography variant="caption" color="text.secondary">{text.notVisited}</Typography></Box>
         </Box>
       </Box>
       <Box sx={{mt:2,minHeight:68,display:"flex",alignItems:"center",gap:2,px:2,py:1.5,border:"1px solid",borderColor:"divider",borderRadius:2}}>
         {chosen ? <Box><Typography sx={{fontWeight:650}}>{getName(chosen.code,lang)}</Typography><Typography variant="body2" color="text.secondary">{visited.has(chosen.code)?text.been:text.next}</Typography></Box> : <Typography variant="body2" color="text.secondary">{text.hint}</Typography>}
       </Box>
-      <Typography variant="caption" color="text.secondary" sx={{display:"block",mt:1.5}}>Map data: Natural Earth via Menelabs VectorAtlas (CC BY 4.0).</Typography>
+      <Typography variant="caption" color="text.secondary" sx={{display:"block",mt:1.5}}>Map tiles &copy; OpenStreetMap contributors. Country boundaries: geo-countries.</Typography>
     </Box>
   );
 }
