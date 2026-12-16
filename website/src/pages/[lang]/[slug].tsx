@@ -175,7 +175,7 @@ const KandaharPage = () => {
           <Box component="main" dir={isRtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
             <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mb: 1 }}> {locale === "fa" || locale === "ps" ? "سفر" : locale === "no" ? "Reise" : locale === "zh" ? "旅行" : "Travel"} </Typography>
             <Typography color="text.secondary" sx={{ mb: 4, lineHeight: 1.8 }}>{copy.intro}</Typography>
-            {[{ key: "countries", title: copy.countries, description: copy.countriesText, image: "/world-map.svg" }, { key: "places", title: copy.places, description: copy.placesText, image: "/Isak_Khan.svg" }].map((item) => (
+            {[{ key: "countries", title: copy.countries, description: copy.countriesText, image: "https://upload.wikimedia.org/wikipedia/commons/8/87/Flag_Map_of_The_World.png" }, { key: "places", title: copy.places, description: copy.placesText, image: "/Isak_Khan.svg" }].map((item) => (
               <Link key={item.key} href={`/${locale}/${currentSlug}/${categorySlugs[item.key as "countries" | "places"]}`} lang={locale} underline="none" sx={{ color: "inherit", display: "flex", alignItems: "center", gap: 2, py: 2, borderBottom: 1, borderColor: "divider", "&:hover h2": { textDecoration: "underline" } }}>
                 <Box sx={{ flex: 1 }}>
                   <Typography component="h2" variant="h5" sx={{ fontWeight: 650, mb: 0.5 }}>{item.title}</Typography>
