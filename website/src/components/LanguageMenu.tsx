@@ -27,7 +27,11 @@ export function LanguageMenu() {
   const routeType = Object.keys(localizedSlugs).map((language) => Object.keys(localizedSlugs[language]).find((key) => localizedSlugs[language][key] === currentSlug)).find(Boolean);
   const entrySlug = typeof query.entry === "string" ? query.entry : "";
   const isSectionDetail = Boolean(routeType && entrySlug);
-  const isTravelEntry = Object.values(travelSlugs).includes(entrySlug);\n  const isTravelRoute = Object.values(travelSlugs).includes(currentSlug);\n  const categoryKey = Object.keys(travelCategorySlugs.en).find((key) => Object.values(travelCategorySlugs).some((map) => map[key as "countries" | "places"] === entrySlug));\n  const travelDestination = (language: string) => getTravelSlug(language);\n  const categoryDestination = (language: string) => categoryKey ? travelCategorySlugs[language]?.[categoryKey as "countries" | "places"] || travelCategorySlugs.en[categoryKey as "countries" | "places"] : entrySlug;
+  const isTravelEntry = Object.values(travelSlugs).includes(entrySlug);
+  const isTravelRoute = Object.values(travelSlugs).includes(currentSlug);
+  const categoryKey = Object.keys(travelCategorySlugs.en).find((key) => Object.values(travelCategorySlugs).some((map) => map[key as "countries" | "places"] === entrySlug));
+  const travelDestination = (language: string) => getTravelSlug(language);
+  const categoryDestination = (language: string) => categoryKey ? travelCategorySlugs[language]?.[categoryKey as "countries" | "places"] || travelCategorySlugs.en[categoryKey as "countries" | "places"] : entrySlug;
   const destination = (language: string) => routeType ? localizedSlugs[language][routeType] : currentSlug;
   const destinationEntry = (language: string) => isTravelEntry ? getTravelSlug(language) : entrySlug;
 
