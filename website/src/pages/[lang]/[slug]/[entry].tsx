@@ -104,7 +104,10 @@ export function getStaticPaths() {
   const paths = Object.keys(sections).flatMap((lang) =>
     (["interests", "projects"] as const).flatMap((section) => {
       const valid = section === "interests" ? ids.slice(0, 4) : ids.slice(4);
-      return valid.map((entry) => ({ params: { lang, slug: sections[lang][section], entry: entry === "travel" ? getTravelSlug(lang) : entry } }));
+      return valid.flatMap((entry) => {
+        const entrySlugs = entry === "travel" ? Array.from(new Set([getTravelSlug(lang), "travel"])) : [entry];
+        return entrySlugs.map((entrySlug) => ({ params: { lang, slug: sections[lang][section], entry: entrySlug } }));
+      });
     }),
   );
   return { fallback: false, paths };
