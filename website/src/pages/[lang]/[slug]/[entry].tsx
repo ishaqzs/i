@@ -66,7 +66,12 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
               <Typography component="p" color="text.secondary" sx={{ mb: 4, maxWidth: 760, lineHeight: 1.8 }}>{copy.travelIntro}</Typography>
               <TravelMap lang={lang} />
             </>
-          ) : isPlaces ? (\n            <>\n              <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mb: 1 }}>{lang === "fa" ? "مکان‌ها" : lang === "ps" ? "ځایونه" : lang === "no" ? "Steder" : lang === "zh" ? "地点" : "Places"}</Typography>\n              <Typography color="text.secondary">{lang === "fa" ? "شهرها، شهرک‌ها، روستاها و مقصدهای سفر." : lang === "ps" ? "ښارونه، ښارګوټي، کلي او د سفر نور ځایونه." : lang === "no" ? "Byer, tettsteder, landsbyer og reisemål." : lang === "zh" ? "城市、小镇、村庄和旅行目的地。" : "Cities, towns, villages and destinations. Stories will be added here."}</Typography>\n            </>\n          ) : (
+          ) : isPlaces ? (
+            <>
+              <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mb: 1 }}>{lang === "fa" ? "مکان‌ها" : lang === "ps" ? "ځایونه" : lang === "no" ? "Steder" : lang === "zh" ? "地点" : "Places"}</Typography>
+              <Typography color="text.secondary">{lang === "fa" ? "شهرها، شهرک‌ها، روستاها و مقصدهای سفر." : lang === "ps" ? "ښارونه، ښارګوټي، کلي او د سفر نور ځایونه." : lang === "no" ? "Byer, tettsteder, landsbyer og reisemål." : lang === "zh" ? "城市、小镇、村庄和旅行目的地。" : "Cities, towns, villages and destinations. Stories will be added here."}</Typography>
+            </>
+          ) : (
             <>
               <Typography variant="caption" color="text.secondary">{copy.about} {names[section]} · {isakNames[lang] || isakNames.en}</Typography>
               <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 3 }}>{item.title}</Typography>
@@ -85,22 +90,38 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
   );
 }
 
-const getTravelSlugMap = () => ({ en: "travel", fa: "سفر", ps: "سفر", no: "reise", zh: "旅行" });\n\nexport async function getStaticProps({ params }: { params: { lang: string; slug: string; entry: string } }) {
+const getTravelSlugMap = () => ({ en: "travel", fa: "سفر", ps: "سفر", no: "reise", zh: "旅行" });
+
+export async function getStaticProps({ params }: { params: { lang: string; slug: string; entry: string } }) {
   const lang = params.lang;
-  const section = (["interests", "projects"] as const).find((key) => sections[lang]?.[key] === params.slug);
-  return { props: { lang, section, entryId: getCanonicalEntryId(lang, params.entry) } };
+  const isTravelRoute = Object.values(getTravelSlugMap()).includes(params.slug);
+  const category = Object.entries(travelCategorySlugs[lang] || travelCategorySlugs.en).find(([, value]) => value === params.entry)?.[0];
+  const section = isTravelRoute ? "interests" : (["interests", "projects"] as const).find((key) => sections[lang]?.[key] === params.slug);
+  return {
+    props: {
+      lang,
+      section,
+      entryId: isTravelRoute ? "travel" : getCanonicalEntryId(lang, params.entry),
+      isCountries: isTravelRoute && category === "countries",
+      isPlaces: isTravelRoute && category === "places",
+    },
+  };
 }
 
 export function getStaticPaths() {
   const ids = ["travel", "adventure", "culture", "photography", "kantop", "loykandahar", "visitwakhan", "zarghuna", "tawpac", "yakdam", "nami-afghanistan", "itek"];
-  const paths = Object.keys(sections).flatMap((lang) =>
-    (["interests", "projects"] as const).flatMap((section) => {
+  const paths = Object.keys(sections).flatMap((lang) => {
+    const legacyPaths = (["interests", "projects"] as const).flatMap((section) => {
       const valid = section === "interests" ? ids.slice(0, 4) : ids.slice(4);
-      const legacyPaths = valid.flatMap((entry) => {
+      return valid.flatMap((entry) => {
         const entrySlugs = entry === "travel" ? Array.from(new Set([getTravelSlug(lang), "travel"])) : [entry];
         return entrySlugs.map((entrySlug) => ({ params: { lang, slug: sections[lang][section], entry: entrySlug } }));
       });
-    }),
-  );
+    });
+    const categoryPaths = Object.values(travelCategorySlugs[lang] || travelCategorySlugs.en).map((entry) => ({
+      params: { lang, slug: getTravelSlug(lang), entry },
+    }));
+    return [...legacyPaths, ...categoryPaths];
+  });
   return { fallback: false, paths };
 }
