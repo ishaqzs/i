@@ -2,8 +2,8 @@ import Head from "next/head";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
-import { Layout } from "../../../../../components/Layout";
-import { getTravelSlug, travelCategorySlugs } from "../../../../../lib/sectionData";
+import { Layout } from "../../../../components/Layout";
+import { getTravelSlug, travelCategorySlugs } from "../../../../lib/sectionData";
 
 const placeSlugs: Record<string, string> = {
   en: "kandahar",
