@@ -33,18 +33,18 @@ export function TravelMap({lang}:{lang:string}) {
   };
   const chosen=travelCountries.find((country)=>country.code===selected);
   return (
-    <Box component="section" aria-label={text.title} sx={{mt:2}}>
+    <Box component="section" aria-label={text.title} sx={{mt:2,width:"100%",maxWidth:"100vw"}}>
       <Box sx={{mb:2}}>
         <Typography component="h2" variant="h4" sx={{fontWeight:700,letterSpacing:"-0.03em"}}>{text.title}</Typography>
         <Typography color="text.secondary" sx={{mt:0.75}}>{text.intro}</Typography>
       </Box>
-      <Box sx={{overflow:"hidden",borderRadius:3,background:"linear-gradient(145deg,#142a40 0%,#07111f 72%)",border:"1px solid rgba(125,165,190,.18)",boxShadow:"0 24px 70px rgba(0,0,0,.22)"}}>
-        <Box sx={{px:{xs:1,sm:2},pt:{xs:2,sm:3},pb:1}}>
-          <object aria-label={text.title} type="image/svg+xml" data={(process.env.NEXT_PUBLIC_BASE_PATH === "/" ? "" : "/i") + "/world-map.svg"} onLoad={handleLoad} style={{display:"block",width:"100%",height:"auto",minHeight:220,aspectRatio:"2 / 1"}} />
+      <Box sx={{overflow:"hidden",borderRadius:3,background:"#F7F5EF",border:"1px solid #E5E0D5",boxShadow:"0 12px 34px rgba(70,82,68,.10)"}}>
+        <Box sx={{px:{xs:0,sm:2},pt:{xs:1,sm:2},pb:1,overflow:"hidden"}}>
+          <object aria-label={text.title} type="image/svg+xml" data={(process.env.NEXT_PUBLIC_BASE_PATH === "/" ? "" : "/i") + "/world-map.svg"} onLoad={handleLoad} style={{display:"block",width:"100%",height:"auto",minHeight:220,aspectRatio:"2 / 1",transform:"scale(1)",transformOrigin:"center"}} />
         </Box>
-        <Box sx={{display:"flex",flexWrap:"wrap",gap:2.5,px:{xs:2,sm:3},py:2,borderTop:"1px solid rgba(255,255,255,.1)"}}>
-          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:10,height:10,borderRadius:"50%",background:"#20b99a",boxShadow:"0 0 12px rgba(32,185,154,.55)"}}/><Typography variant="caption" sx={{color:"#d7e4ee"}}>{text.visited}</Typography></Box>
-          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:10,height:10,borderRadius:"50%",background:"#31475e"}}/><Typography variant="caption" sx={{color:"#d7e4ee"}}>{text.notVisited}</Typography></Box>
+        <Box sx={{display:"flex",flexWrap:"wrap",gap:2.5,px:{xs:2,sm:3},py:2,borderTop:"1px solid #E5E0D5"}}>
+          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:10,height:10,borderRadius:"50%",background:"#27866D"}}/><Typography variant="caption" sx={{color:"#496477"}}>{text.visited}</Typography></Box>
+          <Box sx={{display:"flex",alignItems:"center",gap:1}}><Box sx={{width:10,height:10,borderRadius:"50%",background:"#D9E4D8"}}/><Typography variant="caption" sx={{color:"#d7e4ee"}}>{text.notVisited}</Typography></Box>
         </Box>
       </Box>
       <Box sx={{mt:2,minHeight:68,display:"flex",alignItems:"center",gap:2,px:2,py:1.5,border:"1px solid",borderColor:"divider",borderRadius:2}}>
