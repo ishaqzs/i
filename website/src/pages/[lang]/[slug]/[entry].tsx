@@ -4,7 +4,7 @@ import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { Layout } from "../../../components/Layout";
-import { getEntry, sections, getTravelSlug, getCanonicalEntryId } from "../../../lib/sectionData";
+import { getEntry, sections, getTravelSlug, getCanonicalEntryId, travelCategorySlugs } from "../../../lib/sectionData";
 import { TravelMap } from "../../../components/TravelMap";
 
 const isakNames: Record<string, string> = { en: "Isak Khan", fa: "اسحاق خان", ps: "اسحاق خان", no: "Isak Khan", zh: "伊萨克·汗" };
@@ -40,13 +40,13 @@ const detailCopy: Record<string, { about: string; visit: string; countries: stri
   zh: { about: "关于此内容", visit: "访问网站", countries: "国家", travelIntro: "按国家整理的地点、自然景观与文化探索合集。" },
 };
 
-export default function FeedEntryPage({ lang, section, entryId }: { lang: string; section: "interests" | "projects"; entryId: string }) {
+export default function FeedEntryPage({ lang, section, entryId, isCountries, isPlaces }: { lang: string; section: "interests" | "projects"; entryId: string; isCountries?: boolean; isPlaces?: boolean }) {
   const item = getEntry(lang, section, entryId);
   const rtl = lang === "fa" || lang === "ps";
   if (!item) return null;
   const names = sectionNames[lang] || sectionNames.en;
   const copy = detailCopy[lang] || detailCopy.en;
-  const isTravel = section === "interests" && entryId === "travel";
+  const isTravel = isCountries || (section === "interests" && entryId === "travel");
   return (
     <Layout>
       <Head>
@@ -59,14 +59,14 @@ export default function FeedEntryPage({ lang, section, entryId }: { lang: string
       </Head>
       <Container maxWidth="md">
         <Box component="main" dir={rtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
-          {isTravel ? (
+          {isCountries ? (
             <>
-              <Typography variant="caption" color="text.secondary">{copy.about} {names.interests} · {isakNames[lang] || isakNames.en}</Typography>
+              <Typography variant="caption" color="text.secondary">{copy.countries} · {isakNames[lang] || isakNames.en}</Typography>
               <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 1 }}>{item.title}</Typography>
               <Typography component="p" color="text.secondary" sx={{ mb: 4, maxWidth: 760, lineHeight: 1.8 }}>{copy.travelIntro}</Typography>
               <TravelMap lang={lang} />
             </>
-          ) : (
+          ) : isPlaces ? (\n            <>\n              <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mb: 1 }}>{lang === "fa" ? "مکان‌ها" : lang === "ps" ? "ځایونه" : lang === "no" ? "Steder" : lang === "zh" ? "地点" : "Places"}</Typography>\n              <Typography color="text.secondary">{lang === "fa" ? "شهرها، شهرک‌ها، روستاها و مقصدهای سفر." : lang === "ps" ? "ښارونه، ښارګوټي، کلي او د سفر نور ځایونه." : lang === "no" ? "Byer, tettsteder, landsbyer og reisemål." : lang === "zh" ? "城市、小镇、村庄和旅行目的地。" : "Cities, towns, villages and destinations. Stories will be added here."}</Typography>\n            </>\n          ) : (
             <>
               <Typography variant="caption" color="text.secondary">{copy.about} {names[section]} · {isakNames[lang] || isakNames.en}</Typography>
               <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 3 }}>{item.title}</Typography>
@@ -85,7 +85,7 @@ export default function FeedEntryPage({ lang, section, entryId }: { lang: string
   );
 }
 
-export async function getStaticProps({ params }: { params: { lang: string; slug: string; entry: string } }) {
+const getTravelSlugMap = () => ({ en: "travel", fa: "سفر", ps: "سفر", no: "reise", zh: "旅行" });\n\nexport async function getStaticProps({ params }: { params: { lang: string; slug: string; entry: string } }) {
   const lang = params.lang;
   const section = (["interests", "projects"] as const).find((key) => sections[lang]?.[key] === params.slug);
   return { props: { lang, section, entryId: getCanonicalEntryId(lang, params.entry) } };
@@ -96,7 +96,7 @@ export function getStaticPaths() {
   const paths = Object.keys(sections).flatMap((lang) =>
     (["interests", "projects"] as const).flatMap((section) => {
       const valid = section === "interests" ? ids.slice(0, 4) : ids.slice(4);
-      return valid.flatMap((entry) => {
+      const legacyPaths = valid.flatMap((entry) => {
         const entrySlugs = entry === "travel" ? Array.from(new Set([getTravelSlug(lang), "travel"])) : [entry];
         return entrySlugs.map((entrySlug) => ({ params: { lang, slug: sections[lang][section], entry: entrySlug } }));
       });
