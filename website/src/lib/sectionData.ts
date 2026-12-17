@@ -100,8 +100,27 @@ export const travelSlugs: Record<string, string> = {
 export function getTravelSlug(lang: string): string {
   return travelSlugs[lang] || travelSlugs.en;
 }
+export const localizedProjectSlugs: Record<string, Record<string, string>> = {
+  ps: {
+    kantop: "کنټاپ",
+    loykandahar: "لوی_کندهار",
+    visitwakhan: "ويزيټ_واخان",
+    zarghuna: "زرغونه_بنسټ",
+    tawpac: "ټوپاک",
+    yakdam: "يکدم",
+    "nami-afghanistan": "نامي",
+    itek: "آی_ټيک",
+  },
+};
+
+export function getEntrySlug(lang: string, id: string): string {
+  return localizedProjectSlugs[lang]?.[id] || (id === "travel" ? getTravelSlug(lang) : id);
+}
+
 export function getCanonicalEntryId(lang: string, slug: string): string {
-  return slug === getTravelSlug(lang) ? "travel" : slug;
+  if (slug === getTravelSlug(lang)) return "travel";
+  const localized = localizedProjectSlugs[lang] || {};
+  return Object.keys(localized).find((id) => localized[id] === slug) || slug;
 }
 
 export const travelCategorySlugs: Record<string, { countries: string; places: string }> = {
