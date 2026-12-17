@@ -155,8 +155,8 @@ export function IndexLayout() {
             component="h3"
             sx={{ fontSize: "1.1rem", fontWeight: 600, mb: 0.5, lineHeight: 1.15 }}
           >
-            {card.title.split("\n").map((line, lineIndex) => (
-              <Box component="span" key={lineIndex} sx={{ display: "block" }}>
+            {card.title.replace(/\\\\n/g, "\\n").split("\\n").map((line, lineIndex) => (
+              <Box component="span" key={lineIndex} sx={{ display: "block", lineHeight: 1.2 }}>
                 {line}
               </Box>
             ))}
