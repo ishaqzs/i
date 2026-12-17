@@ -73,50 +73,50 @@ export function IndexLayout() {
   sx={{
     width: "100%",
     maxWidth: "md",
-    p: 2,
-    textAlign: "center",
+    p: { xs: 0, sm: 1 },
+    mt: 1,
   }}
 >
-  <Typography variant="h5" component="h2">
+  <Typography variant="h5" component="h2" sx={{ textAlign: "center" }}>
     {t("networks_title")}
   </Typography>
-  <Typography sx={{ mb: 3 }}>
+  <Typography sx={{ mb: 3, textAlign: "center" }}>
     {t("networks_subtitle")}
   </Typography>
 
   <Box
     sx={{
       display: "grid",
-      gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
-      gap: 2,
+      gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
+      gap: { xs: 1.5, sm: 2 },
     }}
   >
     {[
       {
-       href: t("network_loy_href"),
+        href: t("network_loy_href"),
         image: t("network_loy_image"),
-        alt: t("network_loy_alt"), 
+        alt: t("network_loy_alt"),
         title: t("network_loy_title"),
         description: t("network_loy_description"),
       },
       {
-       href: t("network_wakhan_href"),
+        href: t("network_wakhan_href"),
         image: t("network_wakhan_image"),
-        alt: t("network_wakhan_alt"), 
+        alt: t("network_wakhan_alt"),
         title: t("network_wakhan_title"),
         description: t("network_wakhan_description"),
       },
       {
-       href: t("network_zarghuna_href"),
+        href: t("network_zarghuna_href"),
         image: t("network_zarghuna_image"),
-        alt: t("network_zarghuna_alt"), 
+        alt: t("network_zarghuna_alt"),
         title: t("network_zarghuna_title"),
         description: t("network_zarghuna_description"),
       },
       {
-       href: t("network_tawpac_href"),
+        href: t("network_tawpac_href"),
         image: t("network_tawpac_image"),
-        alt: t("network_tawpac_alt"), 
+        alt: t("network_tawpac_alt"),
         title: t("network_tawpac_title"),
         description: t("network_tawpac_description"),
       },
@@ -130,71 +130,74 @@ export function IndexLayout() {
         sx={{
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          gap: 1,
-          p: 2,
+          alignItems: "flex-start",
+          minHeight: 190,
+          p: { xs: 2, sm: 2.5 },
           border: 1,
           borderColor: "divider",
-          borderRadius: 2,
+          borderRadius: 1,
           color: "text.primary",
           textDecoration: "none",
-          "&:hover": { backgroundColor: "action.hover" },
+          transition: "border-color 160ms ease, background-color 160ms ease",
+          "&:hover": {
+            borderColor: "text.secondary",
+            backgroundColor: "action.hover",
+          },
         }}
       >
         <Box
-          component="img"
-          src={card.image}
-          alt={card.alt}
-                    sx={{   width: 32,   height: 32,   objectFit: "cover",  borderRadius: "50%",  alignSelf: "flex-start", }}
-        />
-<Typography
-  variant="h6"
-  component="h3"
-  sx={{
-    width: "100%",
-    textAlign: "start",
-    whiteSpace: "pre-line",
-  }}
->
-  {card.title}
-</Typography>
-        <Typography sx={{ width: "100%", textAlign: "start" }}>   {card.description} </Typography>
-<Typography sx={{ width: "100%", textAlign: "start" }}>
-  {t("visit_site")}{" "}
-  {theme.direction === "rtl" ? (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 30 18"
-    width="30"
-    height="18"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    style={{ width: "1.85rem", height: "1.1rem", verticalAlign: "middle" }}
-  >
-    <path d="M27 10.5C20 7.8 13 8 4.5 9.6" />
-    <path d="M9.5 5 4.5 9.6l5.2 4" />
-  </svg>
-) : (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 30 18"
-    width="30"
-    height="18"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    style={{ width: "1.85rem", height: "1.1rem", verticalAlign: "middle" }}
-  >
-    <path d="M3 10.5C10 7.8 17 8 25.5 9.6" />
-    <path d="M20.5 5 25.5 9.6l-5.2 4" />
-  </svg>
-)}
-</Typography>     
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1.25,
+            mb: 1.5,
+            width: "100%",
+          }}
+        >
+          <Box
+            component="img"
+            src={card.image}
+            alt={card.alt}
+            sx={{
+              width: 30,
+              height: 30,
+              objectFit: "contain",
+              borderRadius: 0.5,
+              flexShrink: 0,
+            }}
+          />
+          <Typography variant="h6" component="h3" sx={{ fontWeight: 600 }}>
+            {card.title}
+          </Typography>
+        </Box>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ lineHeight: 1.7, mb: 2, flexGrow: 1 }}
+        >
+          {card.description}
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{ display: "flex", alignItems: "center", gap: 0.75, fontWeight: 500 }}
+        >
+          {t("visit_site")}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 30 18"
+            width="30"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ width: "1.85rem", height: "1.1rem", verticalAlign: "middle" }}
+          >
+            <path d="M3 10.5C10 7.8 17 8 25.5 9.6" />
+            <path d="M20.5 5 25.5 9.6l-5.2 4" />
+          </svg>
+        </Typography>
       </Box>
     ))}
   </Box>
