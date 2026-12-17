@@ -4,7 +4,7 @@ import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { Layout } from "../../../components/Layout";
-import { getEntry, sections, getTravelSlug, getCanonicalEntryId, travelCategorySlugs } from "../../../lib/sectionData";
+import { getEntry, sections, getTravelSlug, getCanonicalEntryId, getEntrySlug, travelCategorySlugs } from "../../../lib/sectionData";
 import { TravelMap } from "../../../components/TravelMap";
 import Link from "../../../Link";
 
@@ -126,7 +126,8 @@ export function getStaticPaths() {
     const legacyPaths = (["interests", "projects"] as const).flatMap((section) => {
       const valid = section === "interests" ? ids.slice(0, 4) : ids.slice(4);
       return valid.flatMap((entry) => {
-        const entrySlugs = entry === "travel" ? Array.from(new Set([getTravelSlug(lang), "travel"])) : [entry];
+        const localizedEntry = section === "projects" ? getEntrySlug(lang, entry) : entry === "travel" ? getTravelSlug(lang) : entry;
+        const entrySlugs = Array.from(new Set([entry, localizedEntry]));
         return entrySlugs.map((entrySlug) => ({ params: { lang, slug: sections[lang][section], entry: entrySlug } }));
       });
     });
