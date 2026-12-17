@@ -73,22 +73,26 @@ export function IndexLayout() {
   sx={{
     width: "100%",
     maxWidth: "md",
-    p: { xs: 0, sm: 1 },
-    mt: 1,
+    mt: 2,
+    p: { xs: 2, sm: 2.5 },
+    border: "1px solid",
+    borderColor: "divider",
+    borderRadius: 2,
+    backgroundColor: "background.paper",
+    boxSizing: "border-box",
   }}
 >
-  <Typography variant="h5" component="h2" sx={{ textAlign: "center" }}>
+  <Typography variant="h5" component="h2" sx={{ fontWeight: 600, mb: 1 }}>
     {t("networks_title")}
   </Typography>
-  <Typography sx={{ mb: 3, textAlign: "center" }}>
+  <Typography color="text.secondary" sx={{ mb: 2.5 }}>
     {t("networks_subtitle")}
   </Typography>
 
   <Box
     sx={{
-      display: "grid",
-      gridTemplateColumns: "1fr",
-      gap: { xs: 1.5, sm: 2 },
+      borderTop: "1px solid",
+      borderColor: "divider",
     }}
   >
     {[
@@ -120,89 +124,66 @@ export function IndexLayout() {
         title: t("network_tawpac_title"),
         description: t("network_tawpac_description"),
       },
-    ].map((card) => (
+    ].map((card, index) => (
       <Box
         key={card.title}
-        component="a"
-        href={card.href}
-        target="_blank"
-        rel="noopener noreferrer"
         sx={{
           display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          minHeight: 190,
-          p: { xs: 2, sm: 2.5 },
-          border: 1,
+          alignItems: "center",
+          gap: 2,
+          py: { xs: 2, sm: 2.5 },
+          borderBottom: index < 3 ? "1px solid" : 0,
           borderColor: "divider",
-          borderRadius: 1,
-          color: "text.primary",
-          textDecoration: "none",
-          transition: "border-color 160ms ease, background-color 160ms ease",
-          "&:hover": {
-            borderColor: "text.secondary",
-            backgroundColor: "action.hover",
-          },
+          minWidth: 0,
         }}
       >
         <Box
+          component="img"
+          src={card.image}
+          alt={card.alt}
           sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1.25,
-            mb: 1.5,
-            width: "100%",
+            width: { xs: 72, sm: 96 },
+            height: { xs: 72, sm: 96 },
+            objectFit: "cover",
+            borderRadius: 2,
+            flexShrink: 0,
+            backgroundColor: "action.hover",
           }}
-        >
-          <Box
-            component="img"
-            src={card.image}
-            alt={card.alt}
-            sx={{
-              width: 30,
-              height: 30,
-              objectFit: "contain",
-              borderRadius: 0.5,
-              flexShrink: 0,
-            }}
-          />
-          <Typography variant="h6" component="h3" sx={{ fontWeight: 600 }}>
+        />
+        <Box sx={{ minWidth: 0 }}>
+          <Typography component="h3" sx={{ fontSize: "1.1rem", fontWeight: 600, mb: 0.5 }}>
             {card.title}
           </Typography>
-        </Box>
-        <Typography
-          variant="body2"
-          color="text.secondary"
-          sx={{ lineHeight: 1.7, mb: 2, flexGrow: 1 }}
-        >
-          {card.description}
-        </Typography>
-        <Typography
-          variant="body2"
-          sx={{ display: "flex", alignItems: "center", gap: 0.75, fontWeight: 500 }}
-        >
-          {t("visit_site")}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 30 18"
-            width="30"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ width: "1.85rem", height: "1.1rem", verticalAlign: "middle" }}
+          <Typography color="text.secondary" sx={{ lineHeight: 1.55, mb: 0.5 }}>
+            {card.description}
+          </Typography>
+          <Box
+            component="a"
+            href={card.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 0.6,
+              color: "text.primary",
+              fontWeight: 600,
+              textDecoration: "none",
+              "&:hover": { textDecoration: "underline" },
+            }}
           >
-            <path d="M3 10.5C10 7.8 17 8 25.5 9.6" />
-            <path d="M20.5 5 25.5 9.6l-5.2 4" />
-          </svg>
-        </Typography>
+            {card.href.replace(/^https?:\\/\\//, "").replace(/\\/$/, "")}
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none">
+              <path d="M6 3h7v7M13 3 6.5 9.5" stroke="#1976d2" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M11 9v4H3V5h4" stroke="#1976d2" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Box>
+        </Box>
       </Box>
     ))}
   </Box>
 </Box>        
-          <Box sx={{ mt: 0, mb: 2, display: "flex", justifyContent: "center" }}>
+<Box sx={{ mt: 0, mb: 2, display: "flex", justifyContent: "center" }}>
           <Button
             component="a"
             href="https://instagram.com/isak.khans"
