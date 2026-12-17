@@ -33,7 +33,7 @@ export function LanguageMenu() {
   const travelDestination = (language: string) => getTravelSlug(language);
   const categoryDestination = (language: string) => categoryKey ? travelCategorySlugs[language]?.[categoryKey as "countries" | "places"] || travelCategorySlugs.en[categoryKey as "countries" | "places"] : entrySlug;
   const destination = (language: string) => routeType ? localizedSlugs[language][routeType] : currentSlug;
-  const canonicalEntry = routeType && entrySlug ? getCanonicalEntryId(router.locale || "en", entrySlug) : entrySlug;
+  const canonicalEntry = routeType && entrySlug ? getCanonicalEntryId(typeof query.lang === "string" ? query.lang : "en", entrySlug) : entrySlug;
   const destinationEntry = (language: string) => isTravelEntry ? getTravelSlug(language) : categoryKey ? categoryDestination(language) : routeType === "projects" ? getEntrySlug(language, canonicalEntry) : entrySlug;
   const placeSlugs: Record<string, string> = {
     en: "kandahar",
