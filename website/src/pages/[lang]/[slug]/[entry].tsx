@@ -33,13 +33,6 @@ const sectionNames: Record<string, { interests: string; projects: string }> = {
   no: { interests: "Interesser", projects: "Prosjekter" },
   zh: { interests: "兴趣", projects: "项目" },
 };
-const tawpacBackground: Record<string, { heading: string; text: string }> = {
-  en: { heading: "Background", text: "In 2026, Isak Khan travelled through Afghanistan’s Badakhshan province, from Faizabad to Ishkashim and into the Wakhan Corridor. The journey brought attention to the region’s mountains, rivers and natural environment, and helped shape the idea for TawPac." },
-  fa: { heading: "پیشینه", text: "اسحاق خان در سال ۲۰۲۶ در ولایت بدخشان افغانستان سفر کرد؛ از فیض‌آباد تا اشکاشم و دهلیز واخان. این سفر توجه او را به کوه‌ها، رودخانه‌ها و محیط طبیعی منطقه جلب کرد و در شکل‌گیری ایدهٔ تاوپک نقش داشت." },
-  ps: { heading: "شاليد", text: "اسحاق خان په ۲۰۲۶ کال کې د افغانستان د بدخشان ولایت له فیض‌آباد څخه تر اشکاشم او د واخان تر دهلېزه سفر وکړ. دې سفر د سیمې غرونو، سیندونو او طبیعي چاپېریال ته د هغه پام واړاوه او د تاوپک د مفکورې په رامنځته کېدو کې یې ونډه درلوده." },
-  no: { heading: "Bakgrunn", text: "I 2026 reiste Isak Khan gjennom Badakhshan-provinsen i Afghanistan, fra Faizabad til Ishkashim og inn i Wakhan-korridoren. Reisen rettet oppmerksomheten mot regionens fjell, elver og naturmiljø, og bidro til å forme ideen bak TawPac." },
-  zh: { heading: "背景", text: "2026年，Isak Khan 穿越阿富汗巴达赫尚省，从费扎巴德前往伊什卡希姆，并进入瓦罕走廊。这段旅程让他更加关注当地的山脉、河流和自然环境，也促成了 TawPac 理念的形成。" },
-};
 const detailCopy: Record<string, { about: string; visit: string; countries: string; travelIntro: string }> = {
   en: { about: "About this", visit: "Visit website", countries: "Countries", travelIntro: "A country-by-country collection of places, landscapes and cultures to explore." },
   fa: { about: "دربارهٔ این موضوع", visit: "بازدید از وب‌سایت", countries: "کشورها", travelIntro: "مجموعه‌ای از کشورها، چشم‌اندازها و فرهنگ‌ها برای شناخت و کاوش." },
@@ -95,16 +88,6 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
               <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 3 }}>{item.title}</Typography>
               <Box component="img" src={item.image} alt={item.title} sx={{ display: "block", width: "100%", maxHeight: 420, objectFit: "cover", borderRadius: 1, mb: 4 }} />
               <Typography component="p" variant="body1" sx={{ fontSize: "1.1rem", lineHeight: 2, maxWidth: 760 }}>{item.summary}</Typography>
-              {entryId === "tawpac" && (
-                <Box sx={{ mt: 5, pt: 3, borderTop: 1, borderColor: "divider", maxWidth: 760 }}>
-                  <Typography component="h2" variant="h5" sx={{ fontWeight: 600, mb: 1.5 }}>
-                    {(tawpacBackground[lang] || tawpacBackground.en).heading}
-                  </Typography>
-                  <Typography component="p" color="text.secondary" sx={{ lineHeight: 1.9 }}>
-                    {(tawpacBackground[lang] || tawpacBackground.en).text}
-                  </Typography>
-                </Box>
-              )}
               {item.external && (
                 <Button component="a" href={item.external} target="_blank" rel="noopener noreferrer" variant="outlined" sx={{ mt: 3 }}>
                   {copy.visit}
