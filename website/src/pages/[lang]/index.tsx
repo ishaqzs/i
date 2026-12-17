@@ -144,7 +144,7 @@ export function IndexLayout() {
           sx={{
             width: { xs: 72, sm: 96 },
             height: { xs: 72, sm: 96 },
-            objectFit: "cover",
+            objectFit: card.href === "https://tawpac.com" ? "contain" : "cover",
             borderRadius: 2,
             flexShrink: 0,
             backgroundColor: "action.hover",
