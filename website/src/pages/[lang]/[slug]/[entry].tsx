@@ -127,8 +127,7 @@ export function getStaticPaths() {
       const valid = section === "interests" ? ids.slice(0, 4) : ids.slice(4);
       return valid.flatMap((entry) => {
         const localizedEntry = section === "projects" ? getEntrySlug(lang, entry) : entry === "travel" ? getTravelSlug(lang) : entry;
-        const entrySlugs = Array.from(new Set([entry, localizedEntry]));
-        return entrySlugs.map((entrySlug) => ({ params: { lang, slug: sections[lang][section], entry: entrySlug } }));
+        return [{ params: { lang, slug: sections[lang][section], entry: localizedEntry } }];
       });
     });
     const categoryPaths = Object.values(travelCategorySlugs[lang] || travelCategorySlugs.en).map((entry) => ({
