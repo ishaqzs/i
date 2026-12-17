@@ -4,7 +4,7 @@ import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Link from "../Link";
 import { Layout } from "./Layout";
-import { getTravelSlug } from "../lib/sectionData";
+import { getEntrySlug } from "../lib/sectionData";
 
 const isakNames: Record<string, string> = { en: "Isak Khan", fa: "اسحاق خان", ps: "اسحاق خان", no: "Isak Khan", zh: "伊萨克·汗" };
 type Item = { id: string; title: string; summary: string; image: string; date?: string };
@@ -22,7 +22,7 @@ export const SectionFeed = ({ title, lang, slug, items, rtl = false }: Props) =>
       <Box component="main" dir={rtl ? "rtl" : "ltr"} sx={{ py: { xs: 4, md: 7 } }}>
         <Typography component="h1" variant="h3" sx={{ fontWeight: 700, mb: 3 }}>{title}</Typography>
         {items.map((item) => (
-          <Link key={item.id} href={`/${slug}/${item.id === "travel" ? getTravelSlug(lang) : item.id}`} lang={lang} underline="none" sx={{ color: "inherit", display: "flex", flexDirection: rtl ? "row-reverse" : "row", alignItems: "center", gap: 2, py: 2, borderBottom: 1, borderColor: "divider", "&:hover h2": { textDecoration: "underline" } }}>
+          <Link key={item.id} href={`/${slug}/${getEntrySlug(lang, item.id)}`} lang={lang} underline="none" sx={{ color: "inherit", display: "flex", flexDirection: rtl ? "row-reverse" : "row", alignItems: "center", gap: 2, py: 2, borderBottom: 1, borderColor: "divider", "&:hover h2": { textDecoration: "underline" } }}>
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
                 <Box component="img" src="/Isak_Khan.svg" alt="Isak Khan" sx={{ width: 20, height: 20, objectFit: "contain", borderRadius: "50%" }} />
