@@ -9,7 +9,7 @@ import i18n, { getLanguages, getLocalCaption } from "../i18n";
 import { useTheme } from "@mui/material/styles";
 import { useRouter } from "next/router";
 import Link from "../Link";
-import { getTravelSlug, travelSlugs, travelCategorySlugs } from "../lib/sectionData";
+import { getTravelSlug, travelSlugs, travelCategorySlugs, getCanonicalEntryId, getEntrySlug } from "../lib/sectionData";
 
 export function LanguageMenu() {
   const { t } = useTranslation(undefined, { keyPrefix: "header" });
@@ -33,7 +33,8 @@ export function LanguageMenu() {
   const travelDestination = (language: string) => getTravelSlug(language);
   const categoryDestination = (language: string) => categoryKey ? travelCategorySlugs[language]?.[categoryKey as "countries" | "places"] || travelCategorySlugs.en[categoryKey as "countries" | "places"] : entrySlug;
   const destination = (language: string) => routeType ? localizedSlugs[language][routeType] : currentSlug;
-  const destinationEntry = (language: string) => isTravelEntry ? getTravelSlug(language) : categoryKey ? categoryDestination(language) : entrySlug;
+  const canonicalEntry = routeType && entrySlug ? getCanonicalEntryId(router.locale || "en", entrySlug) : entrySlug;
+  const destinationEntry = (language: string) => isTravelEntry ? getTravelSlug(language) : categoryKey ? categoryDestination(language) : routeType === "projects" ? getEntrySlug(language, canonicalEntry) : entrySlug;
   const placeSlugs: Record<string, string> = {
     en: "kandahar",
     fa: "قندهار",
