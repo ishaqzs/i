@@ -151,8 +151,15 @@ export function IndexLayout() {
           }}
         />
         <Box sx={{ minWidth: 0 }}>
-          <Typography component="h3" sx={{ fontSize: "1.1rem", fontWeight: 600, mb: 0.5 }}>
-            {card.title}
+          <Typography
+            component="h3"
+            sx={{ fontSize: "1.1rem", fontWeight: 600, mb: 0.5, lineHeight: 1.15 }}
+          >
+            {card.title.split("\n").map((line, lineIndex) => (
+              <Box component="span" key={lineIndex} sx={{ display: "block" }}>
+                {line}
+              </Box>
+            ))}
           </Typography>
           <Typography color="text.secondary" sx={{ lineHeight: 1.55, mb: 0.5 }}>
             {card.description}
@@ -172,10 +179,21 @@ export function IndexLayout() {
               "&:hover": { textDecoration: "underline" },
             }}
           >
-            {card.href.replace("https://", "").replace("http://", "").replace(/\/$/, "")}
-            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none">
-              <path d="M6 3h7v7M13 3 6.5 9.5" stroke="#1976d2" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M11 9v4H3V5h4" stroke="#1976d2" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            {t("visit_site")}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 30 18"
+              width="30"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ width: "1.85rem", height: "1.1rem", verticalAlign: "middle" }}
+            >
+              <path d="M3 10.5C10 7.8 17 8 25.5 9.6" />
+              <path d="M20.5 5 25.5 9.6l-5.2 4" />
             </svg>
           </Box>
         </Box>
