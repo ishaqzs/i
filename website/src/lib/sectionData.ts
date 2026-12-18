@@ -1,6 +1,6 @@
 export type Entry = { id: string; title: string; summary: string; image: string; external?: string; date?: string };
 export const sections: Record<string, { interests: string; projects: string }> = {
-  en: { interests: "interests", projects: "projects" },
+  en: { interests: "interests", projects: "project" },
   fa: { interests: "علاقه‌مندی‌ها", projects: "پروژه‌ها" },
   ps: { interests: "لېوالتیاوې", projects: "پروژې" },
   no: { interests: "interesser", projects: "prosjekter" },
@@ -30,7 +30,7 @@ const english = {
     { id: "kantop", title: "KanTop", summary: "An independent project by Isak Khan. More information will be added as it develops.", image: images.isak },
     { id: "loykandahar", title: "Loy Kandahar", summary: "A digital initiative preserving the history and heritage of Loy Kandahar.", image: images.loy, external: "https://LoyKandahar.com" },
     { id: "visitwakhan", title: "Visit Wakhan", summary: "A platform highlighting travel and tourism opportunities in the Wakhan region.", image: images.mountain, external: "https://VisitWakhan.com" },
-    { id: "zarghuna", title: "Zarghuna Foundation", summary: "A foundation named in honour of Isak Khan’s mother.", image: images.isak, external: "https://Zarghuna.com" },
+    { id: "zarghuna", title: "Zarghuna Group", summary: "The business group behind Isak Khan’s ventures.", image: images.isak, external: "https://Zarghuna.com" },
     { id: "tawpac", title: "TawPac", summary: "In 2026, Isak Khan founded the Wakhan Public Affairs Committee (TawPac), one of his main projects and a key part of his commitment to the development of the Wakhan Corridor in Afghanistan. TawPac focuses on road safety, sustainable tourism, environmental protection, and the well-being of local communities. Through this initiative, he aims to support the region’s long-term development while helping protect its natural environment and cultural heritage.", image: images.tawpac, external: "https://tawpac.com" },
     { id: "yakdam", title: "YakDam", summary: "A venture founded by Isak Khan. Further information will be published here.", image: images.isak },
     { id: "nami-afghanistan", title: "NaMi Afghanistan", summary: "A project founded by Isak Khan. Further information will be published here.", image: images.isak },
@@ -114,11 +114,12 @@ export const localizedProjectSlugs: Record<string, Record<string, string>> = {
 };
 
 export function getEntrySlug(lang: string, id: string): string {
-  return localizedProjectSlugs[lang]?.[id] || (id === "travel" ? getTravelSlug(lang) : id);
+  return lang === "en" && id === "zarghuna" ? "zarghuna_group" : localizedProjectSlugs[lang]?.[id] || (id === "travel" ? getTravelSlug(lang) : id);
 }
 
 export function getCanonicalEntryId(lang: string, slug: string): string {
   if (slug === getTravelSlug(lang)) return "travel";
+  if (lang === "en" && slug === "zarghuna_group") return "zarghuna";
   const localized = localizedProjectSlugs[lang] || {};
   return Object.keys(localized).find((id) => localized[id] === slug) || slug;
 }
