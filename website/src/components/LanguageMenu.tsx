@@ -17,7 +17,7 @@ export function LanguageMenu() {
   const router = useRouter();
   const { pathname, query, asPath } = router;
   const localizedSlugs: Record<string, Record<string, string>> = {
-    en: { interests: "interests", projects: "projects" },
+    en: { interests: "interests", projects: "project" },
     fa: { interests: "علاقه‌مندی‌ها", projects: "پروژه‌ها" },
     ps: { interests: "لېوالتیاوې", projects: "پروژې" },
     no: { interests: "interesser", projects: "prosjekter" },
