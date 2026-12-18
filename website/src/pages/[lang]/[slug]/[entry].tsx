@@ -121,19 +121,15 @@ export async function getStaticProps({ params }: { params: { lang: string; slug:
 }
 
 export function getStaticPaths() {
-  const ids = ["travel", "adventure", "culture", "photography", "kantop", "loykandahar", "visitwakhan", "zarghuna", "tawpac", "yakdam", "nami-afghanistan", "itek"];
+  const projectIds = ["kantop", "loykandahar", "visitwakhan", "zarghuna", "tawpac", "yakdam", "nami-afghanistan", "itek"];
   const paths = Object.keys(sections).flatMap((lang) => {
-    const legacyPaths = (["interests", "projects"] as const).flatMap((section) => {
-      const valid = section === "interests" ? ids.slice(0, 4) : ids.slice(4);
-      return valid.flatMap((entry) => {
-        const localizedEntry = section === "projects" ? getEntrySlug(lang, entry) : entry === "travel" ? getTravelSlug(lang) : entry;
-        return [{ params: { lang, slug: sections[lang][section], entry: localizedEntry } }];
-      });
-    });
+    const projectPaths = projectIds.map((entry) => ({
+      params: { lang, slug: sections[lang].projects, entry: getEntrySlug(lang, entry) },
+    }));
     const categoryPaths = Object.values(travelCategorySlugs[lang] || travelCategorySlugs.en).map((entry) => ({
       params: { lang, slug: getTravelSlug(lang), entry },
     }));
-    return [...legacyPaths, ...categoryPaths];
+    return [...projectPaths, ...categoryPaths];
   });
   return { fallback: false, paths };
 }
