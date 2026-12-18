@@ -26,7 +26,7 @@ const structuredDataByLanguage = {
           "Khan Isak"
         ],
         "jobTitle": [
-          "Adventurer",
+          "Explorer",
           "Entrepreneur"
         ],
         "nationality": [
@@ -106,7 +106,7 @@ const structuredDataByLanguage = {
         "اسحاق خان کندهار"
       ],
 "jobTitle": [
-  "انتيک‌ګرځند",
+  "پلټونکی",
   "کارجوړ"
 ],
 "nationality": [
@@ -132,7 +132,7 @@ const structuredDataByLanguage = {
         }
       },
       "knowsAbout": [
-        "Adventurer",
+        "Explorer",
         "Entrepreneur",
         "Afghan startups"
       ],
@@ -179,7 +179,7 @@ fa: {
         "Isak Khan"
       ],
      "jobTitle": [
-       "ماجراجو",
+       "کاوشگر",
       "کارآفرین"
     ],
       "nationality": [
@@ -257,7 +257,7 @@ no: {
         "Khan Isak"
       ],
      "jobTitle": [
-        "eventyrer",
+        "utforsker",
        "entreprenør"
      ],
       "nationality": [
@@ -335,7 +335,7 @@ zh: {
         "Isak Khan"
       ],
  "jobTitle": [
- "探险",
+ "探索者",
  "企业家"
  ],
       "nationality": [
@@ -361,7 +361,7 @@ zh: {
         }
       },
       "knowsAbout": [
-        "探险旅行",
+        "探索旅行",
         "创业",
         "阿富汗初创企业",
         "瓦罕走廊",
