@@ -239,7 +239,6 @@ export async function getStaticProps({ params }: { params: { lang: string; slug:
 
 export function getStaticPaths() {
   const paths = Object.keys(sections).flatMap((lang) => [
-    { params: { lang, slug: sections[lang].interests } },
     { params: { lang, slug: sections[lang].projects } },
     { params: { lang, slug: getTravelSlug(lang) } },
   ]);
