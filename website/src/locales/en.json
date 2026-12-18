@@ -40,7 +40,7 @@
     "site_name": "Isak Khan",
     "description": "Isak Khan is an Afghan-Norwegian explorer, entrepreneur and founder of Zarghuna Group, TawPac, iTek and YakDam.",
     "docs": "Docs",
-    "bioText": "Isak Khan is an Afghan-Norwegian explorer and entrepreneur born in Arghandab, Kandahar, Afghanistan. He is the founder of the Zarghuna Foundation and The Afghan Wakhan Public Affairs Committee (TawPac), as well as the owner and founder of YakDam and NaMi Afghanistan.\n\nIn 2026, Isak Khan founded the Wakhan Public Affairs Committee (TawPac), one of his main projects and a key part of his commitment to the development of the Wakhan Corridor in Afghanistan. TawPac focuses on road safety, sustainable tourism, environmental protection, and the well-being of local communities. Through this initiative, he aims to support the region’s long-term development while helping protect its natural environment and cultural heritage.",
+    "bioText": "Isak Khan is an Afghan-Norwegian explorer and entrepreneur born in Arghandab, Kandahar, Afghanistan. He is the founder of Zarghuna Group and The Afghan Wakhan Public Affairs Committee (TawPac), as well as the owner and founder of YakDam and NaMi Afghanistan.\n\nIn 2026, Isak Khan founded the Wakhan Public Affairs Committee (TawPac), one of his main projects and a key part of his commitment to the development of the Wakhan Corridor in Afghanistan. TawPac focuses on road safety, sustainable tourism, environmental protection, and the well-being of local communities. Through this initiative, he aims to support the region’s long-term development while helping protect its natural environment and cultural heritage.",
     "from_other_designers": "From other designers",
     "github": "GitHub",
     "hero_tail": "Entrepreneur & Explorer",
@@ -60,8 +60,8 @@
     "network_wakhan_image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Noszak.jpg",
     "network_wakhan_href": "https://VisitWakhan.com",
     "network_zarghuna_title": "Zarghuna.com",
-    "network_zarghuna_description": "An initiative named in honor of Isak Khan's mother.",
-    "network_zarghuna_alt": "Zarghuna Foundation",
+    "network_zarghuna_description": "The business group behind Isak Khan’s ventures.",
+    "network_zarghuna_alt": "Zarghuna Group",
     "network_zarghuna_image": "/Isak_Khan.svg",
     "network_zarghuna_href": "https://Zarghuna.com",
     "network_tawpac_title": "TawPac.com",
@@ -82,6 +82,6 @@
   },
   "sections": {
     "interests_slug": "interests",
-    "projects_slug": "projects"
+    "projects_slug": "project"
   }
 }
