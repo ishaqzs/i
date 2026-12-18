@@ -1,6 +1,6 @@
 export type Entry = { id: string; title: string; summary: string; image: string; external?: string; date?: string };
 export const sections: Record<string, { interests: string; projects: string }> = {
-  en: { interests: "interests", projects: "project" },
+  en: { interests: "interests", projects: "projects" },
   fa: { interests: "علاقه‌مندی‌ها", projects: "پروژه‌ها" },
   ps: { interests: "لېوالتیاوې", projects: "پروژې" },
   no: { interests: "interesser", projects: "prosjekter" },
