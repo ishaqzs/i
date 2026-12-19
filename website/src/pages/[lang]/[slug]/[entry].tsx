@@ -121,7 +121,7 @@ export async function getStaticProps({ params }: { params: { lang: string; slug:
 }
 
 export function getStaticPaths() {
-  const projectIds = ["kantop", "loykandahar", "visitwakhan", "zarghuna", "tawpac", "yakdam", "nami-afghanistan", "itek"];
+  const projectIds = ["kantop", "loykandahar", "visitwakhan", "zarghuna", "tawpac", "yakdam", "itek"];
   const paths = Object.keys(sections).flatMap((lang) => {
     const projectPaths = projectIds.map((entry) => ({
       params: { lang, slug: sections[lang].projects, entry: getEntrySlug(lang, entry) },
