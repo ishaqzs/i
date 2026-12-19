@@ -33,7 +33,6 @@ const english = {
     { id: "zarghuna", title: "Zarghuna Group", summary: "The business group behind Isak Khan’s ventures.", image: images.isak, external: "https://Zarghuna.com" },
     { id: "tawpac", title: "TawPac", summary: "In 2026, Isak Khan founded the Wakhan Public Affairs Committee (TawPac), one of his main projects and a key part of his commitment to the development of the Wakhan Corridor in Afghanistan. TawPac focuses on road safety, sustainable tourism, environmental protection, and the well-being of local communities. Through this initiative, he aims to support the region’s long-term development while helping protect its natural environment and cultural heritage.", image: images.tawpac, external: "https://tawpac.com" },
     { id: "yakdam", title: "YakDam", summary: "A venture founded by Isak Khan. Further information will be published here.", image: images.isak },
-    { id: "nami-afghanistan", title: "NaMi Afghanistan", summary: "A project founded by Isak Khan. Further information will be published here.", image: images.isak },
     { id: "itek", title: "iTek", summary: "A technology venture associated with Isak Khan.", image: images.isak },
   ],
 };
@@ -43,11 +42,13 @@ const translations: Record<string, Record<string, Partial<Entry>>> = {
     adventure: { title: "ماجراجویی", summary: "کشف مکان‌های ناشناخته و تجربهٔ سفرهایی که دیدگاه‌های تازه می‌آفرینند." },
     culture: { title: "فرهنگ و میراث", summary: "علاقه به داستان‌ها، زبان‌ها، سنت‌ها و میراث جوامع." },
     photography: { title: "عکاسی", summary: "ثبت مکان‌ها، مردم و لحظه‌های مسیر سفر." },
-    kantop: { title: "KanTop", summary: "پروژه‌ای مستقل از اسحاق خان؛ با پیشرفت آن، اطلاعات بیشتری منتشر خواهد شد." },
-    loykandahar: { title: "لوی قندهار", summary: "ابتکاری دیجیتال برای پاسداری از تاریخ و میراث لوی قندهار." },
+    kantop: { title: "کن‌تاپ", summary: "پروژه‌ای مستقل از اسحاق خان؛ با پیشرفت آن، اطلاعات بیشتری منتشر خواهد شد." },
+    loykandahar: { title: "لوی کندهار", summary: "ابتکاری دیجیتال برای پاسداری از تاریخ و میراث لوی قندهار." },
     visitwakhan: { title: "ویزیت واخان", summary: "پلتفرمی برای معرفی فرصت‌های سفر و گردشگری در منطقهٔ واخان." },
-    zarghuna: { title: "بنیاد زرغونه", summary: "بنیادی که به افتخار مادر اسحاق خان نام‌گذاری شده است." },
-    tawpac: { title: "TawPac", summary: "اسحاق خان در سال ۲۰۲۶ کمیته امور عمومی واخان (TawPac) را بنیان‌گذاری کرد؛ یکی از پروژه‌های اصلی او که بخشی مهم از تعهدش به توسعهٔ دهلیز واخان در افغانستان است. تاوپک بر ایمنی جاده‌ها، گردشگری پایدار، حفاظت از محیط زیست و رفاه جوامع محلی تمرکز دارد. این ابتکار با هدف پشتیبانی از توسعهٔ درازمدت منطقه و حفاظت از محیط طبیعی و میراث فرهنگی آن فعالیت می‌کند." },
+    zarghuna: { title: "گروه زرغونه", summary: "گروه تجاری پشت فعالیت‌های اسحاق خان." },
+    yakdam: { title: "یک‌دم", summary: "یک کسب‌وکار بنیان‌گذاری‌شده توسط اسحاق خان." },
+    itek: { title: "آی‌تیک", summary: "یک کسب‌وکار فناوری مرتبط با اسحاق خان." },
+    tawpac: { title: "تاوپک", summary: "اسحاق خان در سال ۲۰۲۶ کمیته امور عمومی واخان (TawPac) را بنیان‌گذاری کرد؛ یکی از پروژه‌های اصلی او که بخشی مهم از تعهدش به توسعهٔ دهلیز واخان در افغانستان است. تاوپک بر ایمنی جاده‌ها، گردشگری پایدار، حفاظت از محیط زیست و رفاه جوامع محلی تمرکز دارد. این ابتکار با هدف پشتیبانی از توسعهٔ درازمدت منطقه و حفاظت از محیط طبیعی و میراث فرهنگی آن فعالیت می‌کند." },
   },
   ps: {
     travel: { title: "سفر", summary: "د سیمو، طبیعي منظرو او ټولنو ترمنځ سفرونه، په ځانګړي ډول د افغانستان غرونه او درې." },
@@ -101,6 +102,15 @@ export function getTravelSlug(lang: string): string {
   return travelSlugs[lang] || travelSlugs.en;
 }
 export const localizedProjectSlugs: Record<string, Record<string, string>> = {
+  fa: {
+    kantop: "کن‌تاپ",
+    loykandahar: "لوی_کندهار",
+    visitwakhan: "ویزیت_واخان",
+    zarghuna: "گروه_زرغونه",
+    tawpac: "تاوپک",
+    yakdam: "یکدم",
+    itek: "آی‌تیک",
+  },
   ps: {
     kantop: "کنټاپ",
     loykandahar: "لوی_کندهار",
@@ -108,7 +118,6 @@ export const localizedProjectSlugs: Record<string, Record<string, string>> = {
     zarghuna: "زرغونه_بنسټ",
     tawpac: "ټوپاک",
     yakdam: "يکدم",
-    "nami-afghanistan": "نامي",
     itek: "آی_ټيک",
   },
 };
