@@ -60,8 +60,8 @@ const translations: Record<string, Record<string, Partial<Entry>>> = {
     visitwakhan: { title: "ویزېټ واخان", summary: "د واخان سیمې د سفر او سېلانیانو د فرصتونو د پېژندلو پلېټفارم." },
     zarghuna: { title: "زرغونه ګروپ", summary: "هغه سوداګریزه ډله چې د اسحاق خان د سوداګریزو فعالیتونو تر شا ده." },
     tawpac: { title: "ټاوپک", summary: "د واخان د خوندیتوب، دوامدار سیاحت، چاپېریال ساتنې او د خلکو د هوساینې لپاره یوه کمېټه." },
-    yakdam: { title: "يک‌دم" },
-    itek: { title: "آی‌ټيک" },
+    yakdam: { title: "يک‌دم", summary: "يک‌دم یو تجارتي پروژه ده چې په کال ۲۰۲۵م کال کې رامځته سوه." },
+    itek: { title: "آی‌ټيک", summary: "آی‌ټيک يوه انسټیټیوټ دۍ چې په کندهار کې فعاليت کوي." },
   },
   no: {
     travel: { title: "Reise", summary: "Reiser gjennom steder, landskap og lokalsamfunn, blant annet fjellene og dalene i Afghanistan." },
