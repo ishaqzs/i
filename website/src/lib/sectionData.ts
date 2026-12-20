@@ -31,7 +31,7 @@ const english = {
     { id: "loykandahar", title: "Loy Kandahar", summary: "A digital initiative preserving the history and heritage of Loy Kandahar.", image: images.loy, external: "https://LoyKandahar.com" },
     { id: "visitwakhan", title: "Visit Wakhan", summary: "A platform highlighting travel and tourism opportunities in the Wakhan region.", image: images.mountain, external: "https://VisitWakhan.com" },
     { id: "zarghuna", title: "Zarghuna Group", summary: "The business group behind Isak Khan’s ventures.", image: images.isak, external: "https://Zarghuna.com" },
-    { id: "tawpac", title: "TawPac", summary: "In 2026, Isak Khan founded the Wakhan Public Affairs Committee (TawPac), one of his main projects and a key part of his commitment to the development of the Wakhan Corridor in Afghanistan. TawPac focuses on road safety, sustainable tourism, environmental protection, and the well-being of local communities. Through this initiative, he aims to support the region’s long-term development while helping protect its natural environment and cultural heritage.", image: images.tawpac, external: "https://tawpac.com" },
+    { id: "tawpac", title: "TawPac", summary: "A committee focused on road safety, sustainable tourism, environmental protection, and community well-being in Wakhan.", image: images.tawpac, external: "https://tawpac.com" },
     { id: "yakdam", title: "YakDam", summary: "A venture founded by Isak Khan. Further information will be published here.", image: images.isak },
     { id: "itek", title: "iTek", summary: "A technology venture associated with Isak Khan.", image: images.isak },
   ],
@@ -48,7 +48,7 @@ const translations: Record<string, Record<string, Partial<Entry>>> = {
     zarghuna: { title: "گروه زرغونه", summary: "گروه تجاری پشت فعالیت‌های اسحاق خان." },
     yakdam: { title: "یک‌دم", summary: "یک کسب‌وکار بنیان‌گذاری‌شده توسط اسحاق خان." },
     itek: { title: "آی‌تیک", summary: "یک کسب‌وکار فناوری مرتبط با اسحاق خان." },
-    tawpac: { title: "تاوپک", summary: "اسحاق خان در سال ۲۰۲۶ کمیته امور عمومی واخان (TawPac) را بنیان‌گذاری کرد؛ یکی از پروژه‌های اصلی او که بخشی مهم از تعهدش به توسعهٔ دهلیز واخان در افغانستان است. تاوپک بر ایمنی جاده‌ها، گردشگری پایدار، حفاظت از محیط زیست و رفاه جوامع محلی تمرکز دارد. این ابتکار با هدف پشتیبانی از توسعهٔ درازمدت منطقه و حفاظت از محیط طبیعی و میراث فرهنگی آن فعالیت می‌کند." },
+    tawpac: { title: "تاوپک", summary: "کمیته‌ای با تمرکز بر ایمنی جاده‌ها، گردشگری پایدار، حفاظت از محیط زیست و رفاه جوامع محلی در واخان." },
   },
   ps: {
     travel: { title: "سفر", summary: "د سیمو، طبیعي منظرو او ټولنو ترمنځ سفرونه، په ځانګړي ډول د افغانستان غرونه او درې." },
@@ -72,7 +72,7 @@ const translations: Record<string, Record<string, Partial<Entry>>> = {
     loykandahar: { title: "Loy Kandahar", summary: "Et digitalt initiativ for å bevare historien og kulturarven til Loy Kandahar." },
     visitwakhan: { title: "Visit Wakhan", summary: "En plattform som fremmer reise- og turismemuligheter i Wakhan-regionen." },
     zarghuna: { title: "Zarghuna Foundation", summary: "En stiftelse oppkalt til ære for Isak Khans mor." },
-    tawpac: { title: "TawPac", summary: "I 2026 grunnla Isak Khan Wakhan Public Affairs Committee (TawPac), et av hans hovedprosjekter og en viktig del av hans engasjement for utviklingen av Wakhan-korridoren i Afghanistan. TawPac arbeider med trafikksikkerhet, bærekraftig turisme, miljøvern og lokalsamfunnenes velferd. Initiativet skal støtte regionens langsiktige utvikling og bidra til å bevare naturmiljøet og kulturarven." },
+    tawpac: { title: "TawPac", summary: "En komité som arbeider med trafikksikkerhet, bærekraftig turisme, miljøvern og lokalsamfunnenes velferd i Wakhan." },
   },
   zh: {
     travel: { title: "旅行", summary: "穿行于不同地方、自然景观与社区之间，包括阿富汗的山脉和山谷。" },
@@ -83,7 +83,7 @@ const translations: Record<string, Record<string, Partial<Entry>>> = {
     loykandahar: { title: "Loy Kandahar", summary: "致力于保存大坎大哈历史与文化遗产的数字项目。" },
     visitwakhan: { title: "Visit Wakhan", summary: "介绍瓦罕地区旅行与旅游机会的平台。" },
     zarghuna: { title: "Zarghuna 基金会", summary: "以 Isak Khan 母亲的名字命名的基金会。" },
-    tawpac: { title: "TawPac", summary: "2026年，Isak Khan 创立了瓦罕公共事务委员会（TawPac）。这是他的主要项目之一，也是他致力于推动阿富汗瓦罕走廊发展的重要体现。TawPac 关注道路安全、可持续旅游、环境保护以及当地社区福祉。该倡议旨在支持该地区的长期发展，同时保护其自然环境和文化遗产。" },
+    tawpac: { title: "TawPac", summary: "一个致力于瓦罕地区道路安全、可持续旅游、环境保护和社区福祉的委员会。" },
   },
 };
 export function getFeed(lang: string, section: "interests" | "projects"): Entry[] {
