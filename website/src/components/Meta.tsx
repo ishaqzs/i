@@ -59,8 +59,8 @@ const structuredDataByLanguage = {
           "Afghan Heritage"
         ],
         "sameAs": [
-          "https://fb.com/IsakKhan.AF",
-          "https://instagram.com/isak.khans",
+          "https://fb.com/thepasonkhan",
+          "https://instagram.com/thepasonkhan",
           "https://tawpac.com",
           "https://zarghuna.com",
           "https://visitwakhan.com",
@@ -138,7 +138,7 @@ const structuredDataByLanguage = {
       ],
       "sameAs": [
         "https://fb.com/IsakKhan.af",
-        "https://instagram.com/isak.khans"
+        "https://instagram.com/thepasonkhan"
       ]
     },
     {
@@ -212,8 +212,8 @@ fa: {
         "میراث افغانستان"
       ],
       "sameAs": [
-        "https://fb.com/IsakKhan.AF",
-        "https://instagram.com/isak.khans",
+        "https://fb.com/thepasonkhan",
+        "https://instagram.com/thepasonkhan",
         "https://tawpac.com",
         "https://zarghuna.com",
         "https://visitwakhan.com",
@@ -290,8 +290,8 @@ no: {
         "Afghansk kulturarv"
       ],
       "sameAs": [
-        "https://fb.com/IsakKhan.AF",
-        "https://instagram.com/isak.khans",
+        "https://fb.com/thepasonkhan",
+        "https://instagram.com/thepasonkhan",
         "https://tawpac.com",
         "https://zarghuna.com",
         "https://visitwakhan.com",
@@ -368,8 +368,8 @@ zh: {
         "阿富汗文化遗产"
       ],
       "sameAs": [
-        "https://fb.com/IsakKhan.AF",
-        "https://instagram.com/isak.khans",
+        "https://fb.com/thepasonkhan",
+        "https://instagram.com/thepasonkhan",
         "https://tawpac.com",
         "https://zarghuna.com",
         "https://visitwakhan.com",
