@@ -27,13 +27,13 @@ const english = {
     { id: "photography", title: "Photography", summary: "Documenting places, people and moments encountered along the way.", image: images.isak },
   ],
   projects: [
-    { id: "kantop", title: "KanTop", summary: "An independent project by Isak Khan. More information will be added as it develops.", image: images.isak },
+    { id: "kantop", title: "KanTop", summary: "An independent project by Pason Khan. More information will be added as it develops.", image: images.isak },
     { id: "loykandahar", title: "Loy Kandahar", summary: "A digital initiative preserving the history and heritage of Loy Kandahar.", image: images.loy, external: "https://LoyKandahar.com" },
     { id: "visitwakhan", title: "Visit Wakhan", summary: "A platform highlighting travel and tourism opportunities in the Wakhan region.", image: images.mountain, external: "https://VisitWakhan.com" },
-    { id: "zarghuna", title: "Zarghuna Group", summary: "The business group behind Isak Khan’s ventures.", image: images.isak, external: "https://Zarghuna.com" },
+    { id: "zarghuna", title: "Zarghuna Group", summary: "The business group behind Pason Khan’s ventures.", image: images.isak, external: "https://Zarghuna.com" },
     { id: "tawpac", title: "TawPac", summary: "A committee focused on road safety, sustainable tourism, environmental protection, and community well-being in Wakhan.", image: images.tawpac, external: "https://tawpac.com" },
-    { id: "yakdam", title: "YakDam", summary: "A venture founded by Isak Khan. Further information will be published here.", image: images.isak },
-    { id: "itek", title: "iTek", summary: "A technology venture associated with Isak Khan.", image: images.isak },
+    { id: "yakdam", title: "YakDam", summary: "A venture founded by Pason Khan. Further information will be published here.", image: images.isak },
+    { id: "itek", title: "iTek", summary: "A technology venture associated with Pason Khan.", image: images.isak },
   ],
 };
 const translations: Record<string, Record<string, Partial<Entry>>> = {
@@ -68,10 +68,10 @@ const translations: Record<string, Record<string, Partial<Entry>>> = {
     adventure: { title: "Eventyr", summary: "Å utforske ukjente steder og oppleve reiser som gir nye perspektiver." },
     culture: { title: "Kultur og arv", summary: "Interesse for historiene, språkene, tradisjonene og kulturarven som former samfunn." },
     photography: { title: "Fotografi", summary: "Å dokumentere steder, mennesker og øyeblikk underveis." },
-    kantop: { title: "KanTop", summary: "Et selvstendig prosjekt av Isak Khan. Mer informasjon kommer etter hvert." },
+    kantop: { title: "KanTop", summary: "Et selvstendig prosjekt av Pason Khan. Mer informasjon kommer etter hvert." },
     loykandahar: { title: "Loy Kandahar", summary: "Et digitalt initiativ for å bevare historien og kulturarven til Loy Kandahar." },
     visitwakhan: { title: "Visit Wakhan", summary: "En plattform som fremmer reise- og turismemuligheter i Wakhan-regionen." },
-    zarghuna: { title: "Zarghuna Foundation", summary: "En stiftelse oppkalt til ære for Isak Khans mor." },
+    zarghuna: { title: "Zarghuna Foundation", summary: "En stiftelse oppkalt til ære for Pason Khans mor." },
     tawpac: { title: "TawPac", summary: "En komité som arbeider med trafikksikkerhet, bærekraftig turisme, miljøvern og lokalsamfunnenes velferd i Wakhan." },
   },
   zh: {
@@ -79,10 +79,10 @@ const translations: Record<string, Record<string, Partial<Entry>>> = {
     adventure: { title: "探险", summary: "探索陌生的地方，在旅途中获得新的体验与视角。" },
     culture: { title: "文化与遗产", summary: "关注塑造社区的故事、语言、传统与文化遗产。" },
     photography: { title: "摄影", summary: "记录旅途中遇见的地方、人们与瞬间。" },
-    kantop: { title: "KanTop", summary: "Isak Khan 的独立项目。随着项目发展，将在此发布更多信息。" },
+    kantop: { title: "KanTop", summary: "Pason Khan 的独立项目。随着项目发展，将在此发布更多信息。" },
     loykandahar: { title: "Loy Kandahar", summary: "致力于保存大坎大哈历史与文化遗产的数字项目。" },
     visitwakhan: { title: "Visit Wakhan", summary: "介绍瓦罕地区旅行与旅游机会的平台。" },
-    zarghuna: { title: "Zarghuna 基金会", summary: "以 Isak Khan 母亲的名字命名的基金会。" },
+    zarghuna: { title: "Zarghuna 基金会", summary: "以 Pason Khan 母亲的名字命名的基金会。" },
     tawpac: { title: "TawPac", summary: "一个致力于瓦罕地区道路安全、可持续旅游、环境保护和社区福祉的委员会。" },
   },
 };
