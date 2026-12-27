@@ -15,7 +15,7 @@ export const sectionTitles: Record<string, { interests: string; projects: string
 };
 const images = {
   mountain: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Noszak.jpg",
-  isak: "/Isak_Khan.svg",
+  isak: "/Pason_Khan.svg",
   loy: "https://loykandahar.com/LoyKandahar.svg",
   tawpac: "https://tawpac.com/tawpac.svg",
 };
