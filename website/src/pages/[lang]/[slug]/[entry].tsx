@@ -56,7 +56,7 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
         <meta property="og:site_name" content="Isak Khan" />
         <meta property="og:title" content={item.title + " | Isak Khan"} />
         <meta property="og:description" content={isTravel ? copy.travelIntro : item.summary} />
-        <meta property="og:image" content={item.image.startsWith("http") ? item.image : "https://isakkhan.com" + item.image} />
+        <meta property="og:image" content={item.image.startsWith("http") ? item.image : "https://pasonkhan.com" + item.image} />
       </Head>
       <Container maxWidth="md">
         <Box component="main" dir={rtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
