@@ -1,4 +1,4 @@
-export const SITE_NAME = "Isak Khan — Adventurer &amp; Entrepreneur";
+export const SITE_NAME = "Pason Khan — Adventurer &amp; Entrepreneur";
 export const SITE_BASE_PATH = "https://rastikerdar.github.io/vazirmatn";
 export const BASE_PATH =
   process.env.NEXT_PUBLIC_BASE_PATH === "/" ? "" : "/i";
