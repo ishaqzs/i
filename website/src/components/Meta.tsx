@@ -19,7 +19,7 @@ const structuredDataByLanguage = {
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://isakkhan.com/#person",
+        "@id": "https://pasonkhan.com/#person",
         "name": "Pason Khan",
         "alternateName": [
           "PasonKhan",
@@ -39,16 +39,16 @@ const structuredDataByLanguage = {
             "name": "Norway"
           }
         ],
-        "url": "https://www.isakkhan.com/",
+        "url": "https://pasonkhan.com/",
         "image": {
           "@type": "ImageObject",
-          "url": "https://isakkhan.com/Pason_Khan.svg",
+          "url": "https://pasonkhan.com/Pason_Khan.svg",
           "height": 675,
           "width": 1200,
           "creditText": "Pason Khan",
           "copyrightNotice": "© 2026 Pason Khan",
           "creator": {
-            "@id": "https://isakkhan.com/#person"
+            "@id": "https://pasonkhan.com/#person"
           }
         },
         "knowsAbout": [
@@ -69,8 +69,8 @@ const structuredDataByLanguage = {
       },
       {
         "@type": "WebSite",
-        "@id": "https://isakkhan.com/#website",
-        "url": "https://www.isakkhan.com/",
+        "@id": "https://pasonkhan.com/#website",
+        "url": "https://pasonkhan.com/",
         "name": "Pason Khan",
         "alternateName": [
           "PasonKhan",
@@ -79,11 +79,11 @@ const structuredDataByLanguage = {
         "inLanguage": "en",
         "datePublished": "2024-06-22",
         "publisher": {
-          "@id": "https://isakkhan.com/#person"
+          "@id": "https://pasonkhan.com/#person"
         },
         "logo": {
           "@type": "ImageObject",
-          "url": "https://isakkhan.com/Pason_Khan.svg",
+          "url": "https://pasonkhan.com/Pason_Khan.svg",
           "height": 291,
           "width": 291,
           "creditText": "Pason Khan"
@@ -97,7 +97,7 @@ const structuredDataByLanguage = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://isakkhan.com/#person",
+      "@id": "https://pasonkhan.com/#person",
       "name": "پاڅون خان",
       "alternateName": [
         "خان ټکۍاف",
@@ -119,16 +119,16 @@ const structuredDataByLanguage = {
           "name": "ناروې"
         }
       ],
-      "url": "https://www.isakkhan.com/",
+      "url": "https://pasonkhan.com/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Pason_Khan.svg",
+        "url": "https://pasonkhan.com/Pason_Khan.svg",
         "height": 675,
         "width": 1200,
         "creditText": "پاڅون خان",
         "copyrightNotice": "© 2026 Pason Khan",
         "creator": {
-          "@id": "https://isakkhan.com/#person"
+          "@id": "https://pasonkhan.com/#person"
         }
       },
       "knowsAbout": [
@@ -143,8 +143,8 @@ const structuredDataByLanguage = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.isakkhan.com/ps#website",
-      "url": "https://www.isakkhan.com/ps",
+      "@id": "https://pasonkhan.com/ps#website",
+      "url": "https://pasonkhan.com/ps",
       "name": "پاڅون خان",
       "alternateName": [
         "خان ټکۍاف",
@@ -155,11 +155,11 @@ const structuredDataByLanguage = {
       "inLanguage": "ps",
       "datePublished": "2024-06-22",
       "publisher": {
-        "@id": "https://isakkhan.com/#person"
+        "@id": "https://pasonkhan.com/#person"
       },
       "logo": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Pason_Khan.svg",
+        "url": "https://pasonkhan.com/Pason_Khan.svg",
         "height": 291,
         "width": 291,
         "creditText": "پاڅون خان"
@@ -172,7 +172,7 @@ fa: {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://isakkhan.com/#person",
+      "@id": "https://pasonkhan.com/#person",
       "name": "پاسون خان",
       "alternateName": [
         "پاسون خان",
@@ -192,16 +192,16 @@ fa: {
           "name": "نروژ"
         }
       ],
-      "url": "https://www.isakkhan.com/",
+      "url": "https://pasonkhan.com/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Pason_Khan.svg",
+        "url": "https://pasonkhan.com/Pason_Khan.svg",
         "height": 675,
         "width": 1200,
         "creditText": "پاسون خان",
         "copyrightNotice": "© 2026 Pason Khan",
         "creator": {
-          "@id": "https://isakkhan.com/#person"
+          "@id": "https://pasonkhan.com/#person"
         }
       },
       "knowsAbout": [
@@ -222,8 +222,8 @@ fa: {
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.isakkhan.com/fa#website",
-      "url": "https://www.isakkhan.com/fa",
+      "@id": "https://pasonkhan.com/fa#website",
+      "url": "https://pasonkhan.com/fa",
       "name": "پاسون خان",
       "alternateName": [
         "پاسون خان",
@@ -232,11 +232,11 @@ fa: {
       "inLanguage": "fa",
       "datePublished": "2024-06-22",
       "publisher": {
-        "@id": "https://isakkhan.com/#person"
+        "@id": "https://pasonkhan.com/#person"
       },
       "logo": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Pason_Khan.svg",
+        "url": "https://pasonkhan.com/Pason_Khan.svg",
         "height": 291,
         "width": 291,
         "creditText": "پاسون خان"
@@ -250,7 +250,7 @@ no: {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://isakkhan.com/#person",
+      "@id": "https://pasonkhan.com/#person",
       "name": "Pason Khan",
       "alternateName": [
         "PasonKhan",
@@ -270,16 +270,16 @@ no: {
           "name": "Norge"
         }
       ],
-      "url": "https://www.isakkhan.com/",
+      "url": "https://pasonkhan.com/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Pason_Khan.svg",
+        "url": "https://pasonkhan.com/Pason_Khan.svg",
         "height": 675,
         "width": 1200,
         "creditText": "Pason Khan",
         "copyrightNotice": "© 2026 Pason Khan",
         "creator": {
-          "@id": "https://isakkhan.com/#person"
+          "@id": "https://pasonkhan.com/#person"
         }
       },
       "knowsAbout": [
@@ -300,8 +300,8 @@ no: {
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.isakkhan.com/no#website",
-      "url": "https://www.isakkhan.com/no",
+      "@id": "https://pasonkhan.com/no#website",
+      "url": "https://pasonkhan.com/no",
       "name": "Pason Khan",
       "alternateName": [
         "PasonKhan",
@@ -310,11 +310,11 @@ no: {
       "inLanguage": "no",
       "datePublished": "2024-06-22",
       "publisher": {
-        "@id": "https://isakkhan.com/#person"
+        "@id": "https://pasonkhan.com/#person"
       },
       "logo": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Pason_Khan.svg",
+        "url": "https://pasonkhan.com/Pason_Khan.svg",
         "height": 291,
         "width": 291,
         "creditText": "Pason Khan"
@@ -328,7 +328,7 @@ zh: {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://isakkhan.com/#person",
+      "@id": "https://pasonkhan.com/#person",
       "name": "帕森·汗",
       "alternateName": [
         "帕森·汗",
@@ -348,16 +348,16 @@ zh: {
           "name": "挪威"
         }
       ],
-      "url": "https://www.isakkhan.com/",
+      "url": "https://pasonkhan.com/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Pason_Khan.svg",
+        "url": "https://pasonkhan.com/Pason_Khan.svg",
         "height": 675,
         "width": 1200,
         "creditText": "帕森·汗",
         "copyrightNotice": "© 2026 Pason Khan",
         "creator": {
-          "@id": "https://isakkhan.com/#person"
+          "@id": "https://pasonkhan.com/#person"
         }
       },
       "knowsAbout": [
@@ -378,8 +378,8 @@ zh: {
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.isakkhan.com/zh#website",
-      "url": "https://www.isakkhan.com/zh",
+      "@id": "https://pasonkhan.com/zh#website",
+      "url": "https://pasonkhan.com/zh",
       "name": "帕森·汗",
       "alternateName": [
         "帕森·汗",
@@ -388,11 +388,11 @@ zh: {
       "inLanguage": "zh",
       "datePublished": "2024-06-22",
       "publisher": {
-        "@id": "https://isakkhan.com/#person"
+        "@id": "https://pasonkhan.com/#person"
       },
       "logo": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Pason_Khan.svg",
+        "url": "https://pasonkhan.com/Pason_Khan.svg",
         "height": 291,
         "width": 291,
         "creditText": "帕森·汗"
