@@ -38,7 +38,7 @@ export const HeroTitle = () => {
           : undefined,
       )}
       <img
-        src="https://isakkhan.com/Isak_Khan.svg"
+        src="https://isakkhan.com/Pason_Khan.svg"
         alt=""
         width="24"
         height="24"
