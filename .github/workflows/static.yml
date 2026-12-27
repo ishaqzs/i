@@ -38,7 +38,7 @@ jobs:
         run: cp ig.svg website/out/ig.svg
 
       - name: Copy portrait SVG into Pages output
-        run: cp Isak_Khan.svg website/out/Isak_Khan.svg
+        run: cp Pason_Khan.svg website/out/Pason_Khan.svg
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
