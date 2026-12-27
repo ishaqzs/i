@@ -53,7 +53,7 @@ export default function KandaharArticle({ lang }: { lang: string }) {
         <meta property="og:site_name" content="Isak Khan" />
         <meta property="og:title" content={`${text.title} | Isak Khan`} />
         <meta property="og:description" content={text.description} />
-        <meta property="og:image" content="https://isakkhan.com/Isak_Khan.svg" />
+        <meta property="og:image" content="https://pasonkhan.com/Pason_Khan.svg" />
       </Head>
       <Container maxWidth="md">
         <Box component="main" dir={rtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
