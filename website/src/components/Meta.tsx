@@ -42,7 +42,7 @@ const structuredDataByLanguage = {
         "url": "https://www.isakkhan.com/",
         "image": {
           "@type": "ImageObject",
-          "url": "https://isakkhan.com/Isak_Khan.svg",
+          "url": "https://isakkhan.com/Pason_Khan.svg",
           "height": 675,
           "width": 1200,
           "creditText": "Pason Khan",
@@ -83,7 +83,7 @@ const structuredDataByLanguage = {
         },
         "logo": {
           "@type": "ImageObject",
-          "url": "https://isakkhan.com/Isak_Khan.svg",
+          "url": "https://isakkhan.com/Pason_Khan.svg",
           "height": 291,
           "width": 291,
           "creditText": "Pason Khan"
@@ -122,7 +122,7 @@ const structuredDataByLanguage = {
       "url": "https://www.isakkhan.com/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Isak_Khan.svg",
+        "url": "https://isakkhan.com/Pason_Khan.svg",
         "height": 675,
         "width": 1200,
         "creditText": "پاسون خان",
@@ -159,7 +159,7 @@ const structuredDataByLanguage = {
       },
       "logo": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Isak_Khan.svg",
+        "url": "https://isakkhan.com/Pason_Khan.svg",
         "height": 291,
         "width": 291,
         "creditText": "پاسون خان"
@@ -195,7 +195,7 @@ fa: {
       "url": "https://www.isakkhan.com/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Isak_Khan.svg",
+        "url": "https://isakkhan.com/Pason_Khan.svg",
         "height": 675,
         "width": 1200,
         "creditText": "پاسون خان",
@@ -236,7 +236,7 @@ fa: {
       },
       "logo": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Isak_Khan.svg",
+        "url": "https://isakkhan.com/Pason_Khan.svg",
         "height": 291,
         "width": 291,
         "creditText": "پاسون خان"
@@ -273,7 +273,7 @@ no: {
       "url": "https://www.isakkhan.com/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Isak_Khan.svg",
+        "url": "https://isakkhan.com/Pason_Khan.svg",
         "height": 675,
         "width": 1200,
         "creditText": "Pason Khan",
@@ -314,7 +314,7 @@ no: {
       },
       "logo": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Isak_Khan.svg",
+        "url": "https://isakkhan.com/Pason_Khan.svg",
         "height": 291,
         "width": 291,
         "creditText": "Pason Khan"
@@ -351,7 +351,7 @@ zh: {
       "url": "https://www.isakkhan.com/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Isak_Khan.svg",
+        "url": "https://isakkhan.com/Pason_Khan.svg",
         "height": 675,
         "width": 1200,
         "creditText": "帕森·汗",
@@ -392,7 +392,7 @@ zh: {
       },
       "logo": {
         "@type": "ImageObject",
-        "url": "https://isakkhan.com/Isak_Khan.svg",
+        "url": "https://isakkhan.com/Pason_Khan.svg",
         "height": 291,
         "width": 291,
         "creditText": "帕森·汗"
