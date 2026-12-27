@@ -98,12 +98,12 @@ const structuredDataByLanguage = {
     {
       "@type": "Person",
       "@id": "https://isakkhan.com/#person",
-      "name": "پاسون خان",
+      "name": "پاڅون خان",
       "alternateName": [
         "خان ټکۍاف",
         "خان.اف",
-        "پاسون خان ټکۍکام",
-        "پاسون خان کندهار"
+        "پاڅون خان ټکۍکام",
+        "پاڅون خان کندهار"
       ],
 "jobTitle": [
   "پلټونکی",
@@ -125,7 +125,7 @@ const structuredDataByLanguage = {
         "url": "https://isakkhan.com/Pason_Khan.svg",
         "height": 675,
         "width": 1200,
-        "creditText": "پاسون خان",
+        "creditText": "پاڅون خان",
         "copyrightNotice": "© 2026 Pason Khan",
         "creator": {
           "@id": "https://isakkhan.com/#person"
@@ -145,12 +145,12 @@ const structuredDataByLanguage = {
       "@type": "WebSite",
       "@id": "https://www.isakkhan.com/ps#website",
       "url": "https://www.isakkhan.com/ps",
-      "name": "پاسون خان",
+      "name": "پاڅون خان",
       "alternateName": [
         "خان ټکۍاف",
         "خان.اف",
-        "پاسون خان ټکۍکام",
-        "پاسون خان کندهار"
+        "پاڅون خان ټکۍکام",
+        "پاڅون خان کندهار"
       ],
       "inLanguage": "ps",
       "datePublished": "2024-06-22",
@@ -162,7 +162,7 @@ const structuredDataByLanguage = {
         "url": "https://isakkhan.com/Pason_Khan.svg",
         "height": 291,
         "width": 291,
-        "creditText": "پاسون خان"
+        "creditText": "پاڅون خان"
       }
     }
   ]
