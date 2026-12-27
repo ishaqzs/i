@@ -10,7 +10,7 @@ export function Footer() {
 
   useEffect(() => {
     const instagramLink = document.querySelector(
-      'a[href="https://instagram.com/isak.khans"]',
+      'a[href="https://instagram.com/thepasonkhan"]',
     );
     const instagramContainer = instagramLink?.parentElement;
     const footer = footerRef.current;
