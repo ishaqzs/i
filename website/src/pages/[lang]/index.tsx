@@ -204,7 +204,7 @@ export function IndexLayout() {
 <Box sx={{ mt: 0, mb: 2, display: "flex", justifyContent: "center" }}>
           <Button
             component="a"
-            href="https://instagram.com/isak.khans"
+            href="https://instagram.com/thepasonkhan"
             target="_blank"
             rel="noopener noreferrer"
             variant="outlined"
