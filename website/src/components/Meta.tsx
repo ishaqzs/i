@@ -20,10 +20,10 @@ const structuredDataByLanguage = {
       {
         "@type": "Person",
         "@id": "https://isakkhan.com/#person",
-        "name": "Isak Khan",
+        "name": "Pason Khan",
         "alternateName": [
           "Isakkhan",
-          "Khan Isak"
+          "Khan Pason"
         ],
         "jobTitle": [
           "Explorer",
@@ -45,8 +45,8 @@ const structuredDataByLanguage = {
           "url": "https://isakkhan.com/Isak_Khan.svg",
           "height": 675,
           "width": 1200,
-          "creditText": "Isak Khan",
-          "copyrightNotice": "© 2026 Isak Khan",
+          "creditText": "Pason Khan",
+          "copyrightNotice": "© 2026 Pason Khan",
           "creator": {
             "@id": "https://isakkhan.com/#person"
           }
@@ -71,10 +71,10 @@ const structuredDataByLanguage = {
         "@type": "WebSite",
         "@id": "https://isakkhan.com/#website",
         "url": "https://www.isakkhan.com/",
-        "name": "Isak Khan",
+        "name": "Pason Khan",
         "alternateName": [
           "Isakkhan",
-          "Khan Isak"
+          "Khan Pason"
         ],
         "inLanguage": "en",
         "datePublished": "2024-06-22",
@@ -86,7 +86,7 @@ const structuredDataByLanguage = {
           "url": "https://isakkhan.com/Isak_Khan.svg",
           "height": 291,
           "width": 291,
-          "creditText": "Isak Khan"
+          "creditText": "Pason Khan"
         }
       }
     ]
@@ -126,7 +126,7 @@ const structuredDataByLanguage = {
         "height": 675,
         "width": 1200,
         "creditText": "اسحاق خان",
-        "copyrightNotice": "© 2026 Isak Khan",
+        "copyrightNotice": "© 2026 Pason Khan",
         "creator": {
           "@id": "https://isakkhan.com/#person"
         }
@@ -176,7 +176,7 @@ fa: {
       "name": "اسحاق خان",
       "alternateName": [
         "اسحاق خان",
-        "Isak Khan"
+        "Pason Khan"
       ],
      "jobTitle": [
        "کاوشگر",
@@ -199,7 +199,7 @@ fa: {
         "height": 675,
         "width": 1200,
         "creditText": "اسحاق خان",
-        "copyrightNotice": "© 2026 Isak Khan",
+        "copyrightNotice": "© 2026 Pason Khan",
         "creator": {
           "@id": "https://isakkhan.com/#person"
         }
@@ -227,7 +227,7 @@ fa: {
       "name": "اسحاق خان",
       "alternateName": [
         "اسحاق خان",
-        "Isak Khan"
+        "Pason Khan"
       ],
       "inLanguage": "fa",
       "datePublished": "2024-06-22",
@@ -251,10 +251,10 @@ no: {
     {
       "@type": "Person",
       "@id": "https://isakkhan.com/#person",
-      "name": "Isak Khan",
+      "name": "Pason Khan",
       "alternateName": [
         "Isakkhan",
-        "Khan Isak"
+        "Khan Pason"
       ],
      "jobTitle": [
         "utforsker",
@@ -276,8 +276,8 @@ no: {
         "url": "https://isakkhan.com/Isak_Khan.svg",
         "height": 675,
         "width": 1200,
-        "creditText": "Isak Khan",
-        "copyrightNotice": "© 2026 Isak Khan",
+        "creditText": "Pason Khan",
+        "copyrightNotice": "© 2026 Pason Khan",
         "creator": {
           "@id": "https://isakkhan.com/#person"
         }
@@ -302,10 +302,10 @@ no: {
       "@type": "WebSite",
       "@id": "https://www.isakkhan.com/no#website",
       "url": "https://www.isakkhan.com/no",
-      "name": "Isak Khan",
+      "name": "Pason Khan",
       "alternateName": [
         "Isakkhan",
-        "Khan Isak"
+        "Khan Pason"
       ],
       "inLanguage": "no",
       "datePublished": "2024-06-22",
@@ -317,7 +317,7 @@ no: {
         "url": "https://isakkhan.com/Isak_Khan.svg",
         "height": 291,
         "width": 291,
-        "creditText": "Isak Khan"
+        "creditText": "Pason Khan"
       }
     }
   ]
@@ -332,7 +332,7 @@ zh: {
       "name": "伊萨克·汗",
       "alternateName": [
         "伊萨克·汗",
-        "Isak Khan"
+        "Pason Khan"
       ],
  "jobTitle": [
  "探索者",
@@ -355,7 +355,7 @@ zh: {
         "height": 675,
         "width": 1200,
         "creditText": "伊萨克·汗",
-        "copyrightNotice": "© 2026 Isak Khan",
+        "copyrightNotice": "© 2026 Pason Khan",
         "creator": {
           "@id": "https://isakkhan.com/#person"
         }
@@ -383,7 +383,7 @@ zh: {
       "name": "伊萨克·汗",
       "alternateName": [
         "伊萨克·汗",
-        "Isak Khan"
+        "Pason Khan"
       ],
       "inLanguage": "zh",
       "datePublished": "2024-06-22",
