@@ -51,10 +51,10 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
   return (
     <Layout>
       <Head>
-        <title>{item.title} | Isak Khan</title>
+        <title>{lang === "ps" ? item.title : `${item.title} | Pason Khan`}</title>
         <meta name="description" content={isTravel ? copy.travelIntro : item.summary} />
-        <meta property="og:site_name" content="Isak Khan" />
-        <meta property="og:title" content={item.title + " | Isak Khan"} />
+        <meta property="og:site_name" content={lang === "ps" ? "پاڅون خان" : "Pason Khan"} />
+        <meta property="og:title" content={lang === "ps" ? item.title : `${item.title} | Pason Khan`} />
         <meta property="og:description" content={isTravel ? copy.travelIntro : item.summary} />
         <meta property="og:image" content={item.image.startsWith("http") ? item.image : "https://pasonkhan.com" + item.image} />
       </Head>
