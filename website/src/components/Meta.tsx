@@ -415,7 +415,7 @@ const structuredData =
         name="description"
         content={isDefaultRoute ? t("description") : t("description")}
       />
-      <meta property="og:site_name" content={language === "fa" || language === "ps" ? "پاڅون خان" : language === "zh" ? "帕森·汗" : "Pason Khan"} />
+      <meta property="og:site_name" content={language === "fa" ? "پاسون خان" : language === "ps" ? "پاڅون خان" : language === "zh" ? "帕森·汗" : "Pason Khan"} />
       <meta
         property="og:locale"
         content={
