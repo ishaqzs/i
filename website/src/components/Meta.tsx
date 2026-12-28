@@ -137,7 +137,7 @@ const structuredDataByLanguage = {
         "Afghan startups"
       ],
       "sameAs": [
-        "https://fb.com/IsakKhan.af",
+        "https://fb.com/thepasonkhan",
         "https://instagram.com/thepasonkhan"
       ]
     },
