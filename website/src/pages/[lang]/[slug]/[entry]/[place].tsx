@@ -17,12 +17,12 @@ const copy: Record<string, { title: string; description: string; alt: string }> 
   en: {
     title: "Kandahar",
     description: "Kandahar is Afghanistan’s second-largest city and its de facto capital, with a deep place in the country’s history and culture.",
-    alt: "Isak Khan logo",
+    alt: "Pason Khan logo",
   },
   fa: {
     title: "قندهار",
     description: "قندهار دومین شهر بزرگ افغانستان و پایتخت دوفاکتوی آن است؛ شهری با جایگاهی ژرف در تاریخ و فرهنگ کشور.",
-    alt: "نشان پاڅون خان",
+    alt: "نشان پاسون خان",
   },
   ps: {
     title: "کندهار",
@@ -32,12 +32,12 @@ const copy: Record<string, { title: string; description: string; alt: string }> 
   no: {
     title: "Kandahar",
     description: "Kandahar er Afghanistans nest største by og de facto-hovedstad, med en sentral plass i landets historie og kultur.",
-    alt: "Isak Khans logo",
+    alt: "Pason Khans logo",
   },
   zh: {
     title: "坎大哈",
     description: "坎大哈是阿富汗第二大城市，也是事实上的首都，在阿富汗的历史与文化中占有重要地位。",
-    alt: "伊萨克·汗标志",
+    alt: "帕森·汗标志",
   },
 };
 
@@ -48,10 +48,10 @@ export default function KandaharArticle({ lang }: { lang: string }) {
   return (
     <Layout>
       <Head>
-        <title>{lang === "ps" ? `${text.title} - پاڅون خان` : lang === "no" ? `${text.title} - Pason Khan` : `${text.title} - Pason Khan`}</title>
+        <title>{lang === "ps" ? `${text.title} - پاڅون خان` : lang === "fa" ? `${text.title} - پاسون خان` : `${text.title} - Pason Khan`}</title>
         <meta name="description" content={text.description} />
-        <meta property="og:site_name" content={lang === "ps" ? "پاڅون خان" : "Pason Khan"} />
-        <meta property="og:title" content={lang === "ps" ? `${text.title} - پاڅون خان` : lang === "no" ? `${text.title} - Pason Khan` : `${text.title} - Pason Khan`} />
+        <meta property="og:site_name" content={lang === "ps" ? "پاڅون خان" : lang === "fa" ? "پاسون خان" : "Pason Khan"} />
+        <meta property="og:title" content={lang === "ps" ? `${text.title} - پاڅون خان` : lang === "fa" ? `${text.title} - پاسون خان` : `${text.title} - Pason Khan`} />
         <meta property="og:description" content={text.description} />
         <meta property="og:image" content="https://pasonkhan.com/Pason_Khan.svg" />
       </Head>
@@ -65,7 +65,7 @@ export default function KandaharArticle({ lang }: { lang: string }) {
           </Typography>
           <Box
             component="img"
-            src="/Isak_Khan.svg"
+            src="/Pason_Khan.svg"
             alt={text.alt}
             sx={{ display: "block", width: "100%", maxWidth: 360, maxHeight: 260, objectFit: "contain", objectPosition: "left center" }}
           />
