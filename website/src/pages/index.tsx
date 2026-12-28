@@ -6,7 +6,7 @@ export default function Index() {
   return (
     <>
       <Head>
-        <link rel="canonical" href="https://pasonkhan.com" />
+<link rel="canonical" href={`${SITE_BASE_PATH}/${getDefaultLang()}`} />
       </Head>
       <DefaultIndex />
     </>
