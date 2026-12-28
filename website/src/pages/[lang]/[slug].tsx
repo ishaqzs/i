@@ -170,7 +170,7 @@ const KandaharPage = () => {
     }[locale] || { intro: "A personal collection of journeys, destinations and places worth visiting.", countries: "Countries", countriesText: "Countries visited and places still waiting to be explored.", places: "Places", placesText: "Cities, towns, villages and destinations." };
     return (
       <Layout>
-        <Head><title>{locale === "ps" ? "سفر - پاڅون خان" : locale === "no" ? "Pason Khan - Reise" : "Travel | Pason Khan"}</title><meta name="description" content={copy.intro} /></Head>
+        <Head><title>{locale === "ps" ? "سفر - پاڅون خان" : locale === "no" ? "Pason Khan - Reise" : "Travel - Pason Khan"}</title><meta name="description" content={copy.intro} /></Head>
         <Container maxWidth="md">
           <Box component="main" dir={isRtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
             <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mb: 1 }}> {locale === "fa" || locale === "ps" ? "سفر" : locale === "no" ? "Reise" : locale === "zh" ? "旅行" : "Travel"} </Typography>
@@ -198,7 +198,7 @@ const KandaharPage = () => {
   return (
     <Layout>
       <Head>
-        <title>{locale === "ps" ? `${article.title} - پاڅون خان` : locale === "no" ? `Pason Khan - ${article.title}` : `${article.title} | Pason Khan`}</title>
+        <title>{locale === "ps" ? `${article.title} - پاڅون خان` : locale === "no" ? `Pason Khan - ${article.title}` : `${article.title} - Pason Khan`}</title>
         <meta name="description" content={article.intro} />
       </Head>
       <Container maxWidth="md">
