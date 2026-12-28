@@ -170,7 +170,7 @@ const KandaharPage = () => {
     }[locale] || { intro: "A personal collection of journeys, destinations and places worth visiting.", countries: "Countries", countriesText: "Countries visited and places still waiting to be explored.", places: "Places", placesText: "Cities, towns, villages and destinations." };
     return (
       <Layout>
-        <Head><title>{locale === "ps" ? "سفر - پاڅون خان" : locale === "no" ? "Reise - Pason Khan" : "Travel - Pason Khan"}</title><meta name="description" content={copy.intro} /></Head>
+        <Head><title>{locale === "fa" ? "سفر - پاسون خان" : locale === "ps" ? "سفر - پاڅون خان" : locale === "no" ? "Reise - Pason Khan" : locale === "zh" ? "旅行 - 帕森·汗" : "Travel - Pason Khan"}</title><meta name="description" content={copy.intro} /><meta property="og:site_name" content={locale === "fa" ? "پاسون خان" : locale === "ps" ? "پاڅون خان" : locale === "zh" ? "帕森·汗" : "Pason Khan"} /><meta property="og:title" content={locale === "fa" ? "سفر - پاسون خان" : locale === "ps" ? "سفر - پاڅون خان" : locale === "no" ? "Reise - Pason Khan" : locale === "zh" ? "旅行 - 帕森·汗" : "Travel - Pason Khan"} /><meta property="og:description" content={copy.intro} /></Head>
         <Container maxWidth="md">
           <Box component="main" dir={isRtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
             <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mb: 1 }}> {locale === "fa" || locale === "ps" ? "سفر" : locale === "no" ? "Reise" : locale === "zh" ? "旅行" : "Travel"} </Typography>
@@ -198,8 +198,11 @@ const KandaharPage = () => {
   return (
     <Layout>
       <Head>
-        <title>{locale === "ps" ? `${article.title} - پاڅون خان` : locale === "no" ? `${article.title} - Pason Khan` : `${article.title} - Pason Khan`}</title>
+        <title>{locale === "fa" ? `${article.title} - پاسون خان` : locale === "ps" ? `${article.title} - پاڅون خان` : locale === "no" ? `${article.title} - Pason Khan` : locale === "zh" ? `${article.title} - 帕森·汗` : `${article.title} - Pason Khan`}</title>
         <meta name="description" content={article.intro} />
+        <meta property="og:site_name" content={locale === "fa" ? "پاسون خان" : locale === "ps" ? "پاڅون خان" : locale === "zh" ? "帕森·汗" : "Pason Khan"} />
+        <meta property="og:title" content={locale === "fa" ? `${article.title} - پاسون خان` : locale === "ps" ? `${article.title} - پاڅون خان` : locale === "no" ? `${article.title} - Pason Khan` : locale === "zh" ? `${article.title} - 帕森·汗` : `${article.title} - Pason Khan`} />
+        <meta property="og:description" content={article.intro} />
       </Head>
       <Container maxWidth="md">
         <Box component="article" dir={isRtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
