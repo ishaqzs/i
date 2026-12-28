@@ -6,17 +6,17 @@ import Link from "../Link";
 import { Layout } from "./Layout";
 import { getEntrySlug } from "../lib/sectionData";
 
-const pasonNames: Record<string, string> = { en: "Pason Khan", fa: "پاڅون خان", ps: "پاڅون خان", no: "Pason Khan", zh: "帕森·汗" };
+const pasonNames: Record<string, string> = { en: "Pason Khan", fa: "پاسون خان", ps: "پاڅون خان", no: "Pason Khan", zh: "帕森·汗" };
 type Item = { id: string; title: string; summary: string; image: string; date?: string };
 type Props = { title: string; lang: string; slug: string; items: Item[]; rtl?: boolean };
 
 export const SectionFeed = ({ title, lang, slug, items, rtl = false }: Props) => (
   <Layout>
     <Head>
-      <title>{lang === "ps" ? `${title} - پاڅون خان` : lang === "no" ? `${title} - Pason Khan` : `${title} - Pason Khan`}</title>
-      <meta name="description" content={lang === "ps" ? title : `${title} of Pason Khan`} />
-      <meta property="og:site_name" content={lang === "ps" ? "پاڅون خان" : "Pason Khan"} />
-      <meta property="og:title" content={lang === "ps" ? `${title} - پاڅون خان` : lang === "no" ? `${title} - Pason Khan` : `${title} - Pason Khan`} />
+      <title>{lang === "fa" ? `${title} - پاسون خان` : lang === "ps" ? `${title} - پاڅون خان` : `${title} - Pason Khan`}</title>
+      <meta name="description" content={lang === "fa" ? `${title} از پاسون خان` : lang === "ps" ? title : `${title} of Pason Khan`} />
+      <meta property="og:site_name" content={lang === "fa" ? "پاسون خان" : lang === "ps" ? "پاڅون خان" : "Pason Khan"} />
+      <meta property="og:title" content={lang === "fa" ? `${title} - پاسون خان` : lang === "ps" ? `${title} - پاڅون خان` : `${title} - Pason Khan`} />
     </Head>
     <Container maxWidth="md">
       <Box component="main" dir={rtl ? "rtl" : "ltr"} sx={{ py: { xs: 4, md: 7 } }}>
