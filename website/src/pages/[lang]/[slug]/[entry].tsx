@@ -62,7 +62,7 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
         <Box component="main" dir={rtl ? "rtl" : "ltr"} sx={{ py: { xs: 5, md: 9 } }}>
           {isCountries ? (
             <>
-              <Typography variant="caption" color="text.secondary">{copy.countries} · {pasonNames[lang] || isakNames.en}</Typography>
+              <Typography variant="caption" color="text.secondary">{copy.countries} · {pasonNames[lang] || pasonNames.en}</Typography>
               <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 1 }}>{item.title}</Typography>
               <Typography component="p" color="text.secondary" sx={{ mb: 4, maxWidth: 760, lineHeight: 1.8 }}>{copy.travelIntro}</Typography>
               <TravelMap lang={lang} />
@@ -84,7 +84,7 @@ export default function FeedEntryPage({ lang, section, entryId, isCountries, isP
             </>
           ) : (
             <>
-              <Typography variant="caption" color="text.secondary">{copy.about} {names[section]} · {pasonNames[lang] || isakNames.en}</Typography>
+              <Typography variant="caption" color="text.secondary">{copy.about} {names[section]} · {pasonNames[lang] || pasonNames.en}</Typography>
               <Typography component="h1" variant="h2" sx={{ fontWeight: 700, mt: 1, mb: 3 }}>{item.title}</Typography>
               <Box component="img" src={item.image} alt={item.title} sx={{ display: "block", width: "100%", maxHeight: 420, objectFit: "cover", borderRadius: 1, mb: 4 }} />
               <Typography component="p" variant="body1" sx={{ fontSize: "1.1rem", lineHeight: 2, maxWidth: 760 }}>{item.summary}</Typography>
