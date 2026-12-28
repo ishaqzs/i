@@ -13,10 +13,10 @@ type Props = { title: string; lang: string; slug: string; items: Item[]; rtl?: b
 export const SectionFeed = ({ title, lang, slug, items, rtl = false }: Props) => (
   <Layout>
     <Head>
-      <title>{title} | Isak Khan</title>
-      <meta name="description" content={`${title} of Isak Khan`} />
-      <meta property="og:site_name" content="Isak Khan" />
-      <meta property="og:title" content={`${title} | Isak Khan`} />
+      <title>{lang === "ps" ? title : `${title} | Pason Khan`}</title>
+      <meta name="description" content={lang === "ps" ? title : `${title} of Pason Khan`} />
+      <meta property="og:site_name" content={lang === "ps" ? "پاڅون خان" : "Pason Khan"} />
+      <meta property="og:title" content={lang === "ps" ? title : `${title} | Pason Khan`} />
     </Head>
     <Container maxWidth="md">
       <Box component="main" dir={rtl ? "rtl" : "ltr"} sx={{ py: { xs: 4, md: 7 } }}>
