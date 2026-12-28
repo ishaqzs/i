@@ -48,10 +48,10 @@ export default function KandaharArticle({ lang }: { lang: string }) {
   return (
     <Layout>
       <Head>
-        <title>{lang === "ps" ? `${text.title} | پاڅون خان` : lang === "no" ? `Pason Khan - ${text.title}` : `${text.title} | Pason Khan`}</title>
+        <title>{lang === "ps" ? `${text.title} - پاڅون خان` : lang === "no" ? `Pason Khan - ${text.title}` : `${text.title} | Pason Khan`}</title>
         <meta name="description" content={text.description} />
         <meta property="og:site_name" content={lang === "ps" ? "پاڅون خان" : "Pason Khan"} />
-        <meta property="og:title" content={lang === "ps" ? `${text.title} | پاڅون خان` : lang === "no" ? `Pason Khan - ${text.title}` : `${text.title} | Pason Khan`} />
+        <meta property="og:title" content={lang === "ps" ? `${text.title} - پاڅون خان` : lang === "no" ? `Pason Khan - ${text.title}` : `${text.title} | Pason Khan`} />
         <meta property="og:description" content={text.description} />
         <meta property="og:image" content="https://pasonkhan.com/Pason_Khan.svg" />
       </Head>
