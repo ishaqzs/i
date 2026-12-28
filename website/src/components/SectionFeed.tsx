@@ -6,7 +6,7 @@ import Link from "../Link";
 import { Layout } from "./Layout";
 import { getEntrySlug } from "../lib/sectionData";
 
-const isakNames: Record<string, string> = { en: "Isak Khan", fa: "پاڅون خان", ps: "پاڅون خان", no: "Isak Khan", zh: "伊萨克·汗" };
+const pasonNames: Record<string, string> = { en: "Pason Khan", fa: "پاڅون خان", ps: "پاڅون خان", no: "Pason Khan", zh: "伊萨克·汗" };
 type Item = { id: string; title: string; summary: string; image: string; date?: string };
 type Props = { title: string; lang: string; slug: string; items: Item[]; rtl?: boolean };
 
@@ -25,8 +25,8 @@ export const SectionFeed = ({ title, lang, slug, items, rtl = false }: Props) =>
           <Link key={item.id} href={`/${slug}/${getEntrySlug(lang, item.id)}`} lang={lang} underline="none" sx={{ color: "inherit", display: "flex", flexDirection: rtl ? "row-reverse" : "row", alignItems: "center", gap: 2, py: 2, borderBottom: 1, borderColor: "divider", "&:hover h2": { textDecoration: "underline" } }}>
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-                <Box component="img" src="/Isak_Khan.svg" alt="Isak Khan" sx={{ width: 20, height: 20, objectFit: "contain", borderRadius: "50%" }} />
-                <Typography variant="caption" color="text.secondary">{isakNames[lang] || isakNames.en}</Typography>
+                <Box component="img" src="/Pason_Khan.svg" alt="Pason Khan" sx={{ width: 20, height: 20, objectFit: "contain", borderRadius: "50%" }} />
+                <Typography variant="caption" color="text.secondary">{pasonNames[lang] || pasonNames.en}</Typography>
               </Box>
               <Typography component="h2" variant="h6" sx={{ fontWeight: 650, mb: 0.5 }}>{item.title}</Typography>
               <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>{item.summary}</Typography>
