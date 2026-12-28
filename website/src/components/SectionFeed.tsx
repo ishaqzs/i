@@ -6,7 +6,7 @@ import Link from "../Link";
 import { Layout } from "./Layout";
 import { getEntrySlug } from "../lib/sectionData";
 
-const pasonNames: Record<string, string> = { en: "Pason Khan", fa: "پاڅون خان", ps: "پاڅون خان", no: "Pason Khan", zh: "伊萨克·汗" };
+const pasonNames: Record<string, string> = { en: "Pason Khan", fa: "پاڅون خان", ps: "پاڅون خان", no: "Pason Khan", zh: "帕森·汗" };
 type Item = { id: string; title: string; summary: string; image: string; date?: string };
 type Props = { title: string; lang: string; slug: string; items: Item[]; rtl?: boolean };
 
