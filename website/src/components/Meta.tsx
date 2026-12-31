@@ -260,7 +260,10 @@ no: {
       "name": "Pason Khan",
       "alternateName": [
         "PasonKhan",
-        "Khan Pason"
+        "Khan Pason",
+        "پاڅون خان",
+        "帕森·汗",
+        "پاسون خان"
       ],
      "jobTitle": [
         "utforsker",
@@ -311,7 +314,10 @@ no: {
       "name": "Pason Khan",
       "alternateName": [
         "PasonKhan",
-        "Khan Pason"
+        "Khan Pason",
+        "پاڅون خان",
+        "帕森·汗",
+        "پاسون خان"
       ],
       "inLanguage": "no",
       "datePublished": "2024-06-22",
