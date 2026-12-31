@@ -23,7 +23,8 @@ const structuredDataByLanguage = {
         "name": "Pason Khan",
         "alternateName": [
           "PasonKhan",
-          "Khan Pason"
+          "Khan Pason",
+          "پاڅون خان"
         ],
         "jobTitle": [
           "Explorer",
@@ -74,7 +75,8 @@ const structuredDataByLanguage = {
         "name": "Pason Khan",
         "alternateName": [
           "PasonKhan",
-          "Khan Pason"
+          "Khan Pason",
+          "پاڅون خان"
         ],
         "inLanguage": "en",
         "datePublished": "2024-06-22",
