@@ -297,11 +297,18 @@ export function IndexLayout() {
 }
 
 const Index = () => {
-  const { t } = useTranslation(undefined, { keyPrefix: "index" });
+  const { t, i18n } = useTranslation(undefined, { keyPrefix: "index" });
+  const isNorwegian = i18n.language === "no" || i18n.language.startsWith("no-");
+  const pageTitle = isNorwegian
+    ? "Pason Khan - Utforsker og entreprenør"
+    : t("site_title");
   return (
     <Layout>
       <Head>
-        <title>{t("site_title")}</title>
+        <title>{pageTitle}</title>
+        {isNorwegian && (
+          <meta property="og:title" content="Pason Khan - Utforsker og entreprenør" />
+        )}
       </Head>
       <IndexLayout />
     </Layout>
